@@ -37,3 +37,5 @@ All notable changes to `authwerk/oauth-client` are documented in this file. The 
 - `AutomaticClientAuthentication` (array method `auto`) picks the strongest method for the available credentials.
 - `SecurityScorer` with `SecurityReport` (score, rating, grade, findings with stable IDs, subjects, recommendations and
   references), built-in checks and `OptionRatings` for configuration forms.
+- JWKS retrieval (`RemoteKeySetProvider`) with caching and rate-limited refresh, and `KeySetVerifier` that refreshes
+  once on unknown key IDs (key rotation).
