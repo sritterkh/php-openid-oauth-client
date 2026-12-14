@@ -30,6 +30,7 @@ provides routing, sessions and user management. OpenID Connect builds on this pa
 | RFC 7662 Introspection | Typed result |
 | RFC 7523 JWT client authentication | `private_key_jwt`, `client_secret_jwt` with algorithm negotiation |
 | RFC 9700 Security BCP | Baseline security profile, active by default |
+| — | Negotiation of the strongest common options, security scorer for configuration UIs |
 
 PAR, JAR, DPoP, mTLS, RAR, device flow, token exchange, client credentials and FAPI 2.0 follow in upcoming releases
 as extensions and profiles.
@@ -142,8 +143,9 @@ $configuration = ClientConfiguration::fromArray('frontend', [
     'client' => [
         'id' => 'website',
         'authentication' => [
-            'method' => 'private_key_jwt', // none | client_secret_basic | client_secret_post | client_secret_jwt | private_key_jwt
-            'key' => 'file:///etc/authwerk/website.jwk.json',
+            'method' => 'private_key_jwt', // auto | none | client_secret_basic | client_secret_post | client_secret_jwt | private_key_jwt
+            'key' => 'file:///etc/authwerk/website.pem',  // JWK, JWK Set or PEM (key, certificate, bundle)
+            'key_passphrase' => 'env://KEY_PASSPHRASE',   // for encrypted PEM keys
             'algorithm' => 'ES256',        // optional
         ],
     ],
@@ -211,6 +213,41 @@ final class CorporateProfile implements SecurityProfile
 
 Register it in a `ProfileRegistry` to use it by name in array configurations. `EffectivePolicy::describe()` returns
 a machine-readable description, e.g. to disable forbidden options in admin interfaces.
+
+## Negotiation and security assessment
+
+After discovery, Authwerk chooses the strongest options that configuration, profiles, credentials and server all
+support — client authentication method, client assertion algorithm, PKCE method and issuer identification:
+
+```php
+use Authwerk\OAuth\ClientAuth\AutomaticClientAuthentication;
+
+// Let Authwerk pick private_key_jwt, client_secret_jwt, client_secret_basic or client_secret_post:
+$builder->clientAuthentication(new AutomaticClientAuthentication(
+    secret: SecretReference::environment('CLIENT_SECRET'),
+    key: KeyReference::file('/etc/authwerk/client.pem'),
+));
+
+$client->context->negotiated()->describe(); // what was chosen
+```
+
+The `SecurityScorer` rates a configuration — before saving, or including server and negotiation — and guides
+administrators with findings and recommendations:
+
+```php
+use Authwerk\OAuth\Security\{OptionRatings, SecurityScorer};
+
+$report = (new SecurityScorer())->assessClient($client->context);
+$report->grade();                                   // "A" … "F"
+foreach ($report->issues() as $finding) {           // worst first
+    echo $finding->subject, ': ', $finding->message, ' → ', $finding->recommendation, "\n";
+}
+$report->findingsFor('client.authentication');      // show next to the form field
+
+OptionRatings::clientAuthenticationMethods();       // annotate select options
+```
+
+Finding IDs are stable and suitable as translation keys. Add your own checks with `withCheck()`.
 
 ## Error handling
 

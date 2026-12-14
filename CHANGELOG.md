@@ -35,3 +35,5 @@ All notable changes to `authwerk/oauth-client` are documented in this file. The 
   algorithm, PKCE method and issuer identification supported by configuration, profiles, credentials and server is
   chosen (`ClientContext::negotiated()`), based on a central `SecurityRanking`.
 - `AutomaticClientAuthentication` (array method `auto`) picks the strongest method for the available credentials.
+- `SecurityScorer` with `SecurityReport` (score, rating, grade, findings with stable IDs, subjects, recommendations and
+  references), built-in checks and `OptionRatings` for configuration forms.

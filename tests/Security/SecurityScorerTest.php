@@ -1,0 +1,208 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Authwerk\OAuth\Tests\Security;
+
+use Authwerk\Jose\Algorithm\SignatureAlgorithm;
+use Authwerk\Jose\WebToken\WebTokenKeyGenerator;
+use Authwerk\OAuth\Client\ClientConfiguration;
+use Authwerk\OAuth\Client\ClientConfigurationBuilder;
+use Authwerk\OAuth\ClientAuth\AutomaticClientAuthentication;
+use Authwerk\OAuth\ClientAuth\ClientSecretPost;
+use Authwerk\OAuth\ClientAuth\NoClientAuthentication;
+use Authwerk\OAuth\ClientAuth\PrivateKeyJwt;
+use Authwerk\OAuth\Credential\KeyReference;
+use Authwerk\OAuth\Credential\SecretReference;
+use Authwerk\OAuth\Metadata\AuthorizationServerMetadata;
+use Authwerk\OAuth\Profile\Profiles;
+use Authwerk\OAuth\Profile\Setting;
+use Authwerk\OAuth\Security\AssessmentSubject;
+use Authwerk\OAuth\Security\Check\ClientAuthenticationCheck;
+use Authwerk\OAuth\Security\Check\ProfileCheck;
+use Authwerk\OAuth\Security\Check\ProtocolCheck;
+use Authwerk\OAuth\Security\Check\ServerFeatureCheck;
+use Authwerk\OAuth\Security\Check\TransportCheck;
+use Authwerk\OAuth\Security\Finding;
+use Authwerk\OAuth\Security\SecurityCheck;
+use Authwerk\OAuth\Security\SecurityRating;
+use Authwerk\OAuth\Security\SecurityReport;
+use Authwerk\OAuth\Security\SecurityScorer;
+use Authwerk\OAuth\Tests\Fixtures\TestClients;
+use Authwerk\OAuth\Tests\Fixtures\TestEnvironment;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
+
+#[CoversClass(SecurityScorer::class)]
+#[CoversClass(SecurityReport::class)]
+#[CoversClass(Finding::class)]
+#[CoversClass(AssessmentSubject::class)]
+#[CoversClass(ProfileCheck::class)]
+#[CoversClass(TransportCheck::class)]
+#[CoversClass(ClientAuthenticationCheck::class)]
+#[CoversClass(ProtocolCheck::class)]
+#[CoversClass(ServerFeatureCheck::class)]
+final class SecurityScorerTest extends TestCase
+{
+    private TestEnvironment $test;
+
+    protected function setUp(): void
+    {
+        $this->test = new TestEnvironment();
+    }
+
+    #[Test]
+    public function aStrongSetupScoresExcellent(): void
+    {
+        $key = KeyReference::inline((string) json_encode(new WebTokenKeyGenerator()->generateSigningKey(SignatureAlgorithm::ES256)->toArray()));
+        $configuration = TestClients::configuration(
+            ['authorization_response_iss_parameter_supported' => true, 'id_token_signing_alg_values_supported' => ['ES256', 'RS256']],
+            static fn(ClientConfigurationBuilder $b) => $b
+                ->clientAuthentication(new PrivateKeyJwt($key))
+                ->profile(Profiles::oauth21())
+                ->setting(Setting::TokenSigningAlgorithms, ['ES256', 'PS256'])
+                ->setting(Setting::MaxClockSkew, 30),
+        );
+
+        $report = new SecurityScorer()->assessClient(TestClients::context($this->test, $configuration));
+
+        self::assertSame(SecurityRating::Excellent, $report->rating);
+        self::assertSame('A', $report->grade());
+        self::assertSame(95, $report->score);
+        self::assertSame(['tokens.bearer'], array_map(static fn(Finding $f): string => $f->id, $report->issues()));
+        self::assertSame('client_authentication.private_key_jwt', $report->findingsFor('client.authentication')[0]->id ?? null);
+        self::assertSame('client_assertion_algorithm.ES256', $report->findingsFor('client.authentication.algorithm')[0]->id ?? null);
+        self::assertSame('token_signing_algorithms.weakest_ES256', $report->findingsFor('settings.token_signing_algorithms')[0]->id ?? null, 'only algorithms the server supports count');
+    }
+
+    #[Test]
+    public function aWeakSetupIsFlaggedWithRecommendations(): void
+    {
+        $configuration = ClientConfiguration::builder('weak')
+            ->issuer('http://op.internal')
+            ->clientId('c')
+            ->clientAuthentication(new ClientSecretPost(SecretReference::plain('short')))
+            ->redirectUri('http://rp.internal/callback')
+            ->profile(Profiles::legacy())
+            ->setting(Setting::MaxClockSkew, 600)
+            ->setting(Setting::TransactionLifetime, 3600)
+            ->build();
+
+        $report = new SecurityScorer()->assess(new AssessmentSubject($configuration, null, null, $this->test->environment->keys));
+
+        self::assertSame(SecurityRating::Insecure, $report->rating);
+        self::assertSame('F', $report->grade());
+        self::assertSame(0, $report->score);
+        $ids = array_map(static fn(Finding $f): string => $f->id, $report->issues());
+        self::assertSame('transport.plain_http', $ids[0], 'the worst issues come first');
+        foreach (['profile.legacy', 'client_authentication.client_secret_post', 'client_secret.short', 'setting.max_clock_skew', 'setting.transaction_lifetime'] as $expected) {
+            self::assertContains($expected, $ids);
+        }
+        self::assertNotNull($report->findingsFor('client.authentication')[0]->recommendation ?? null);
+    }
+
+    #[Test]
+    public function theConfigurationCanBeAssessedWithoutContactingTheServer(): void
+    {
+        $report = new SecurityScorer()->assessConfiguration(TestClients::configuration());
+
+        self::assertSame([], $this->test->http->requests);
+        self::assertSame('client_authentication.client_secret_basic', $report->findingsFor('client')[0]->id ?? null);
+        self::assertSame('profile.baseline', $report->findingsFor('profiles')[0]->id ?? null);
+        self::assertSame('issuer_identification.missing', $report->findingsFor('server')[0]->id ?? null);
+        self::assertSame(SecurityRating::Good, $report->rating);
+    }
+
+    #[Test]
+    public function anUnusableServerIsReportedInsteadOfThrown(): void
+    {
+        $configuration = TestClients::configuration(['token_endpoint_auth_methods_supported' => ['tls_client_auth']]);
+
+        $report = new SecurityScorer()->assessClient(TestClients::context($this->test, $configuration));
+
+        self::assertSame('server.unusable', $report->findings[0]->id);
+        self::assertSame(SecurityRating::Insecure, $report->rating);
+    }
+
+    #[Test]
+    public function serverFeaturesTheClientDoesNotUseAreRecommended(): void
+    {
+        $configuration = TestClients::configuration([
+            'pushed_authorization_request_endpoint' => TestClients::ISSUER . '/par',
+            'dpop_signing_alg_values_supported' => ['ES256'],
+        ]);
+
+        $report = new SecurityScorer()->assessClient(TestClients::context($this->test, $configuration));
+
+        $ids = array_map(static fn(Finding $f): string => $f->id, $report->findingsFor('extensions'));
+        self::assertSame(['tokens.bearer', 'authorization_request.par_available'], $ids);
+        self::assertStringContainsString('enable DPoP', (string) $report->findingsFor('extensions')[0]?->recommendation);
+    }
+
+    #[Test]
+    public function credentialProblemsAndKeySizesAreReported(): void
+    {
+        $rsa = KeyReference::inline((string) json_encode(new WebTokenKeyGenerator()->generateSigningKey(SignatureAlgorithm::PS256)->toArray()));
+        $withRsa = TestClients::configuration(customize: static fn(ClientConfigurationBuilder $b) => $b->clientAuthentication(new AutomaticClientAuthentication(null, $rsa)));
+        $unresolvable = TestClients::configuration(customize: static fn(ClientConfigurationBuilder $b) => $b->clientAuthentication(new PrivateKeyJwt(KeyReference::environment('AUTHWERK_UNSET'))));
+
+        $rsaReport = new SecurityScorer()->assessClient(TestClients::context($this->test, $withRsa));
+        $unresolvableReport = new SecurityScorer()->assess(new AssessmentSubject($unresolvable, null, null, $this->test->environment->keys));
+
+        self::assertSame('client_key.rsa_2048', $rsaReport->findingsFor('client.authentication.key')[0]->id ?? null);
+        self::assertSame('client_credentials.unresolvable', $unresolvableReport->findingsFor('client.authentication')[1]->id ?? null);
+    }
+
+    #[Test]
+    public function publicClientsAreConsideredWeakForServerSideApplications(): void
+    {
+        $report = new SecurityScorer()->assessConfiguration(TestClients::configuration(customize: static fn(ClientConfigurationBuilder $b) => $b->clientAuthentication(new NoClientAuthentication())));
+
+        self::assertSame(SecurityRating::Weak, $report->findingsFor('client.authentication')[0]?->rating);
+    }
+
+    #[Test]
+    public function customChecksCanBeAdded(): void
+    {
+        $check = new class implements SecurityCheck {
+            public function assess(AssessmentSubject $subject): iterable
+            {
+                yield new Finding('custom.check', SecurityRating::Weak, 'custom', 'Custom finding.', 'Fix it.', 'Internal policy 7');
+            }
+        };
+
+        $scorer = new SecurityScorer()->withCheck($check);
+        $onlyCustom = new SecurityScorer($check);
+
+        self::assertSame('custom.check', $scorer->assessConfiguration(TestClients::configuration())->findingsFor('custom')[0]->id ?? null);
+        self::assertSame([
+            'score' => 85,
+            'rating' => 'good',
+            'grade' => 'B',
+            'findings' => [['id' => 'custom.check', 'rating' => 'weak', 'subject' => 'custom', 'message' => 'Custom finding.', 'recommendation' => 'Fix it.', 'reference' => 'Internal policy 7']],
+        ], $onlyCustom->assessConfiguration(TestClients::configuration())->toArray());
+    }
+
+    #[Test]
+    public function ratingsBetweenTheExtremesMapToGrades(): void
+    {
+        $acceptable = static fn(int $count): SecurityReport => new SecurityReport(array_fill(0, $count, new Finding('x', SecurityRating::Weak, 's', 'm')));
+
+        self::assertSame('C', $acceptable(2)->grade());
+        self::assertSame('D', $acceptable(4)->grade());
+        self::assertSame([], new SecurityReport([])->issues());
+        self::assertSame(100, new SecurityReport([new Finding('ok', SecurityRating::Excellent, 's', 'm')])->score);
+    }
+
+    #[Test]
+    public function httpEndpointsOfTheServerAreFlagged(): void
+    {
+        $configuration = TestClients::configuration(customize: static fn(ClientConfigurationBuilder $b) => $b->profile(Profiles::legacy()));
+        $metadata = AuthorizationServerMetadata::fromArray(TestClients::metadataArray(['token_endpoint' => 'http://op.example/token']));
+
+        $report = new SecurityScorer()->assess(new AssessmentSubject($configuration, $metadata));
+
+        self::assertSame('transport.plain_http', $report->findingsFor('server.token_endpoint')[0]->id ?? null);
+    }
+}
