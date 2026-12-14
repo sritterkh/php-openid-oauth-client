@@ -128,7 +128,7 @@ final class TransactionTest extends TestCase
     {
         $session = ['authwerk_transactions' => $stored];
 
-        self::assertNull((new ArrayTransactionStore($session))->take('a'));
+        self::assertNull(new ArrayTransactionStore($session)->take('a'));
     }
 
     #[Test]
@@ -153,7 +153,7 @@ final class TransactionTest extends TestCase
     {
         $this->expectException(InvalidArgumentException::class);
 
-        (new AuthorizationRequest())->withParameter($name, 'x');
+        new AuthorizationRequest()->withParameter($name, 'x');
     }
 
     /**

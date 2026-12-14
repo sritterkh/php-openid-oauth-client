@@ -48,7 +48,7 @@ final class AuthorizationCodeFlowTest extends TestCase
     #[Test]
     public function startBuildsTheAuthorizationRequest(): void
     {
-        $redirect = $this->flow()->start((new AuthorizationRequest())->withParameter('login_hint', 'alice@example.org'));
+        $redirect = $this->flow()->start(new AuthorizationRequest()->withParameter('login_hint', 'alice@example.org'));
 
         $query = $this->query($redirect->url);
         self::assertStringStartsWith(TestClients::ISSUER . '/authorize?', $redirect->url);
@@ -84,7 +84,7 @@ final class AuthorizationCodeFlowTest extends TestCase
     public function requestedScopesAndRedirectUrisOverrideTheDefaults(): void
     {
         $configuration = TestClients::configuration(customize: static fn(ClientConfigurationBuilder $b) => $b->redirectUri('https://rp.example/other'));
-        $redirect = $this->flow($configuration)->start((new AuthorizationRequest())->withScopes('read')->withRedirectUri('https://rp.example/other'));
+        $redirect = $this->flow($configuration)->start(new AuthorizationRequest()->withScopes('read')->withRedirectUri('https://rp.example/other'));
 
         $query = $this->query($redirect->url);
         self::assertSame('read', $query['scope']);
@@ -112,7 +112,7 @@ final class AuthorizationCodeFlowTest extends TestCase
     {
         $this->expectException(ConfigurationException::class);
 
-        $this->flow()->start((new AuthorizationRequest())->withRedirectUri('https://evil.example/callback'));
+        $this->flow()->start(new AuthorizationRequest()->withRedirectUri('https://evil.example/callback'));
     }
 
     #[Test]
@@ -180,7 +180,7 @@ final class AuthorizationCodeFlowTest extends TestCase
     {
         $transaction = $this->flow()->start()->transaction;
         $this->test->http->queueResponse(200, ['access_token' => 'at', 'token_type' => 'Bearer']);
-        $request = (new ServerRequest('POST', TestClients::REDIRECT_URI))->withParsedBody(['code' => 'c', 'state' => $transaction->state, 'extra' => ['ignored']]);
+        $request = new ServerRequest('POST', TestClients::REDIRECT_URI)->withParsedBody(['code' => 'c', 'state' => $transaction->state, 'extra' => ['ignored']]);
 
         self::assertSame('at', $this->flow()->completeWithTransaction($request, $transaction)->tokens->accessToken);
     }
@@ -323,7 +323,7 @@ final class AuthorizationCodeFlowTest extends TestCase
      */
     private function callbackRequest(array $parameters): ServerRequest
     {
-        return (new ServerRequest('GET', TestClients::REDIRECT_URI . '?' . http_build_query($parameters)))->withQueryParams($parameters);
+        return new ServerRequest('GET', TestClients::REDIRECT_URI . '?' . http_build_query($parameters))->withQueryParams($parameters);
     }
 
     /**

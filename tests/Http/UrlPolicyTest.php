@@ -48,7 +48,7 @@ final class UrlPolicyTest extends TestCase
     #[Test]
     public function theSystemClockReturnsUtc(): void
     {
-        $now = (new SystemClock())->now();
+        $now = new SystemClock()->now();
 
         self::assertSame('UTC', $now->getTimezone()->getName());
         self::assertEqualsWithDelta(time(), $now->getTimestamp(), 2);

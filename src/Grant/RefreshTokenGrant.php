@@ -46,6 +46,6 @@ final class RefreshTokenGrant
             $parameters['scope'] = implode(' ', $scopes);
         }
 
-        return (new TokenEndpoint($this->context))->request($parameters, null, $scopes);
+        return new TokenEndpoint($this->context)->request($parameters, null, $scopes);
     }
 }

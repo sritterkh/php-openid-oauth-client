@@ -64,7 +64,7 @@ final class WwwAuthenticateTest extends TestCase
     #[Test]
     public function multipleHeaderLinesAreCombined(): void
     {
-        $response = (new Response(401))->withAddedHeader('WWW-Authenticate', 'Basic realm="x"')->withAddedHeader('WWW-Authenticate', 'Bearer error="invalid_token"');
+        $response = new Response(401)->withAddedHeader('WWW-Authenticate', 'Basic realm="x"')->withAddedHeader('WWW-Authenticate', 'Bearer error="invalid_token"');
 
         self::assertCount(2, WwwAuthenticate::fromResponse($response));
     }
@@ -85,6 +85,6 @@ final class WwwAuthenticateTest extends TestCase
         self::assertSame('300', $error->parameter('MAX_AGE'));
         self::assertNull(BearerError::fromResponse(new Response(401, ['WWW-Authenticate' => 'Basic realm="x"'])));
         self::assertNull(BearerError::fromResponse(new Response(500)));
-        self::assertSame([], (new BearerError(null, []))->scopes());
+        self::assertSame([], new BearerError(null, [])->scopes());
     }
 }

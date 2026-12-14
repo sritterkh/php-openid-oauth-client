@@ -69,7 +69,7 @@ final class DiscoveryMetadataResolverTest extends TestCase
     {
         $this->test->http->queueResponse(404, '')->queueResponse(200, self::document());
 
-        (new DiscoveryMetadataResolver(self::ISSUER, $this->test->environment))->resolve();
+        new DiscoveryMetadataResolver(self::ISSUER, $this->test->environment)->resolve();
 
         self::assertSame('https://op.example/realms/main/.well-known/openid-configuration', (string) $this->test->http->lastRequest()->getUri());
     }
@@ -81,7 +81,7 @@ final class DiscoveryMetadataResolverTest extends TestCase
 
         $this->expectException(TransportException::class);
 
-        (new DiscoveryMetadataResolver(self::ISSUER, $this->test->environment))->resolve();
+        new DiscoveryMetadataResolver(self::ISSUER, $this->test->environment)->resolve();
     }
 
     #[Test]
@@ -91,7 +91,7 @@ final class DiscoveryMetadataResolverTest extends TestCase
 
         $this->expectException(TransportException::class);
 
-        (new DiscoveryMetadataResolver(self::ISSUER, $this->test->environment))->resolve();
+        new DiscoveryMetadataResolver(self::ISSUER, $this->test->environment)->resolve();
     }
 
     #[Test]
@@ -100,7 +100,7 @@ final class DiscoveryMetadataResolverTest extends TestCase
         $this->test->http->queueResponse(200, ['issuer' => 'https://evil.example'] + self::document());
 
         try {
-            (new DiscoveryMetadataResolver(self::ISSUER, $this->test->environment, DiscoveryMode::OpenIdConnect))->resolve();
+            new DiscoveryMetadataResolver(self::ISSUER, $this->test->environment, DiscoveryMode::OpenIdConnect)->resolve();
             self::fail('Expected an exception.');
         } catch (MetadataException) {
             self::assertSame([], $this->test->cache->values);
@@ -117,7 +117,7 @@ final class DiscoveryMetadataResolverTest extends TestCase
         $this->test->cache->values[$key] = ['issuer' => 'https://evil.example'];
 
         $this->test->http->queueResponse(200, self::document());
-        (new DiscoveryMetadataResolver(self::ISSUER, $this->test->environment, DiscoveryMode::OAuth))->resolve();
+        new DiscoveryMetadataResolver(self::ISSUER, $this->test->environment, DiscoveryMode::OAuth)->resolve();
 
         self::assertCount(2, $this->test->http->requests);
     }

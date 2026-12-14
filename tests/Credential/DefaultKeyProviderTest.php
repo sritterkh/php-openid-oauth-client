@@ -90,7 +90,7 @@ final class DefaultKeyProviderTest extends TestCase
         $this->expectException(ConfigurationException::class);
         $this->expectExceptionMessage('not a valid JWK, JWK Set or PEM key');
 
-        (new DefaultKeyProvider())->keys(KeyReference::inline($encrypted));
+        new DefaultKeyProvider()->keys(KeyReference::inline($encrypted));
     }
 
     #[Test]
@@ -104,7 +104,7 @@ final class DefaultKeyProviderTest extends TestCase
         $this->expectException(ConfigurationException::class);
         $this->expectExceptionMessage($message);
 
-        (new DefaultKeyProvider())->keys(KeyReference::fromString($reference));
+        new DefaultKeyProvider()->keys(KeyReference::fromString($reference));
     }
 
     #[Test]
@@ -129,7 +129,7 @@ final class DefaultKeyProviderTest extends TestCase
         $this->expectException(ConfigurationException::class);
         $this->expectExceptionMessage($message);
 
-        (new DefaultKeyProvider())->secret(SecretReference::fromString($reference));
+        new DefaultKeyProvider()->secret(SecretReference::fromString($reference));
     }
 
     #[Test]

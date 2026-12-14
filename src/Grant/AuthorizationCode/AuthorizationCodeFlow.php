@@ -122,7 +122,7 @@ final class AuthorizationCodeFlow
             throw InvalidResponseException::create('The authorization response contains neither a code nor an error.');
         }
 
-        $tokens = (new TokenEndpoint($this->context))->request([
+        $tokens = new TokenEndpoint($this->context)->request([
             'grant_type' => 'authorization_code',
             'code' => $code,
             'redirect_uri' => $transaction->redirectUri,

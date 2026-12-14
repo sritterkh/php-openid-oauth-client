@@ -44,7 +44,7 @@ final class OAuthClientTest extends TestCase
     {
         $resolver = new StaticMetadataResolver(AuthorizationServerMetadata::fromArray(TestClients::metadataArray(['token_endpoint' => TestClients::ISSUER . '/custom-token'])));
 
-        $client = OAuthClient::create(TestClients::configuration(), (new TestEnvironment())->environment, $resolver);
+        $client = OAuthClient::create(TestClients::configuration(), new TestEnvironment()->environment, $resolver);
 
         self::assertSame(TestClients::ISSUER . '/custom-token', $client->metadata()->tokenEndpoint());
     }
@@ -52,7 +52,7 @@ final class OAuthClientTest extends TestCase
     #[Test]
     public function independentClientsCoexist(): void
     {
-        $environment = (new TestEnvironment())->environment;
+        $environment = new TestEnvironment()->environment;
         $frontend = OAuthClient::create(TestClients::configuration(), $environment);
         $backend = OAuthClient::create(TestClients::configuration(['issuer' => 'https://other.example', 'authorization_endpoint' => 'https://other.example/auth']), $environment);
 

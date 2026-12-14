@@ -116,7 +116,7 @@ final class ClientAuthenticationTest extends TestCase
         $this->expectException(ConfigurationException::class);
         $this->expectExceptionMessage('could not be signed with "HS256"');
 
-        (new ClientSecretJwt(SecretReference::plain('short')))->authenticate($this->request(), $this->context());
+        new ClientSecretJwt(SecretReference::plain('short'))->authenticate($this->request(), $this->context());
     }
 
     #[Test]
@@ -130,7 +130,7 @@ final class ClientAuthenticationTest extends TestCase
     #[Test]
     public function privateKeyJwtUsesTheBestAlgorithmSupportedByBothSides(): void
     {
-        $key = (new WebTokenKeyGenerator())->generateSigningKey(SignatureAlgorithm::ES256, 'client-key');
+        $key = new WebTokenKeyGenerator()->generateSigningKey(SignatureAlgorithm::ES256, 'client-key');
         $authentication = new PrivateKeyJwt(KeyReference::inline((string) json_encode($key->toArray())));
         $context = $this->context(['token_endpoint_auth_signing_alg_values_supported' => ['RS256', 'ES256']]);
 
@@ -145,7 +145,7 @@ final class ClientAuthenticationTest extends TestCase
     #[Test]
     public function privateKeyJwtUsesAConfiguredAlgorithm(): void
     {
-        $key = (new WebTokenKeyGenerator())->generateSigningKey(SignatureAlgorithm::ES256);
+        $key = new WebTokenKeyGenerator()->generateSigningKey(SignatureAlgorithm::ES256);
         $authentication = new PrivateKeyJwt(KeyReference::inline((string) json_encode($key->toArray())), SignatureAlgorithm::ES256);
 
         $request = $authentication->authenticate($this->request(), $this->context());
@@ -175,7 +175,7 @@ final class ClientAuthenticationTest extends TestCase
         $request = $authentication->authenticate($this->request(), $this->context());
 
         $keys = $this->test->environment->keys->keys(KeyReference::inline($privatePem . $certificatePem));
-        $verified = (new WebTokenJwsVerifier())->verify($request->parameters['client_assertion'], $keys->toPublic(), [SignatureAlgorithm::PS256]);
+        $verified = new WebTokenJwsVerifier()->verify($request->parameters['client_assertion'], $keys->toPublic(), [SignatureAlgorithm::PS256]);
         self::assertSame($keys->keys()[0]?->toArray()['x5t#S256'] ?? null, $verified->header['x5t#S256']);
         self::assertIsString($verified->header['x5t']);
     }
@@ -183,7 +183,7 @@ final class ClientAuthenticationTest extends TestCase
     #[Test]
     public function privateKeyJwtFailsWithoutAUsableKey(): void
     {
-        $key = (new WebTokenKeyGenerator())->generateSigningKey(SignatureAlgorithm::ES256);
+        $key = new WebTokenKeyGenerator()->generateSigningKey(SignatureAlgorithm::ES256);
         $authentication = new PrivateKeyJwt(KeyReference::inline((string) json_encode($key->toPublic()->toArray())));
 
         $this->expectException(ConfigurationException::class);
@@ -195,7 +195,7 @@ final class ClientAuthenticationTest extends TestCase
     #[Test]
     public function privateKeyJwtFailsIfNoAlgorithmIsSupportedByBothSides(): void
     {
-        $key = (new WebTokenKeyGenerator())->generateSigningKey(SignatureAlgorithm::ES256);
+        $key = new WebTokenKeyGenerator()->generateSigningKey(SignatureAlgorithm::ES256);
         $authentication = new PrivateKeyJwt(KeyReference::inline((string) json_encode($key->toArray())));
 
         $this->expectException(ConfigurationException::class);
@@ -209,8 +209,8 @@ final class ClientAuthenticationTest extends TestCase
     {
         $reference = KeyReference::file('/k.json');
 
-        self::assertSame(['private_key_jwt requires an asymmetric algorithm, "HS256" given.'], (new PrivateKeyJwt($reference, SignatureAlgorithm::HS256))->validate(EffectivePolicy::create([])));
-        self::assertSame([], (new PrivateKeyJwt($reference))->validate(EffectivePolicy::create([Profiles::oauth21()])));
+        self::assertSame(['private_key_jwt requires an asymmetric algorithm, "HS256" given.'], new PrivateKeyJwt($reference, SignatureAlgorithm::HS256)->validate(EffectivePolicy::create([])));
+        self::assertSame([], new PrivateKeyJwt($reference)->validate(EffectivePolicy::create([Profiles::oauth21()])));
     }
 
     /**
@@ -237,7 +237,7 @@ final class ClientAuthenticationTest extends TestCase
     private function verify(FormRequest $request, JwkSet $keys, SignatureAlgorithm $algorithm): array
     {
         self::assertSame('client:1', $request->parameters['client_id']);
-        $verified = (new WebTokenJwsVerifier())->verify($request->parameters['client_assertion'], $keys, [$algorithm]);
+        $verified = new WebTokenJwsVerifier()->verify($request->parameters['client_assertion'], $keys, [$algorithm]);
         self::assertSame('JWT', $verified->header['typ']);
 
         return $verified->claims();

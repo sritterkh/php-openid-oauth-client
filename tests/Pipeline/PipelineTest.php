@@ -66,7 +66,7 @@ final class PipelineTest extends TestCase
     {
         $transport = new FixedTransport();
 
-        self::assertSame($transport, (new Pipeline([$transport]))->authorizationRequestTransport());
+        self::assertSame($transport, new Pipeline([$transport])->authorizationRequestTransport());
     }
 
     #[Test]
@@ -81,7 +81,7 @@ final class PipelineTest extends TestCase
     #[Test]
     public function theQueryTransportAppendsParameters(): void
     {
-        $url = (new QueryAuthorizationRequestTransport())->createAuthorizationUrl('https://op.example/auth?tenant=1', ['a' => 'b c'], TestClients::context(new TestEnvironment()));
+        $url = new QueryAuthorizationRequestTransport()->createAuthorizationUrl('https://op.example/auth?tenant=1', ['a' => 'b c'], TestClients::context(new TestEnvironment()));
 
         self::assertSame('https://op.example/auth?tenant=1&a=b%20c', $url);
     }

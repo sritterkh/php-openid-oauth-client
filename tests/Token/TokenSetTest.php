@@ -92,7 +92,7 @@ final class TokenSetTest extends TestCase
         self::assertFalse($tokens->isExpired($this->now));
         self::assertTrue($tokens->isExpired($this->now, 60));
         self::assertTrue($tokens->isExpired($this->now->modify('+60 seconds')));
-        self::assertFalse((new TokenSet('at', 'Bearer'))->isExpired($this->now->modify('+10 years')));
+        self::assertFalse(new TokenSet('at', 'Bearer')->isExpired($this->now->modify('+10 years')));
     }
 
     #[Test]
@@ -118,7 +118,7 @@ final class TokenSetTest extends TestCase
         $decoded = json_decode((string) json_encode($tokens->toArray()), true);
         self::assertIsArray($decoded);
         self::assertEquals($tokens, TokenSet::fromArray($decoded));
-        self::assertEquals(new TokenSet('at', 'Bearer'), TokenSet::fromArray((new TokenSet('at', 'Bearer'))->toArray()));
+        self::assertEquals(new TokenSet('at', 'Bearer'), TokenSet::fromArray(new TokenSet('at', 'Bearer')->toArray()));
     }
 
     #[Test]
@@ -137,6 +137,6 @@ final class TokenSetTest extends TestCase
         self::assertStringNotContainsString('secret-access', $dump);
         self::assertStringNotContainsString('secret-refresh', $dump);
         self::assertStringContainsString('2026-12-14T12:00:00', $dump);
-        self::assertNull((new TokenSet('a', 'Bearer'))->__debugInfo()['refreshToken']);
+        self::assertNull(new TokenSet('a', 'Bearer')->__debugInfo()['refreshToken']);
     }
 }

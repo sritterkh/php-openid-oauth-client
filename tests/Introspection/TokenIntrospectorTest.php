@@ -104,7 +104,7 @@ final class TokenIntrospectorTest extends TestCase
     {
         $this->expectException(ProviderIncompatibleException::class);
 
-        (new TokenIntrospector(TestClients::context($this->test, TestClients::configuration(['introspection_endpoint' => null]))))->introspect('t');
+        new TokenIntrospector(TestClients::context($this->test, TestClients::configuration(['introspection_endpoint' => null])))->introspect('t');
     }
 
     private function introspector(): TokenIntrospector

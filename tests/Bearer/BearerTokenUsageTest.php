@@ -33,7 +33,7 @@ final class BearerTokenUsageTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('"DPoP"');
 
-        (new BearerTokenUsage())->authorize(new Request('GET', 'https://api.example'), new TokenSet('abc', 'DPoP'));
+        new BearerTokenUsage()->authorize(new Request('GET', 'https://api.example'), new TokenSet('abc', 'DPoP'));
     }
 
     #[Test]
@@ -45,6 +45,6 @@ final class BearerTokenUsageTest extends TestCase
     {
         $this->expectException(InvalidArgumentException::class);
 
-        (new BearerTokenUsage())->authorize(new Request('GET', 'https://api.example'), $token);
+        new BearerTokenUsage()->authorize(new Request('GET', 'https://api.example'), $token);
     }
 }

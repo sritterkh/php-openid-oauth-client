@@ -88,7 +88,7 @@ final class TokenRevokerTest extends TestCase
     {
         $this->expectException(ProviderIncompatibleException::class);
 
-        (new TokenRevoker(TestClients::context($this->test, TestClients::configuration(['revocation_endpoint' => null]))))->revoke('t');
+        new TokenRevoker(TestClients::context($this->test, TestClients::configuration(['revocation_endpoint' => null])))->revoke('t');
     }
 
     private function revoker(): TokenRevoker

@@ -28,7 +28,7 @@ final class ArrayCache implements CacheInterface
     {
         $this->values[$key] = $value;
         $this->ttls[$key] = $ttl instanceof DateInterval
-            ? (new DateTimeImmutable('@0'))->add($ttl)->getTimestamp()
+            ? new DateTimeImmutable('@0')->add($ttl)->getTimestamp()
             : $ttl;
 
         return true;

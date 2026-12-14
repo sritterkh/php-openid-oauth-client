@@ -38,7 +38,7 @@ final class TransportTest extends TestCase
         $this->test->http->queueResponse(200, ['access_token' => 'at']);
 
         $response = $this->transport->postForm(
-            (new FormRequest('https://op.example/token', ['grant_type' => 'authorization_code']))
+            new FormRequest('https://op.example/token', ['grant_type' => 'authorization_code'])
                 ->withParameter('redirect_uri', 'https://rp.example/cb?a=1&b=2')
                 ->withParameters(['scope' => 'openid profile'])
                 ->withHeader('Authorization', 'Basic abc'),
@@ -59,7 +59,7 @@ final class TransportTest extends TestCase
     #[Test]
     public function formRequestsCanBeRedirectedToAnotherUri(): void
     {
-        self::assertSame('https://mtls.op.example/token', (new FormRequest('https://op.example/token', []))->withUri('https://mtls.op.example/token')->uri);
+        self::assertSame('https://mtls.op.example/token', new FormRequest('https://op.example/token', [])->withUri('https://mtls.op.example/token')->uri);
     }
 
     #[Test]

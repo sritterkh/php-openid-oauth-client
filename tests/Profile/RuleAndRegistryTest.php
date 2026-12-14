@@ -94,6 +94,6 @@ final class RuleAndRegistryTest extends TestCase
         $this->expectException(ConfigurationException::class);
         $this->expectExceptionMessage('Known profiles: baseline, oauth21, legacy');
 
-        (new ProfileRegistry())->get('fapi1');
+        new ProfileRegistry()->get('fapi1');
     }
 }
