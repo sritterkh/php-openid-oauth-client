@@ -1,0 +1,87 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Authwerk\OAuth\Credential;
+
+use Authwerk\Jose\Exception\InvalidKeyException;
+use Authwerk\Jose\Jwk\Jwk;
+use Authwerk\Jose\Jwk\JwkSet;
+use Authwerk\OAuth\Exception\ConfigurationException;
+use Authwerk\OAuth\Exception\ErrorCode;
+
+/**
+ * Resolves "file://", "env://", "inline:" and "plain:" references.
+ */
+final class DefaultKeyProvider implements KeyProvider
+{
+    public function keys(KeyReference $reference): JwkSet
+    {
+        $json = match ($reference->scheme()) {
+            'file' => $this->readFile(substr($reference->uri, \strlen('file://')), $reference->describe()),
+            'env' => $this->readEnvironment(substr($reference->uri, \strlen('env://')), $reference->describe()),
+            'inline' => substr($reference->uri, \strlen('inline:')),
+            default => throw ConfigurationException::invalid(\sprintf('The key reference scheme "%s" is not supported.', $reference->scheme())),
+        };
+
+        try {
+            $decoded = json_decode($json, true);
+            $set = \is_array($decoded) && \array_key_exists('keys', $decoded)
+                ? JwkSet::fromJson($json)
+                : new JwkSet(Jwk::fromJson($json));
+        } catch (InvalidKeyException $e) {
+            throw new ConfigurationException(
+                \sprintf('The key "%s" is not a valid JWK or JWK Set: %s', $reference->describe(), $e->getMessage()),
+                ErrorCode::ConfigurationInvalid,
+                ['key' => $reference->describe()],
+                $e,
+            );
+        }
+
+        if (\count($set) === 0) {
+            throw ConfigurationException::invalid(\sprintf('The key set "%s" contains no usable key.', $reference->describe()));
+        }
+
+        return $set;
+    }
+
+    public function secret(SecretReference $reference): string
+    {
+        $secret = match ($reference->scheme()) {
+            'file' => rtrim($this->readFile(substr($reference->uri, \strlen('file://')), $reference->describe()), "\r\n"),
+            'env' => $this->readEnvironment(substr($reference->uri, \strlen('env://')), $reference->describe()),
+            'plain' => substr($reference->uri, \strlen('plain:')),
+            default => throw ConfigurationException::invalid(\sprintf('The secret reference scheme "%s" is not supported.', $reference->scheme())),
+        };
+
+        if ($secret === '') {
+            throw ConfigurationException::invalid(\sprintf('The secret "%s" is empty.', $reference->describe()));
+        }
+
+        return $secret;
+    }
+
+    private function readFile(string $path, string $description): string
+    {
+        if (!is_file($path) || !is_readable($path)) {
+            throw ConfigurationException::invalid(\sprintf('The file of "%s" does not exist or is not readable.', $description));
+        }
+
+        $content = file_get_contents($path);
+        if ($content === false) {
+            throw ConfigurationException::invalid(\sprintf('The file of "%s" could not be read.', $description)); // @codeCoverageIgnore
+        }
+
+        return $content;
+    }
+
+    private function readEnvironment(string $variable, string $description): string
+    {
+        $value = getenv($variable);
+        if (!\is_string($value) || $value === '') {
+            throw ConfigurationException::invalid(\sprintf('The environment variable of "%s" is not set.', $description));
+        }
+
+        return $value;
+    }
+}

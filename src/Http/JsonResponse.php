@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Authwerk\OAuth\Http;
+
+use Psr\Http\Message\ResponseInterface;
+
+/**
+ * A successful response whose body is a JSON object.
+ */
+final class JsonResponse
+{
+    /**
+     * @param array<string, mixed> $data
+     */
+    public function __construct(
+        public readonly array $data,
+        public readonly ResponseInterface $response,
+    ) {}
+
+    public function string(string $member): ?string
+    {
+        $value = $this->data[$member] ?? null;
+
+        return \is_string($value) ? $value : null;
+    }
+}

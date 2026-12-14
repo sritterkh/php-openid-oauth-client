@@ -1,0 +1,38 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Authwerk\OAuth\Tests\Fixtures;
+
+use Authwerk\Jose\WebToken\WebTokenJoseProvider;
+use Authwerk\OAuth\Credential\DefaultKeyProvider;
+use Authwerk\OAuth\Http\Environment;
+use Nyholm\Psr7\Factory\Psr17Factory;
+
+/**
+ * Builds an {@see Environment} with test doubles and exposes them for assertions.
+ */
+final class TestEnvironment
+{
+    public readonly MockHttpClient $http;
+    public readonly ArrayCache $cache;
+    public readonly FrozenClock $clock;
+    public readonly Environment $environment;
+
+    public function __construct()
+    {
+        $this->http = new MockHttpClient();
+        $this->cache = new ArrayCache();
+        $this->clock = new FrozenClock();
+        $factory = new Psr17Factory();
+        $this->environment = new Environment(
+            $this->http,
+            $factory,
+            $factory,
+            $this->cache,
+            new WebTokenJoseProvider(),
+            $this->clock,
+            new DefaultKeyProvider(),
+        );
+    }
+}

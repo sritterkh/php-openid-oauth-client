@@ -1,0 +1,63 @@
+{
+    "name": "authwerk/oauth-client",
+    "description": "Standards-compliant OAuth 2.x client for PHP: authorization code with PKCE, RFC 8414 metadata, private_key_jwt, RFC 9207, revocation, introspection and security profiles.",
+    "license": "MIT",
+    "type": "library",
+    "keywords": [
+        "oauth",
+        "oauth2",
+        "oauth2.1",
+        "pkce",
+        "rfc6749",
+        "rfc7636",
+        "rfc8414",
+        "rfc9207",
+        "rfc9700",
+        "private_key_jwt"
+    ],
+    "authors": [
+        {
+            "name": "Authwerk contributors",
+            "homepage": "https://github.com/authwerk/authwerk/graphs/contributors"
+        }
+    ],
+    "homepage": "https://github.com/authwerk/authwerk",
+    "support": {
+        "issues": "https://github.com/authwerk/authwerk/issues",
+        "source": "https://github.com/authwerk/authwerk",
+        "security": "https://github.com/authwerk/authwerk/security/policy"
+    },
+    "require": {
+        "php": ">=8.2",
+        "ext-json": "*",
+        "authwerk/jose": "self.version",
+        "psr/clock": "^1.0",
+        "psr/http-client": "^1.0",
+        "psr/http-factory": "^1.1",
+        "psr/http-message": "^1.1 || ^2.0",
+        "psr/log": "^2.0 || ^3.0",
+        "psr/simple-cache": "^2.0 || ^3.0"
+    },
+    "require-dev": {
+        "authwerk/jose-web-token": "self.version",
+        "nyholm/psr7": "^1.8",
+        "phpunit/phpunit": "^11.5 || ^12.5 || ^13.5"
+    },
+    "suggest": {
+        "authwerk/jose-web-token": "Default JOSE backend, needed for private_key_jwt and client_secret_jwt."
+    },
+    "minimum-stability": "stable",
+    "autoload": {
+        "psr-4": {
+            "Authwerk\\OAuth\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Authwerk\\OAuth\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
