@@ -196,9 +196,9 @@ final class ClientConfigurationBuilderTest extends TestCase
     public function mtlsClientAuthenticationRequiresTheMtlsExtension(): void
     {
         $tls = new class implements ClientAuthentication {
-            public function method(): ClientAuthenticationMethod
+            public function methods(): array
             {
-                return ClientAuthenticationMethod::TlsClientAuth;
+                return [ClientAuthenticationMethod::TlsClientAuth];
             }
 
             public function validate(EffectivePolicy $policy): array

@@ -13,7 +13,13 @@ use Authwerk\OAuth\Profile\EffectivePolicy;
  */
 interface ClientAuthentication
 {
-    public function method(): ClientAuthenticationMethod;
+    /**
+     * The methods this authentication can perform, e.g. one for a fixed method or several for automatic selection.
+     * The negotiator picks the strongest one the profiles and the server allow.
+     *
+     * @return non-empty-list<ClientAuthenticationMethod>
+     */
+    public function methods(): array;
 
     /**
      * @return list<string> violation messages, e.g. a configured algorithm the profiles do not allow
@@ -21,6 +27,8 @@ interface ClientAuthentication
     public function validate(EffectivePolicy $policy): array;
 
     /**
+     * Authenticates the request with the method in {@see ClientAuthenticationContext::$method}.
+     *
      * @throws ConfigurationException if the credentials cannot be used
      */
     public function authenticate(FormRequest $request, ClientAuthenticationContext $context): FormRequest;

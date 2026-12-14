@@ -213,12 +213,18 @@ final class ClientConfigurationBuilder
             }
         }
 
-        $method = $configuration->authentication->method();
-        if (!$policy->allowsClientAuthenticationMethod($method)) {
-            $violations[] = new Violation('profiles', \sprintf('The client authentication method "%s" is not allowed.', $method->value), Setting::ClientAuthenticationMethods->value);
+        $methods = $configuration->authentication->methods();
+        $allowed = array_filter($methods, $policy->allowsClientAuthenticationMethod(...));
+        if ($allowed === []) {
+            $violations[] = new Violation('profiles', \sprintf(
+                'The client authentication method "%s" is not allowed.',
+                implode('", "', array_map(static fn(ClientAuthenticationMethod $method): string => $method->value, $methods)),
+            ), Setting::ClientAuthenticationMethods->value);
         }
-        if (\in_array($method, [ClientAuthenticationMethod::TlsClientAuth, ClientAuthenticationMethod::SelfSignedTlsClientAuth], true) && !$configuration->hasExtension('mtls')) {
-            $violations[] = new Violation('configuration', \sprintf('The client authentication method "%s" requires the "mtls" extension.', $method->value));
+        foreach ($allowed as $method) {
+            if (\in_array($method, [ClientAuthenticationMethod::TlsClientAuth, ClientAuthenticationMethod::SelfSignedTlsClientAuth], true) && !$configuration->hasExtension('mtls')) {
+                $violations[] = new Violation('configuration', \sprintf('The client authentication method "%s" requires the "mtls" extension.', $method->value));
+            }
         }
         foreach ($configuration->authentication->validate($policy) as $message) {
             $violations[] = new Violation('configuration', $message);

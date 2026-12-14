@@ -50,7 +50,7 @@ final class ArrayConfigurationLoaderTest extends TestCase
         self::assertSame(DiscoveryMode::OpenIdConnect, $configuration->discoveryMode);
         self::assertSame(120, $configuration->metadataCacheTtl);
         self::assertSame('website', $configuration->clientId);
-        self::assertSame(ClientAuthenticationMethod::PrivateKeyJwt, $configuration->authentication->method());
+        self::assertSame(ClientAuthenticationMethod::PrivateKeyJwt, $configuration->authentication->methods()[0]);
         self::assertSame(['https://www.example.com/callback'], $configuration->redirectUris);
         self::assertSame(['openid', 'profile', 'email'], $configuration->scopes);
         self::assertSame(['baseline', 'oauth21', 'custom'], $configuration->policy->profiles);
@@ -71,7 +71,7 @@ final class ArrayConfigurationLoaderTest extends TestCase
 
         self::assertSame(TestClients::ISSUER, $configuration->issuer);
         self::assertSame(['api'], $configuration->scopes);
-        self::assertSame(ClientAuthenticationMethod::ClientSecretBasic, $configuration->authentication->method());
+        self::assertSame(ClientAuthenticationMethod::ClientSecretBasic, $configuration->authentication->methods()[0]);
     }
 
     /**
@@ -81,6 +81,9 @@ final class ArrayConfigurationLoaderTest extends TestCase
     {
         yield 'default' => [[], ClientAuthenticationMethod::None];
         yield 'none' => [['method' => 'none'], ClientAuthenticationMethod::None];
+        yield 'auto without credentials' => [['method' => 'auto'], ClientAuthenticationMethod::None];
+        yield 'auto with key and secret' => [['method' => 'auto', 'secret' => 'env://S', 'key' => 'env://K'], ClientAuthenticationMethod::PrivateKeyJwt];
+        yield 'auto with secret' => [['method' => 'auto', 'secret' => 'env://S'], ClientAuthenticationMethod::ClientSecretJwt];
         yield 'client_secret_basic' => [['method' => 'client_secret_basic', 'secret' => 'plain:s'], ClientAuthenticationMethod::ClientSecretBasic];
         yield 'client_secret_post' => [['method' => 'client_secret_post', 'secret' => 'env://S'], ClientAuthenticationMethod::ClientSecretPost];
         yield 'client_secret_jwt' => [['method' => 'client_secret_jwt', 'secret' => 'file:///s'], ClientAuthenticationMethod::ClientSecretJwt];
@@ -98,7 +101,7 @@ final class ArrayConfigurationLoaderTest extends TestCase
     {
         $configuration = ClientConfiguration::fromArray('c', ['issuer' => 'https://op.example', 'client' => ['id' => 'c', 'authentication' => $authentication]]);
 
-        self::assertSame($method, $configuration->authentication->method());
+        self::assertSame($method, $configuration->authentication->methods()[0]);
     }
 
     /**

@@ -33,7 +33,7 @@ final class IssuerIdentification implements AuthorizationResponseValidator
             return;
         }
 
-        if ($this->context->configuration->policy->requireIssuerParameter() || $this->context->metadata()->authorizationResponseIssParameterSupported()) {
+        if ($this->context->negotiated()->issuerParameterRequired) {
             throw IssuerMismatchException::create($transaction->issuer, null, 'authorization response');
         }
     }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Authwerk\OAuth\Client;
 
 use Authwerk\Jose\Algorithm\SignatureAlgorithm;
+use Authwerk\OAuth\ClientAuth\AutomaticClientAuthentication;
 use Authwerk\OAuth\ClientAuth\ClientAuthentication;
 use Authwerk\OAuth\ClientAuth\ClientSecretBasic;
 use Authwerk\OAuth\ClientAuth\ClientSecretJwt;
@@ -126,10 +127,14 @@ final class ArrayConfigurationLoader
         );
 
         return match ($method) {
+            'auto' => new AutomaticClientAuthentication(
+                isset($config['secret']) ? $secret() : null,
+                isset($config['key']) ? self::keyReference($config, $name) : null,
+            ),
             'none' => new NoClientAuthentication(),
             'client_secret_basic' => new ClientSecretBasic($secret()),
             'client_secret_post' => new ClientSecretPost($secret()),
-            'client_secret_jwt' => $algorithm === null ? new ClientSecretJwt($secret()) : new ClientSecretJwt($secret(), $algorithm),
+            'client_secret_jwt' => new ClientSecretJwt($secret(), $algorithm),
             'private_key_jwt' => new PrivateKeyJwt(self::keyReference($config, $name), $algorithm),
             default => throw ConfigurationException::invalid(\sprintf('The client authentication method "%s" is not supported.', $method)),
         };

@@ -72,7 +72,7 @@ final class ClientContextTest extends TestCase
     public static function incompatibleServers(): iterable
     {
         yield 'token endpoint without TLS' => [['token_endpoint' => 'http://op.example/token'], null, 'The token endpoint "http://op.example/token" must use https.'];
-        yield 'authentication method unsupported' => [['token_endpoint_auth_methods_supported' => ['private_key_jwt']], null, 'does not support the client authentication method "client_secret_basic"'];
+        yield 'authentication method unsupported' => [['token_endpoint_auth_methods_supported' => ['private_key_jwt']], null, 'No client authentication method is supported'];
         yield 'only plain PKCE' => [['code_challenge_methods_supported' => ['plain']], null, 'PKCE is required, but the server supports none of the allowed methods (S256).'];
         yield 'issuer parameter required' => [[], static fn(ClientConfigurationBuilder $b) => $b->setting(Setting::RequireIssuerParameter, true), 'must include "iss" in authorization responses'];
         yield 'extension needs more' => [[], static fn(ClientConfigurationBuilder $b) => $b->enable(new TestExtension('ext', [], ['No PAR endpoint.'])), 'No PAR endpoint.'];

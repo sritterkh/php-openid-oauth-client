@@ -31,3 +31,7 @@ All notable changes to `authwerk/oauth-client` are documented in this file. The 
 - `OAuthClient` facade; any number of independently configured clients can coexist.
 - PEM keys, certificates and encrypted private keys (`KeyReference::withPassphrase()`, array key `key_passphrase`);
   client assertions carry `x5t#S256`/`x5t` when the key has a certificate (required by Microsoft Entra ID).
+- Security negotiation: after discovery, the strongest combination of client authentication method, client assertion
+  algorithm, PKCE method and issuer identification supported by configuration, profiles, credentials and server is
+  chosen (`ClientContext::negotiated()`), based on a central `SecurityRanking`.
+- `AutomaticClientAuthentication` (array method `auto`) picks the strongest method for the available credentials.

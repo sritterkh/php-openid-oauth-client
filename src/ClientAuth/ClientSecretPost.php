@@ -16,9 +16,14 @@ final class ClientSecretPost implements ClientAuthentication
 {
     public function __construct(private readonly SecretReference $secret) {}
 
-    public function method(): ClientAuthenticationMethod
+    public function methods(): array
     {
-        return ClientAuthenticationMethod::ClientSecretPost;
+        return [ClientAuthenticationMethod::ClientSecretPost];
+    }
+
+    public function secret(): SecretReference
+    {
+        return $this->secret;
     }
 
     public function validate(EffectivePolicy $policy): array

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Authwerk\OAuth\Client;
 
 use Authwerk\OAuth\ClientAuth\ClientAuthenticationContext;
-use Authwerk\OAuth\ClientAuth\ClientAuthenticationMethod;
 use Authwerk\OAuth\Exception\MetadataException;
 use Authwerk\OAuth\Exception\ProviderIncompatibleException;
 use Authwerk\OAuth\Exception\TransportException;
@@ -20,6 +19,8 @@ use Authwerk\OAuth\Metadata\StaticMetadataResolver;
 use Authwerk\OAuth\Pipeline\Pipeline;
 use Authwerk\OAuth\Profile\Setting;
 use Authwerk\OAuth\Profile\Violation;
+use Authwerk\OAuth\Security\NegotiatedSecurity;
+use Authwerk\OAuth\Security\SecurityNegotiator;
 
 /**
  * Everything a protocol flow of one client needs: configuration, environment, metadata, pipeline and transport.
@@ -31,6 +32,7 @@ final class ClientContext
     public readonly MetadataResolver $metadataResolver;
     public readonly Transport $transport;
     private ?AuthorizationServerMetadata $checkedMetadata = null;
+    private ?NegotiatedSecurity $negotiated = null;
     private ?Pipeline $pipeline = null;
 
     public function __construct(
@@ -54,10 +56,24 @@ final class ClientContext
         $metadata = $this->metadataResolver->resolve();
         if ($metadata !== $this->checkedMetadata) {
             $this->assertCompatible($metadata);
+            $this->negotiated = new SecurityNegotiator($this->environment)->negotiate($this->configuration, $metadata);
             $this->checkedMetadata = $metadata;
         }
 
         return $metadata;
+    }
+
+    /**
+     * The strongest protocol options supported by configuration, profiles, credentials and server.
+     *
+     * @throws ProviderIncompatibleException if no acceptable combination exists
+     */
+    public function negotiated(): NegotiatedSecurity
+    {
+        $this->metadata();
+        \assert($this->negotiated !== null);
+
+        return $this->negotiated;
     }
 
     public function pipeline(): Pipeline
@@ -70,11 +86,15 @@ final class ClientContext
      */
     public function authenticate(FormRequest $request): FormRequest
     {
+        $negotiated = $this->negotiated();
+
         return $this->configuration->authentication->authenticate($request, new ClientAuthenticationContext(
             $this->configuration->clientId,
             $this->metadata(),
             $this->configuration->policy,
             $this->environment,
+            $negotiated->clientAuthenticationMethod,
+            $negotiated->clientAssertionAlgorithm,
         ));
     }
 
@@ -92,11 +112,6 @@ final class ClientContext
             if (\is_string($url) && !UrlPolicy::isSecure($url, $policy->requireHttps())) {
                 $violations[] = new Violation('baseline', \sprintf('The %s "%s" must use https.', str_replace('_', ' ', $endpoint), $url), Setting::RequireHttps->value);
             }
-        }
-
-        $method = $configuration->authentication->method();
-        if ($method !== ClientAuthenticationMethod::None && !\in_array($method->value, $metadata->tokenEndpointAuthMethodsSupported(), true)) {
-            $violations[] = new Violation('configuration', \sprintf('The server does not support the client authentication method "%s".', $method->value));
         }
 
         $pkceMethods = $metadata->codeChallengeMethodsSupported();

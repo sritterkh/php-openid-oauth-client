@@ -13,9 +13,9 @@ use Authwerk\OAuth\Profile\EffectivePolicy;
  */
 final class NoClientAuthentication implements ClientAuthentication
 {
-    public function method(): ClientAuthenticationMethod
+    public function methods(): array
     {
-        return ClientAuthenticationMethod::None;
+        return [ClientAuthenticationMethod::None];
     }
 
     public function validate(EffectivePolicy $policy): array

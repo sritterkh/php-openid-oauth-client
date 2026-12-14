@@ -25,14 +25,22 @@ final class PrivateKeyJwt implements ClientAuthentication
         private readonly ?SignatureAlgorithm $algorithm = null,
     ) {}
 
-    public function method(): ClientAuthenticationMethod
+    public function methods(): array
     {
-        return ClientAuthenticationMethod::PrivateKeyJwt;
+        return [ClientAuthenticationMethod::PrivateKeyJwt];
     }
 
     public function key(): KeyReference
     {
         return $this->key;
+    }
+
+    /**
+     * The configured algorithm, or null to use the negotiated one.
+     */
+    public function algorithm(): ?SignatureAlgorithm
+    {
+        return $this->algorithm;
     }
 
     public function validate(EffectivePolicy $policy): array
@@ -49,7 +57,8 @@ final class PrivateKeyJwt implements ClientAuthentication
         $keys = $context->environment->keys->keys($this->key);
         $serverAlgorithms = $context->metadata->tokenEndpointAuthSigningAlgValuesSupported();
 
-        $candidates = $this->algorithm !== null ? [$this->algorithm] : array_values(array_filter(
+        $preferred = $this->algorithm ?? $context->assertionAlgorithm;
+        $candidates = $preferred !== null ? [$preferred] : array_values(array_filter(
             $context->policy->clientAssertionSigningAlgorithms(),
             static fn(SignatureAlgorithm $algorithm): bool => !$algorithm->isSymmetric()
                 && ($serverAlgorithms === null || \in_array($algorithm->value, $serverAlgorithms, true)),

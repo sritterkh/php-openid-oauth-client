@@ -57,7 +57,7 @@ final class ClientAuthenticationTest extends TestCase
         $authentication = new NoClientAuthentication();
         $request = $authentication->authenticate($this->request(), $this->context());
 
-        self::assertSame(ClientAuthenticationMethod::None, $authentication->method());
+        self::assertSame(ClientAuthenticationMethod::None, $authentication->methods()[0]);
         self::assertSame([], $authentication->validate(EffectivePolicy::create([])));
         self::assertSame(['grant_type' => 'authorization_code', 'client_id' => 'client:1'], $request->parameters);
         self::assertSame([], $request->headers);
@@ -72,7 +72,7 @@ final class ClientAuthenticationTest extends TestCase
         $authentication = new ClientSecretBasic(SecretReference::plain('s3cr3t pässword/+'));
         $request = $authentication->authenticate($this->request(), $this->context());
 
-        self::assertSame(ClientAuthenticationMethod::ClientSecretBasic, $authentication->method());
+        self::assertSame(ClientAuthenticationMethod::ClientSecretBasic, $authentication->methods()[0]);
         self::assertSame([], $authentication->validate(EffectivePolicy::create([])));
         self::assertSame('Basic ' . base64_encode('client%3A1:s3cr3t+p%C3%A4ssword%2F%2B'), $request->headers['Authorization']);
         self::assertArrayNotHasKey('client_secret', $request->parameters);
@@ -84,7 +84,7 @@ final class ClientAuthenticationTest extends TestCase
         $authentication = new ClientSecretPost(SecretReference::plain('secret'));
         $request = $authentication->authenticate($this->request(), $this->context());
 
-        self::assertSame(ClientAuthenticationMethod::ClientSecretPost, $authentication->method());
+        self::assertSame(ClientAuthenticationMethod::ClientSecretPost, $authentication->methods()[0]);
         self::assertSame([], $authentication->validate(EffectivePolicy::create([])));
         self::assertSame('client:1', $request->parameters['client_id']);
         self::assertSame('secret', $request->parameters['client_secret']);
@@ -96,7 +96,7 @@ final class ClientAuthenticationTest extends TestCase
         $authentication = new ClientSecretJwt(SecretReference::plain(self::LONG_SECRET));
         $request = $authentication->authenticate($this->request(), $this->context());
 
-        self::assertSame(ClientAuthenticationMethod::ClientSecretJwt, $authentication->method());
+        self::assertSame(ClientAuthenticationMethod::ClientSecretJwt, $authentication->methods()[0]);
         self::assertSame(ClientAssertion::TYPE, $request->parameters['client_assertion_type']);
         $claims = $this->verify($request, new JwkSet(Jwk::fromArray(['kty' => 'oct', 'k' => rtrim(strtr(base64_encode(self::LONG_SECRET), '+/', '-_'), '=')])), SignatureAlgorithm::HS256);
         self::assertSame('client:1', $claims['iss']);
@@ -136,7 +136,7 @@ final class ClientAuthenticationTest extends TestCase
 
         $request = $authentication->authenticate($this->request(), $context);
 
-        self::assertSame(ClientAuthenticationMethod::PrivateKeyJwt, $authentication->method());
+        self::assertSame(ClientAuthenticationMethod::PrivateKeyJwt, $authentication->methods()[0]);
         self::assertSame('inline:(redacted)', $authentication->key()->describe());
         $claims = $this->verify($request, new JwkSet($key->toPublic()), SignatureAlgorithm::ES256);
         self::assertSame('client:1', $claims['iss']);
