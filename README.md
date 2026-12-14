@@ -1,0 +1,239 @@
+# authwerk/oauth-client
+
+**A standards-compliant, secure-by-default OAuth 2.x client for PHP — framework-agnostic and profile-driven.**
+
+[![CI](https://github.com/authwerk/authwerk/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/authwerk/authwerk/actions/workflows/ci.yml)
+[![Coverage](https://codecov.io/gh/authwerk/authwerk/graph/badge.svg?flag=oauth-client)](https://codecov.io/gh/authwerk/authwerk?flags[0]=oauth-client)
+[![PHPStan](https://img.shields.io/badge/PHPStan-level%20max-brightgreen.svg)](https://github.com/authwerk/authwerk/blob/main/phpstan.neon.dist)
+[![Packagist Version](https://img.shields.io/packagist/v/authwerk/oauth-client.svg)](https://packagist.org/packages/authwerk/oauth-client)
+[![Downloads](https://img.shields.io/packagist/dt/authwerk/oauth-client.svg)](https://packagist.org/packages/authwerk/oauth-client)
+[![PHP](https://img.shields.io/packagist/dependency-v/authwerk/oauth-client/php.svg)](https://packagist.org/packages/authwerk/oauth-client)
+[![License](https://img.shields.io/packagist/l/authwerk/oauth-client.svg)](LICENSE)
+
+Part of [Authwerk](https://github.com/authwerk/authwerk). The library implements the protocol; your framework
+provides routing, sessions and user management. OpenID Connect builds on this package in `authwerk/openid-connect`.
+
+> [!NOTE]
+> This is a read-only split of the Authwerk monorepository. Please open issues and pull requests
+> [there](https://github.com/authwerk/authwerk).
+
+## Features
+
+| Specification | Support |
+|---|---|
+| RFC 6749 OAuth 2.0 | Authorization code grant, refresh token grant, error responses |
+| RFC 6750 Bearer tokens | Authorization header, WWW-Authenticate parsing |
+| RFC 7636 PKCE | Always on (S256); verifier with 256 bits of entropy |
+| RFC 8414 Metadata | Discovery (RFC 8414 and OpenID Connect locations), strict issuer check, caching |
+| RFC 9207 Issuer identification | Mix-up defence, also for error responses |
+| RFC 7009 Revocation | Tokens and token sets |
+| RFC 7662 Introspection | Typed result |
+| RFC 7523 JWT client authentication | `private_key_jwt`, `client_secret_jwt` with algorithm negotiation |
+| RFC 9700 Security BCP | Baseline security profile, active by default |
+
+PAR, JAR, DPoP, mTLS, RAR, device flow, token exchange, client credentials and FAPI 2.0 follow in upcoming releases
+as extensions and profiles.
+
+## Installation
+
+```bash
+composer require authwerk/oauth-client authwerk/jose-web-token
+```
+
+You also need a PSR-18 HTTP client, PSR-17 factories and a PSR-16 cache — use what your framework provides, e.g.
+`symfony/http-client` and `nyholm/psr7`.
+
+## Quick start
+
+### 1. Environment — the services, usually provided by your DI container
+
+```php
+use Authwerk\Jose\WebToken\WebTokenJoseProvider;
+use Authwerk\OAuth\Http\Environment;
+
+$environment = new Environment(
+    httpClient: $psr18Client,
+    requestFactory: $psr17Factory,
+    streamFactory: $psr17Factory,
+    cache: $psr16Cache,          // metadata cache, namespaced per client
+    jose: new WebTokenJoseProvider(),
+    // optional: clock (PSR-20), keys (KeyProvider), logger (PSR-3)
+);
+```
+
+### 2. Configuration — what to talk to
+
+```php
+use Authwerk\OAuth\Client\ClientConfiguration;
+use Authwerk\OAuth\Client\OAuthClient;
+use Authwerk\OAuth\ClientAuth\PrivateKeyJwt;
+use Authwerk\OAuth\Credential\KeyReference;
+use Authwerk\OAuth\Profile\Profiles;
+
+$configuration = ClientConfiguration::builder('frontend')
+    ->issuer('https://id.example.com/realms/main')
+    ->clientId('website')
+    ->clientAuthentication(new PrivateKeyJwt(KeyReference::file('/etc/authwerk/website.jwk.json')))
+    ->redirectUri('https://www.example.com/auth/callback')
+    ->scopes('api', 'offline_access')
+    ->profile(Profiles::oauth21())
+    ->build(); // throws if the configuration violates the active security profiles
+
+$client = OAuthClient::create($configuration, $environment);
+```
+
+### 3. Login — in a route of your framework
+
+```php
+$redirect = $client->authorizationCode()->start();
+
+$transactionStore->save($redirect->transaction); // e.g. in the session, see "Transactions"
+return new RedirectResponse($redirect->url);
+```
+
+### 4. Callback — in the route of your redirect URI
+
+```php
+use Authwerk\OAuth\Exception\AuthwerkException;
+
+try {
+    $result = $client->authorizationCode()->complete($psr7ServerRequest, $transactionStore);
+    $tokens = $result->tokens; // TokenSet
+} catch (AuthwerkException $e) {
+    $logger->warning($e->getMessage(), $e->context());
+    // show $e->publicMessage() to the user, or map $e->errorCode() to your own messages
+}
+```
+
+### 5. Use, refresh and revoke tokens
+
+```php
+$request = $client->bearer()->authorize($apiRequest, $tokens);
+
+if ($tokens->isExpired($clock->now(), leeway: 30)) {
+    $tokens = $client->refreshTokens()->refresh($tokens);
+}
+
+$client->revocation()->revokeTokenSet($tokens);
+```
+
+## Transactions
+
+Between redirect and callback, the `AuthorizationTransaction` (state, PKCE verifier, issuer, …) must be kept
+**bound to the user agent** — never in a store shared by all users, as that would defeat the CSRF protection of
+`state`. Options:
+
+- `ArrayTransactionStore` working on a session array: `new ArrayTransactionStore($_SESSION)`
+- your own `TransactionStore` implementation on top of the framework session
+- storing `$transaction->toArray()` yourself and calling `completeWithTransaction()`
+
+Transactions expire (default 600 seconds, see `transaction_lifetime`) and can be used only once.
+
+## Configuration from arrays
+
+For configuration stored in YAML, databases or admin forms. Unknown keys are rejected.
+
+```php
+$configuration = ClientConfiguration::fromArray('frontend', [
+    'schema' => 1,
+    'issuer' => 'https://id.example.com/realms/main',
+    'discovery' => 'auto',              // auto | oauth | openid
+    'metadata_cache_ttl' => 3600,
+    'client' => [
+        'id' => 'website',
+        'authentication' => [
+            'method' => 'private_key_jwt', // none | client_secret_basic | client_secret_post | client_secret_jwt | private_key_jwt
+            'key' => 'file:///etc/authwerk/website.jwk.json',
+            'algorithm' => 'ES256',        // optional
+        ],
+    ],
+    'redirect_uris' => ['https://www.example.com/auth/callback'],
+    'scopes' => ['api', 'offline_access'],
+    'profiles' => ['oauth21'],
+    'settings' => ['max_clock_skew' => 30],
+    'extensions' => [],
+]);
+```
+
+Instead of `issuer`, a `metadata` object with the complete server metadata can be given for servers without discovery.
+
+**Secrets and keys** are references, never values: `env://VARIABLE`, `file:///path` and, for secrets the framework
+stores securely itself, `plain:value` (keys: `inline:{json}`). Implement `KeyProvider` to connect a vault.
+
+## Security profiles
+
+Profiles restrict what a client may be configured to do and what it accepts at runtime. They are checked when the
+configuration is built, when the server metadata is loaded, and when responses arrive.
+
+| Rule | `baseline` (default) | `oauth21` | `legacy` (explicit) |
+|---|---|---|---|
+| PKCE | required, S256 only | required, S256 only, server must advertise it | optional, `plain` allowed on request |
+| TLS for endpoints and redirect URIs | required (loopback excepted) | required | optional |
+| Algorithms for server-issued tokens | asymmetric only | asymmetric only | incl. HMAC |
+| Max. clock skew | 120 s | 120 s | 600 s |
+
+`baseline` (RFC 9700) is always active unless `legacy` is chosen. When profiles are combined, the strictest rule wins;
+contradictions are reported. Settings can be tightened per client:
+
+| Setting | Type | Meaning |
+|---|---|---|
+| `token_signing_algorithms` | list | Accepted algorithms for server-issued JWTs |
+| `client_assertion_signing_algorithms` | list | Algorithms for client assertions |
+| `client_authentication_methods` | list | Allowed client authentication methods |
+| `pkce_methods` | list | Allowed PKCE methods |
+| `require_pkce` | flag | PKCE for every request |
+| `require_https` | flag | TLS for endpoints and redirect URIs |
+| `require_issuer_parameter` | flag | Require `iss` in authorization responses even if not advertised |
+| `max_clock_skew` | integer | Tolerated clock difference in seconds |
+| `transaction_lifetime` | integer | Lifetime of pending authorizations in seconds |
+
+### Custom profiles
+
+```php
+use Authwerk\OAuth\ClientAuth\ClientAuthenticationMethod;
+use Authwerk\OAuth\Profile\{Profiles, Rule, SecurityProfile, Setting};
+
+final class CorporateProfile implements SecurityProfile
+{
+    public function name(): string { return 'corporate'; }
+
+    public function extends(): array { return [Profiles::oauth21()]; }
+
+    public function rules(): iterable
+    {
+        yield Rule::allow(Setting::ClientAuthenticationMethods, [ClientAuthenticationMethod::PrivateKeyJwt]);
+        yield Rule::allow(Setting::TokenSigningAlgorithms, ['PS256', 'ES256']);
+        yield Rule::enforce(Setting::RequireIssuerParameter);
+        yield Rule::maximum(Setting::MaxClockSkew, 30);
+    }
+}
+```
+
+Register it in a `ProfileRegistry` to use it by name in array configurations. `EffectivePolicy::describe()` returns
+a machine-readable description, e.g. to disable forbidden options in admin interfaces.
+
+## Error handling
+
+Every exception implements `Authwerk\OAuth\Exception\AuthwerkException`:
+
+| Method | Purpose |
+|---|---|
+| `errorCode()` | Stable `ErrorCode` enum, e.g. `protocol.access_denied` — use it as translation key |
+| `isUserFacing()` | Whether the user can act on it (denied consent, expired login session) |
+| `publicMessage()` | A message that is safe to display |
+| `context()` | Details for logging; never contains tokens, codes or secrets |
+
+Main types: `ConfigurationException`, `ProfileViolationException`, `ProviderIncompatibleException`,
+`ProtocolErrorException` (with `AccessDeniedException`, `InteractionRequiredException`, `InvalidGrantException`,
+`InvalidClientException`), `IssuerMismatchException`, `InvalidResponseException`, `TransactionException` and
+`TransportException`.
+
+## Extensions
+
+Extensions implement `Authwerk\OAuth\Extension\Extension` and contribute to the protocol pipeline (authorization
+request, request transport, authorization response, token request, token response). Enable them with
+`$builder->enable(new MyExtension())` or, via an `ExtensionRegistry`, in array configurations.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
