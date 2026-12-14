@@ -1,0 +1,47 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Authwerk\OAuth\ClientAuth;
+
+use Authwerk\Jose\Algorithm\SignatureAlgorithm;
+use Authwerk\Jose\Jwk\Jwk;
+use Authwerk\Jose\Serialization\Base64Url;
+use Authwerk\OAuth\Credential\SecretReference;
+use Authwerk\OAuth\Http\FormRequest;
+use Authwerk\OAuth\Profile\EffectivePolicy;
+use InvalidArgumentException;
+
+/**
+ * JWT client assertion signed with the client secret (OpenID Connect Core 1.0, section 9; RFC 7523).
+ *
+ * The secret must be at least as long as the HMAC output (32 bytes for HS256, RFC 7518 section 3.2).
+ */
+final class ClientSecretJwt implements ClientAuthentication
+{
+    public function __construct(
+        private readonly SecretReference $secret,
+        private readonly SignatureAlgorithm $algorithm = SignatureAlgorithm::HS256,
+    ) {
+        if (!$algorithm->isSymmetric()) {
+            throw new InvalidArgumentException('client_secret_jwt requires an HMAC algorithm (HS256, HS384 or HS512).');
+        }
+    }
+
+    public function method(): ClientAuthenticationMethod
+    {
+        return ClientAuthenticationMethod::ClientSecretJwt;
+    }
+
+    public function validate(EffectivePolicy $policy): array
+    {
+        return ClientAssertion::validateAlgorithm($this->algorithm, $policy);
+    }
+
+    public function authenticate(FormRequest $request, ClientAuthenticationContext $context): FormRequest
+    {
+        $key = Jwk::fromArray(['kty' => 'oct', 'k' => Base64Url::encode($context->environment->keys->secret($this->secret))]);
+
+        return ClientAssertion::addTo($request, $context, $key, $this->algorithm);
+    }
+}

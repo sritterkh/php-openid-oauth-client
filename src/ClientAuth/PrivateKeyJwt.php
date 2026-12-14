@@ -1,0 +1,71 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Authwerk\OAuth\ClientAuth;
+
+use Authwerk\Jose\Algorithm\SignatureAlgorithm;
+use Authwerk\Jose\Jwk\KeySelector;
+use Authwerk\OAuth\Credential\KeyReference;
+use Authwerk\OAuth\Exception\ConfigurationException;
+use Authwerk\OAuth\Http\FormRequest;
+use Authwerk\OAuth\Profile\EffectivePolicy;
+
+/**
+ * JWT client assertion signed with the client's private key (RFC 7523, OpenID Connect Core 1.0, section 9).
+ *
+ * The recommended method: no shared secret exists, and the public key can be registered or published via "jwks_uri".
+ * If no algorithm is configured, the first algorithm that the profiles allow, the server supports and a key of the
+ * referenced set can produce is used.
+ */
+final class PrivateKeyJwt implements ClientAuthentication
+{
+    public function __construct(
+        private readonly KeyReference $key,
+        private readonly ?SignatureAlgorithm $algorithm = null,
+    ) {}
+
+    public function method(): ClientAuthenticationMethod
+    {
+        return ClientAuthenticationMethod::PrivateKeyJwt;
+    }
+
+    public function key(): KeyReference
+    {
+        return $this->key;
+    }
+
+    public function validate(EffectivePolicy $policy): array
+    {
+        if ($this->algorithm?->isSymmetric() === true) {
+            return [\sprintf('private_key_jwt requires an asymmetric algorithm, "%s" given.', $this->algorithm->value)];
+        }
+
+        return ClientAssertion::validateAlgorithm($this->algorithm, $policy);
+    }
+
+    public function authenticate(FormRequest $request, ClientAuthenticationContext $context): FormRequest
+    {
+        $keys = $context->environment->keys->keys($this->key);
+        $serverAlgorithms = $context->metadata->tokenEndpointAuthSigningAlgValuesSupported();
+
+        $candidates = $this->algorithm !== null ? [$this->algorithm] : array_values(array_filter(
+            $context->policy->clientAssertionSigningAlgorithms(),
+            static fn(SignatureAlgorithm $algorithm): bool => !$algorithm->isSymmetric()
+                && ($serverAlgorithms === null || \in_array($algorithm->value, $serverAlgorithms, true)),
+        ));
+
+        foreach ($candidates as $algorithm) {
+            $signingKeys = KeySelector::forSigning($keys, $algorithm);
+            if ($signingKeys !== []) {
+                return ClientAssertion::addTo($request, $context, $signingKeys[0], $algorithm);
+            }
+        }
+
+        throw ConfigurationException::invalid(\sprintf(
+            'The key "%s" contains no private key for any usable algorithm (%s).',
+            $this->key->describe(),
+            $candidates === [] ? 'none supported by both client and server' : implode(', ', array_map(static fn(SignatureAlgorithm $a): string => $a->value, $candidates)),
+        ));
+    }
+}

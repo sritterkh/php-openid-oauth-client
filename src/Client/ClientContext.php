@@ -1,0 +1,132 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Authwerk\OAuth\Client;
+
+use Authwerk\OAuth\ClientAuth\ClientAuthenticationContext;
+use Authwerk\OAuth\ClientAuth\ClientAuthenticationMethod;
+use Authwerk\OAuth\Exception\MetadataException;
+use Authwerk\OAuth\Exception\ProviderIncompatibleException;
+use Authwerk\OAuth\Exception\TransportException;
+use Authwerk\OAuth\Http\Environment;
+use Authwerk\OAuth\Http\FormRequest;
+use Authwerk\OAuth\Http\Transport;
+use Authwerk\OAuth\Http\UrlPolicy;
+use Authwerk\OAuth\Metadata\AuthorizationServerMetadata;
+use Authwerk\OAuth\Metadata\DiscoveryMetadataResolver;
+use Authwerk\OAuth\Metadata\MetadataResolver;
+use Authwerk\OAuth\Metadata\StaticMetadataResolver;
+use Authwerk\OAuth\Pipeline\Pipeline;
+use Authwerk\OAuth\Profile\Setting;
+use Authwerk\OAuth\Profile\Violation;
+
+/**
+ * Everything a protocol flow of one client needs: configuration, environment, metadata, pipeline and transport.
+ *
+ * Metadata is checked for compatibility with the configuration and the profiles once, on first use.
+ */
+final class ClientContext
+{
+    public readonly MetadataResolver $metadataResolver;
+    public readonly Transport $transport;
+    private ?AuthorizationServerMetadata $checkedMetadata = null;
+    private ?Pipeline $pipeline = null;
+
+    public function __construct(
+        public readonly ClientConfiguration $configuration,
+        public readonly Environment $environment,
+        ?MetadataResolver $metadataResolver = null,
+    ) {
+        $this->metadataResolver = $metadataResolver ?? ($configuration->staticMetadata !== null
+            ? new StaticMetadataResolver($configuration->staticMetadata)
+            : new DiscoveryMetadataResolver($configuration->issuer, $environment, $configuration->discoveryMode, $configuration->metadataCacheTtl));
+        $this->transport = new Transport($environment);
+    }
+
+    /**
+     * @throws MetadataException
+     * @throws TransportException
+     * @throws ProviderIncompatibleException
+     */
+    public function metadata(): AuthorizationServerMetadata
+    {
+        $metadata = $this->metadataResolver->resolve();
+        if ($metadata !== $this->checkedMetadata) {
+            $this->assertCompatible($metadata);
+            $this->checkedMetadata = $metadata;
+        }
+
+        return $metadata;
+    }
+
+    public function pipeline(): Pipeline
+    {
+        return $this->pipeline ??= Pipeline::forContext($this);
+    }
+
+    /**
+     * Adds client authentication to a request for an endpoint of the authorization server.
+     */
+    public function authenticate(FormRequest $request): FormRequest
+    {
+        return $this->configuration->authentication->authenticate($request, new ClientAuthenticationContext(
+            $this->configuration->clientId,
+            $this->metadata(),
+            $this->configuration->policy,
+            $this->environment,
+        ));
+    }
+
+    /**
+     * @throws ProviderIncompatibleException
+     */
+    private function assertCompatible(AuthorizationServerMetadata $metadata): void
+    {
+        $configuration = $this->configuration;
+        $policy = $configuration->policy;
+        $violations = [];
+
+        foreach (['authorization_endpoint', 'token_endpoint', 'jwks_uri', 'revocation_endpoint', 'introspection_endpoint', 'pushed_authorization_request_endpoint'] as $endpoint) {
+            $url = $metadata->get($endpoint);
+            if (\is_string($url) && !UrlPolicy::isSecure($url, $policy->requireHttps())) {
+                $violations[] = new Violation('baseline', \sprintf('The %s "%s" must use https.', str_replace('_', ' ', $endpoint), $url), Setting::RequireHttps->value);
+            }
+        }
+
+        $method = $configuration->authentication->method();
+        if ($method !== ClientAuthenticationMethod::None && !\in_array($method->value, $metadata->tokenEndpointAuthMethodsSupported(), true)) {
+            $violations[] = new Violation('configuration', \sprintf('The server does not support the client authentication method "%s".', $method->value));
+        }
+
+        $pkceMethods = $metadata->codeChallengeMethodsSupported();
+        if ($policy->requirePkce() && $pkceMethods !== null && array_intersect($policy->pkceMethods(), $pkceMethods) === []) {
+            $violations[] = new Violation('profiles', \sprintf('PKCE is required, but the server supports none of the allowed methods (%s).', implode(', ', $policy->pkceMethods())), Setting::RequirePkce->value);
+        }
+
+        if ($policy->requireIssuerParameter() && !$metadata->authorizationResponseIssParameterSupported()) {
+            $violations[] = new Violation('profiles', 'The server must include "iss" in authorization responses (RFC 9207).', Setting::RequireIssuerParameter->value);
+        }
+
+        foreach ($configuration->extensions as $extension) {
+            foreach ($extension->checkMetadata($metadata, $configuration) as $message) {
+                $violations[] = new Violation($extension->key(), $message);
+            }
+        }
+
+        foreach ($policy->constraints() as ['profile' => $profile, 'constraint' => $constraint]) {
+            foreach ($constraint->checkMetadata($metadata, $configuration) as $message) {
+                $violations[] = new Violation($profile, $message);
+            }
+        }
+
+        if ($violations !== []) {
+            $this->environment->logger->error('The authorization server {issuer} is incompatible with the client {client}.', [
+                'issuer' => $metadata->issuer,
+                'client' => $configuration->name,
+            ]);
+
+            throw new ProviderIncompatibleException($metadata->issuer, $violations);
+        }
+    }
+}

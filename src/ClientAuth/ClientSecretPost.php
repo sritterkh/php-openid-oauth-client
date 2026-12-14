@@ -1,0 +1,36 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Authwerk\OAuth\ClientAuth;
+
+use Authwerk\OAuth\Credential\SecretReference;
+use Authwerk\OAuth\Http\FormRequest;
+use Authwerk\OAuth\Profile\EffectivePolicy;
+
+/**
+ * Client ID and secret in the request body (RFC 6749, section 2.3.1). Prefer client_secret_basic or, better,
+ * private_key_jwt.
+ */
+final class ClientSecretPost implements ClientAuthentication
+{
+    public function __construct(private readonly SecretReference $secret) {}
+
+    public function method(): ClientAuthenticationMethod
+    {
+        return ClientAuthenticationMethod::ClientSecretPost;
+    }
+
+    public function validate(EffectivePolicy $policy): array
+    {
+        return [];
+    }
+
+    public function authenticate(FormRequest $request, ClientAuthenticationContext $context): FormRequest
+    {
+        return $request->withParameters([
+            'client_id' => $context->clientId,
+            'client_secret' => $context->environment->keys->secret($this->secret),
+        ]);
+    }
+}

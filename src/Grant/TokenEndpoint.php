@@ -1,0 +1,46 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Authwerk\OAuth\Grant;
+
+use Authwerk\OAuth\Client\ClientContext;
+use Authwerk\OAuth\Exception\AuthwerkException;
+use Authwerk\OAuth\Exception\ProviderIncompatibleException;
+use Authwerk\OAuth\Grant\AuthorizationCode\AuthorizationTransaction;
+use Authwerk\OAuth\Http\FormRequest;
+use Authwerk\OAuth\Profile\Violation;
+use Authwerk\OAuth\Token\TokenSet;
+
+/**
+ * Sends token requests: applies pipeline contributors and client authentication, validates the response.
+ * Used by all grants; extensions implementing further grants can use it as well.
+ */
+final class TokenEndpoint
+{
+    public function __construct(private readonly ClientContext $context) {}
+
+    /**
+     * @param array<string, string> $parameters      the grant-specific parameters
+     * @param list<string>|null     $requestedScopes the granted scopes if the response does not list them
+     *
+     * @throws AuthwerkException
+     */
+    public function request(array $parameters, ?AuthorizationTransaction $transaction = null, ?array $requestedScopes = null): TokenSet
+    {
+        $metadata = $this->context->metadata();
+        $endpoint = $metadata->tokenEndpoint() ?? throw new ProviderIncompatibleException(
+            $metadata->issuer,
+            [new Violation('configuration', 'The server has no token endpoint.')],
+        );
+
+        $pipeline = $this->context->pipeline();
+        $request = $pipeline->contributeToTokenRequest(new FormRequest($endpoint, $parameters), $transaction);
+        $request = $this->context->authenticate($request);
+
+        $response = $this->context->transport->postForm($request, 'token endpoint');
+        $pipeline->validateTokenResponse($response, $transaction);
+
+        return TokenSet::fromResponse($response->data, $this->context->environment->clock->now(), $requestedScopes);
+    }
+}

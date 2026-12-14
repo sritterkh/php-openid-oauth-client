@@ -1,0 +1,122 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Authwerk\OAuth\Pipeline;
+
+use Authwerk\OAuth\Client\ClientContext;
+use Authwerk\OAuth\Exception\ConfigurationException;
+use Authwerk\OAuth\Grant\AuthorizationCode\AuthorizationTransaction;
+use Authwerk\OAuth\Grant\AuthorizationCode\IssuerIdentification;
+use Authwerk\OAuth\Grant\AuthorizationCode\Pkce;
+use Authwerk\OAuth\Http\FormRequest;
+use Authwerk\OAuth\Http\JsonResponse;
+
+/**
+ * The contributors of all built-in features and enabled extensions, sorted by stage.
+ *
+ * Built-in contributors (PKCE, RFC 9207 issuer identification) run first, followed by extensions in the order in
+ * which they were enabled.
+ */
+final class Pipeline
+{
+    /** @var list<AuthorizationRequestContributor> */
+    private array $authorizationRequestContributors = [];
+
+    /** @var list<AuthorizationResponseValidator> */
+    private array $authorizationResponseValidators = [];
+
+    /** @var list<TokenRequestContributor> */
+    private array $tokenRequestContributors = [];
+
+    /** @var list<TokenResponseValidator> */
+    private array $tokenResponseValidators = [];
+
+    private AuthorizationRequestTransport $authorizationRequestTransport;
+
+    /**
+     * @param iterable<object> $contributors
+     *
+     * @throws ConfigurationException if more than one authorization request transport is contributed
+     */
+    public function __construct(iterable $contributors)
+    {
+        $transport = null;
+        foreach ($contributors as $contributor) {
+            if ($contributor instanceof AuthorizationRequestContributor) {
+                $this->authorizationRequestContributors[] = $contributor;
+            }
+            if ($contributor instanceof AuthorizationResponseValidator) {
+                $this->authorizationResponseValidators[] = $contributor;
+            }
+            if ($contributor instanceof TokenRequestContributor) {
+                $this->tokenRequestContributors[] = $contributor;
+            }
+            if ($contributor instanceof TokenResponseValidator) {
+                $this->tokenResponseValidators[] = $contributor;
+            }
+            if ($contributor instanceof AuthorizationRequestTransport) {
+                if ($transport !== null) {
+                    throw ConfigurationException::invalid(\sprintf(
+                        'Only one authorization request transport can be active (%s and %s).',
+                        $transport::class,
+                        $contributor::class,
+                    ));
+                }
+                $transport = $contributor;
+            }
+        }
+
+        $this->authorizationRequestTransport = $transport ?? new QueryAuthorizationRequestTransport();
+    }
+
+    public static function forContext(ClientContext $context): self
+    {
+        $contributors = [new Pkce($context), new IssuerIdentification($context)];
+        foreach ($context->configuration->extensions as $extension) {
+            foreach ($extension->contributors($context) as $contributor) {
+                $contributors[] = $contributor;
+            }
+        }
+
+        return new self($contributors);
+    }
+
+    public function contributeToAuthorizationRequest(AuthorizationRequestBuilder $request): void
+    {
+        foreach ($this->authorizationRequestContributors as $contributor) {
+            $contributor->contributeToAuthorizationRequest($request);
+        }
+    }
+
+    public function authorizationRequestTransport(): AuthorizationRequestTransport
+    {
+        return $this->authorizationRequestTransport;
+    }
+
+    /**
+     * @param array<string, string> $parameters
+     */
+    public function validateAuthorizationResponse(array $parameters, AuthorizationTransaction $transaction): void
+    {
+        foreach ($this->authorizationResponseValidators as $validator) {
+            $validator->validateAuthorizationResponse($parameters, $transaction);
+        }
+    }
+
+    public function contributeToTokenRequest(FormRequest $request, ?AuthorizationTransaction $transaction): FormRequest
+    {
+        foreach ($this->tokenRequestContributors as $contributor) {
+            $request = $contributor->contributeToTokenRequest($request, $transaction);
+        }
+
+        return $request;
+    }
+
+    public function validateTokenResponse(JsonResponse $response, ?AuthorizationTransaction $transaction): void
+    {
+        foreach ($this->tokenResponseValidators as $validator) {
+            $validator->validateTokenResponse($response, $transaction);
+        }
+    }
+}

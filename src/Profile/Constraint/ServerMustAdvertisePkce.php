@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Authwerk\OAuth\Profile\Constraint;
+
+use Authwerk\OAuth\Client\ClientConfiguration;
+use Authwerk\OAuth\Metadata\AuthorizationServerMetadata;
+use Authwerk\OAuth\Profile\Constraint;
+
+/**
+ * The server must list S256 in "code_challenge_methods_supported". RFC 8414 defines an absent member as "PKCE is not
+ * supported"; the baseline profile tolerates the omission, stricter profiles do not.
+ */
+final class ServerMustAdvertisePkce implements Constraint
+{
+    public function checkConfiguration(ClientConfiguration $configuration): array
+    {
+        return [];
+    }
+
+    public function checkMetadata(AuthorizationServerMetadata $metadata, ClientConfiguration $configuration): array
+    {
+        return \in_array('S256', $metadata->codeChallengeMethodsSupported() ?? [], true)
+            ? []
+            : ['The authorization server must advertise PKCE with S256 in "code_challenge_methods_supported".'];
+    }
+}

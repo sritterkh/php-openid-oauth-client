@@ -1,0 +1,41 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Authwerk\OAuth\Extension;
+
+use Authwerk\OAuth\Exception\ConfigurationException;
+use Closure;
+
+/**
+ * Creates extensions from array configurations. Register a factory per extension key.
+ */
+final class ExtensionRegistry
+{
+    /** @var array<string, Closure(array<string, mixed>): Extension> */
+    private array $factories = [];
+
+    /**
+     * @param Closure(array<string, mixed>): Extension $factory receives the extension's options
+     */
+    public function register(string $key, Closure $factory): void
+    {
+        $this->factories[$key] = $factory;
+    }
+
+    /**
+     * @param array<string, mixed> $options
+     *
+     * @throws ConfigurationException
+     */
+    public function create(string $key, array $options): Extension
+    {
+        $factory = $this->factories[$key] ?? throw ConfigurationException::invalid(\sprintf('The extension "%s" is unknown.', $key));
+        $extension = $factory($options);
+        if ($extension->key() !== $key) {
+            throw ConfigurationException::invalid(\sprintf('The factory for "%s" created the extension "%s".', $key, $extension->key()));
+        }
+
+        return $extension;
+    }
+}
