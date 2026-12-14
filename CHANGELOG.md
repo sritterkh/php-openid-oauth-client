@@ -25,3 +25,7 @@ All notable changes to `authwerk/oauth-client` are documented in this file. The 
 - Authorization code grant with PKCE (RFC 7636), issuer identification (RFC 9207), `form_post` responses,
   transaction stores and refresh token grant.
 - `TokenSet` with validation, expiry handling, refresh merging and safe serialisation.
+- Bearer token usage (RFC 6750) via the Authorization header only, a robust WWW-Authenticate parser and access to
+  Bearer error parameters (including those of RFC 9470).
+- Token revocation (RFC 7009) and token introspection (RFC 7662).
+- `OAuthClient` facade; any number of independently configured clients can coexist.

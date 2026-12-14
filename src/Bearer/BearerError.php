@@ -1,0 +1,61 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Authwerk\OAuth\Bearer;
+
+use Psr\Http\Message\ResponseInterface;
+
+/**
+ * The error a resource server reports in a Bearer challenge (RFC 6750, section 3), e.g. "invalid_token" or
+ * "insufficient_scope", and further parameters such as those of RFC 9470 ("acr_values", "max_age").
+ */
+final class BearerError
+{
+    /**
+     * @param array<string, string> $parameters all challenge parameters
+     */
+    public function __construct(
+        public readonly ?string $error,
+        public readonly array $parameters,
+    ) {}
+
+    /**
+     * The Bearer challenge of a response, or null if the response has none.
+     */
+    public static function fromResponse(ResponseInterface $response): ?self
+    {
+        foreach (WwwAuthenticate::fromResponse($response) as $challenge) {
+            if ($challenge->is('Bearer')) {
+                return new self($challenge->parameter('error'), $challenge->parameters);
+            }
+        }
+
+        return null;
+    }
+
+    public function description(): ?string
+    {
+        return $this->parameters['error_description'] ?? null;
+    }
+
+    public function realm(): ?string
+    {
+        return $this->parameters['realm'] ?? null;
+    }
+
+    /**
+     * Scopes the resource server requires ("scope" parameter).
+     *
+     * @return list<string>
+     */
+    public function scopes(): array
+    {
+        return array_values(array_filter(explode(' ', $this->parameters['scope'] ?? ''), static fn(string $scope): bool => $scope !== ''));
+    }
+
+    public function parameter(string $name): ?string
+    {
+        return $this->parameters[strtolower($name)] ?? null;
+    }
+}
