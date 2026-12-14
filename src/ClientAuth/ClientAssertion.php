@@ -46,7 +46,7 @@ final class ClientAssertion
                 json_encode($claims, \JSON_THROW_ON_ERROR | \JSON_UNESCAPED_SLASHES),
                 $key,
                 $algorithm,
-                ['typ' => 'JWT'],
+                ['typ' => 'JWT'] + self::certificateHeaders($key),
             );
         } catch (JoseException|JsonException $e) {
             throw new ConfigurationException(
@@ -62,6 +62,24 @@ final class ClientAssertion
             'client_assertion_type' => self::TYPE,
             'client_assertion' => $assertion,
         ]);
+    }
+
+    /**
+     * Certificate thumbprints of the key, required by some servers (e.g. Microsoft Entra ID) to identify the key.
+     *
+     * @return array<string, string>
+     */
+    private static function certificateHeaders(Jwk $key): array
+    {
+        $headers = [];
+        foreach (['x5t#S256', 'x5t'] as $member) {
+            $value = $key->toArray()[$member] ?? null;
+            if (\is_string($value)) {
+                $headers[$member] = $value;
+            }
+        }
+
+        return $headers;
     }
 
     /**

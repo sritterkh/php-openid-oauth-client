@@ -8,6 +8,7 @@ use Authwerk\OAuth\Credential\DefaultKeyProvider;
 use Authwerk\OAuth\Credential\KeyReference;
 use Authwerk\OAuth\Credential\SecretReference;
 use Authwerk\OAuth\Exception\ConfigurationException;
+use OpenSSLAsymmetricKey;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\Attributes\TestWith;
@@ -58,6 +59,38 @@ final class DefaultKeyProviderTest extends TestCase
 
         self::assertSame('k1', $provider->keys(KeyReference::environment('AUTHWERK_TEST_KEY'))->keys()[0]?->keyId());
         self::assertSame('k1', $provider->keys(KeyReference::inline(self::JWK))->keys()[0]?->keyId());
+    }
+
+    #[Test]
+    public function itReadsPemKeysAndAssignsTheThumbprintAsKeyId(): void
+    {
+        $key = openssl_pkey_new(['private_key_type' => \OPENSSL_KEYTYPE_EC, 'curve_name' => 'prime256v1']);
+        self::assertInstanceOf(OpenSSLAsymmetricKey::class, $key);
+        $plain = self::export($key);
+        $encrypted = self::export($key, 'pass phrase');
+        file_put_contents($this->directory . '/key.pem', $encrypted);
+        putenv('AUTHWERK_TEST_SECRET=pass phrase');
+        $provider = new DefaultKeyProvider();
+
+        $fromInline = $provider->keys(KeyReference::inline($plain))->keys()[0] ?? null;
+        $fromFile = $provider->keys(KeyReference::file($this->directory . '/key.pem')->withPassphrase(SecretReference::environment('AUTHWERK_TEST_SECRET')))->keys()[0] ?? null;
+
+        self::assertNotNull($fromInline);
+        self::assertSame($fromInline->thumbprint(), $fromInline->keyId());
+        self::assertSame($fromInline->toArray(), $fromFile?->toArray());
+    }
+
+    #[Test]
+    public function encryptedPemKeysWithoutPassphraseAreConfigurationErrors(): void
+    {
+        $key = openssl_pkey_new(['private_key_type' => \OPENSSL_KEYTYPE_EC, 'curve_name' => 'prime256v1']);
+        self::assertInstanceOf(OpenSSLAsymmetricKey::class, $key);
+        $encrypted = self::export($key, 'secret');
+
+        $this->expectException(ConfigurationException::class);
+        $this->expectExceptionMessage('not a valid JWK, JWK Set or PEM key');
+
+        (new DefaultKeyProvider())->keys(KeyReference::inline($encrypted));
     }
 
     #[Test]
@@ -129,5 +162,15 @@ final class DefaultKeyProviderTest extends TestCase
         self::assertSame('env://X', SecretReference::environment('X')->describe());
         self::assertSame('file:///k', KeyReference::file('/k')->describe());
         self::assertSame('env', KeyReference::environment('X')->scheme());
+        self::assertNull(KeyReference::file('/k')->passphrase);
+        self::assertSame('env://P', KeyReference::file('/k')->withPassphrase(SecretReference::environment('P'))->passphrase?->describe());
+    }
+
+    private static function export(OpenSSLAsymmetricKey $key, ?string $passphrase = null): string
+    {
+        self::assertTrue(openssl_pkey_export($key, $pem, $passphrase));
+        self::assertIsString($pem);
+
+        return $pem;
     }
 }

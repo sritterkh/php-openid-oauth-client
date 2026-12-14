@@ -34,7 +34,7 @@ final class ArrayConfigurationLoader
 
     private const KEYS = ['schema', 'issuer', 'discovery', 'metadata', 'metadata_cache_ttl', 'client', 'redirect_uris', 'scopes', 'profiles', 'settings', 'extensions'];
     private const CLIENT_KEYS = ['id', 'authentication'];
-    private const AUTHENTICATION_KEYS = ['method', 'secret', 'key', 'algorithm'];
+    private const AUTHENTICATION_KEYS = ['method', 'secret', 'key', 'key_passphrase', 'algorithm'];
 
     private function __construct() {}
 
@@ -130,12 +130,20 @@ final class ArrayConfigurationLoader
             'client_secret_basic' => new ClientSecretBasic($secret()),
             'client_secret_post' => new ClientSecretPost($secret()),
             'client_secret_jwt' => $algorithm === null ? new ClientSecretJwt($secret()) : new ClientSecretJwt($secret(), $algorithm),
-            'private_key_jwt' => new PrivateKeyJwt(
-                KeyReference::fromString(self::string($config, 'key', $name) ?? throw ConfigurationException::invalid('The authentication method "private_key_jwt" requires "key".')),
-                $algorithm,
-            ),
+            'private_key_jwt' => new PrivateKeyJwt(self::keyReference($config, $name), $algorithm),
             default => throw ConfigurationException::invalid(\sprintf('The client authentication method "%s" is not supported.', $method)),
         };
+    }
+
+    /**
+     * @param array<string, mixed> $config
+     */
+    private static function keyReference(array $config, string $name): KeyReference
+    {
+        $reference = KeyReference::fromString(self::string($config, 'key', $name) ?? throw ConfigurationException::invalid('The authentication method "private_key_jwt" requires "key".'));
+        $passphrase = self::string($config, 'key_passphrase', $name);
+
+        return $passphrase === null ? $reference : $reference->withPassphrase(SecretReference::fromString($passphrase));
     }
 
     /**

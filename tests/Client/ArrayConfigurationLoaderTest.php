@@ -86,6 +86,7 @@ final class ArrayConfigurationLoaderTest extends TestCase
         yield 'client_secret_jwt' => [['method' => 'client_secret_jwt', 'secret' => 'file:///s'], ClientAuthenticationMethod::ClientSecretJwt];
         yield 'client_secret_jwt HS512' => [['method' => 'client_secret_jwt', 'secret' => 'file:///s', 'algorithm' => 'HS512'], ClientAuthenticationMethod::ClientSecretJwt];
         yield 'private_key_jwt' => [['method' => 'private_key_jwt', 'key' => 'env://KEY'], ClientAuthenticationMethod::PrivateKeyJwt];
+        yield 'private_key_jwt with passphrase' => [['method' => 'private_key_jwt', 'key' => 'file:///key.pem', 'key_passphrase' => 'env://PASS'], ClientAuthenticationMethod::PrivateKeyJwt];
     }
 
     /**

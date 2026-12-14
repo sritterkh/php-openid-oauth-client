@@ -13,15 +13,20 @@ use SensitiveParameter;
  * Configurations only contain references, never key material, so they can be stored and serialised safely.
  * Supported by the {@see DefaultKeyProvider}:
  *
- * - "file:///path/to/key.json"  JSON file containing a JWK or a JWK Set
- * - "env://VARIABLE"            environment variable containing a JWK or a JWK Set as JSON
- * - "inline:{...}"              the JSON itself (for tests and frameworks that store keys encrypted themselves)
+ * - "file:///path/to/key.json"  file containing a JWK, a JWK Set or PEM (key, certificate or key + certificate chain)
+ * - "env://VARIABLE"            environment variable with the same content
+ * - "inline:..."                the content itself (for tests and frameworks that store keys encrypted themselves)
+ *
+ * Encrypted PEM private keys need a passphrase, see {@see withPassphrase()}.
  *
  * Frameworks can provide their own schemes (e.g. a secret vault) through a custom {@see KeyProvider}.
  */
 final class KeyReference
 {
-    private function __construct(public readonly string $uri) {}
+    private function __construct(
+        public readonly string $uri,
+        public readonly ?SecretReference $passphrase = null,
+    ) {}
 
     /**
      * @throws ConfigurationException
@@ -48,6 +53,14 @@ final class KeyReference
     public static function inline(#[SensitiveParameter] string $json): self
     {
         return new self('inline:' . $json);
+    }
+
+    /**
+     * Returns a copy with a passphrase for encrypted PEM private keys.
+     */
+    public function withPassphrase(SecretReference $passphrase): self
+    {
+        return new self($this->uri, $passphrase);
     }
 
     public function scheme(): string

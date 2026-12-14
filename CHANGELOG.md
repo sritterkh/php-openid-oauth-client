@@ -29,3 +29,5 @@ All notable changes to `authwerk/oauth-client` are documented in this file. The 
   Bearer error parameters (including those of RFC 9470).
 - Token revocation (RFC 7009) and token introspection (RFC 7662).
 - `OAuthClient` facade; any number of independently configured clients can coexist.
+- PEM keys, certificates and encrypted private keys (`KeyReference::withPassphrase()`, array key `key_passphrase`);
+  client assertions carry `x5t#S256`/`x5t` when the key has a certificate (required by Microsoft Entra ID).

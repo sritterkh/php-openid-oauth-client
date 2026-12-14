@@ -7,17 +7,19 @@ namespace Authwerk\OAuth\Credential;
 use Authwerk\Jose\Exception\InvalidKeyException;
 use Authwerk\Jose\Jwk\Jwk;
 use Authwerk\Jose\Jwk\JwkSet;
+use Authwerk\Jose\Jwk\PemImporter;
 use Authwerk\OAuth\Exception\ConfigurationException;
 use Authwerk\OAuth\Exception\ErrorCode;
 
 /**
- * Resolves "file://", "env://", "inline:" and "plain:" references.
+ * Resolves "file://", "env://", "inline:" and "plain:" references. Keys may be JWKs, JWK Sets or PEM; PEM keys without
+ * key ID get their RFC 7638 thumbprint as "kid".
  */
 final class DefaultKeyProvider implements KeyProvider
 {
     public function keys(KeyReference $reference): JwkSet
     {
-        $json = match ($reference->scheme()) {
+        $content = match ($reference->scheme()) {
             'file' => $this->readFile(substr($reference->uri, \strlen('file://')), $reference->describe()),
             'env' => $this->readEnvironment(substr($reference->uri, \strlen('env://')), $reference->describe()),
             'inline' => substr($reference->uri, \strlen('inline:')),
@@ -25,13 +27,19 @@ final class DefaultKeyProvider implements KeyProvider
         };
 
         try {
-            $decoded = json_decode($json, true);
-            $set = \is_array($decoded) && \array_key_exists('keys', $decoded)
-                ? JwkSet::fromJson($json)
-                : new JwkSet(Jwk::fromJson($json));
+            if (str_starts_with(ltrim($content), '-----BEGIN ')) {
+                $passphrase = $reference->passphrase === null ? null : $this->secret($reference->passphrase);
+                $key = PemImporter::import($content, $passphrase);
+                $set = new JwkSet($key->keyId() === null ? $key->withKeyId($key->thumbprint()) : $key);
+            } else {
+                $decoded = json_decode($content, true);
+                $set = \is_array($decoded) && \array_key_exists('keys', $decoded)
+                    ? JwkSet::fromJson($content)
+                    : new JwkSet(Jwk::fromJson($content));
+            }
         } catch (InvalidKeyException $e) {
             throw new ConfigurationException(
-                \sprintf('The key "%s" is not a valid JWK or JWK Set: %s', $reference->describe(), $e->getMessage()),
+                \sprintf('The key "%s" is not a valid JWK, JWK Set or PEM key: %s', $reference->describe(), $e->getMessage()),
                 ErrorCode::ConfigurationInvalid,
                 ['key' => $reference->describe()],
                 $e,

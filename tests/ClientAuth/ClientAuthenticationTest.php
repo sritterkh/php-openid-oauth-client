@@ -27,6 +27,8 @@ use Authwerk\OAuth\Profile\Profiles;
 use Authwerk\OAuth\Tests\Fixtures\TestClients;
 use Authwerk\OAuth\Tests\Fixtures\TestEnvironment;
 use InvalidArgumentException;
+use OpenSSLAsymmetricKey;
+use OpenSSLCertificateSigningRequest;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -152,6 +154,32 @@ final class ClientAuthenticationTest extends TestCase
         $this->verify($request, new JwkSet($key->toPublic()), SignatureAlgorithm::ES256);
     }
 
+    /**
+     * Microsoft Entra ID identifies certificate credentials by thumbprint in the assertion header.
+     */
+    #[Test]
+    public function privateKeyJwtWithACertificateSendsItsThumbprints(): void
+    {
+        $key = openssl_pkey_new(['private_key_type' => \OPENSSL_KEYTYPE_RSA, 'private_key_bits' => 2048]);
+        self::assertInstanceOf(OpenSSLAsymmetricKey::class, $key);
+        $csrKey = $key; // passed by reference
+        $csr = openssl_csr_new(['commonName' => 'client'], $csrKey, ['digest_alg' => 'sha256']);
+        self::assertTrue($csr instanceof OpenSSLCertificateSigningRequest);
+        $certificate = openssl_csr_sign($csr, null, $key, 1, ['digest_alg' => 'sha256']);
+        self::assertNotFalse($certificate);
+        $privatePem = self::export($key);
+        self::assertTrue(openssl_x509_export($certificate, $certificatePem));
+        self::assertIsString($certificatePem);
+        $authentication = new PrivateKeyJwt(KeyReference::inline($privatePem . $certificatePem), SignatureAlgorithm::PS256);
+
+        $request = $authentication->authenticate($this->request(), $this->context());
+
+        $keys = $this->test->environment->keys->keys(KeyReference::inline($privatePem . $certificatePem));
+        $verified = (new WebTokenJwsVerifier())->verify($request->parameters['client_assertion'], $keys->toPublic(), [SignatureAlgorithm::PS256]);
+        self::assertSame($keys->keys()[0]?->toArray()['x5t#S256'] ?? null, $verified->header['x5t#S256']);
+        self::assertIsString($verified->header['x5t']);
+    }
+
     #[Test]
     public function privateKeyJwtFailsWithoutAUsableKey(): void
     {
@@ -213,5 +241,13 @@ final class ClientAuthenticationTest extends TestCase
         self::assertSame('JWT', $verified->header['typ']);
 
         return $verified->claims();
+    }
+
+    private static function export(OpenSSLAsymmetricKey $key, ?string $passphrase = null): string
+    {
+        self::assertTrue(openssl_pkey_export($key, $pem, $passphrase));
+        self::assertIsString($pem);
+
+        return $pem;
     }
 }
