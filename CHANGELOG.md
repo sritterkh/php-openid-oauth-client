@@ -39,3 +39,5 @@ All notable changes to `authwerk/oauth-client` are documented in this file. The 
   references), built-in checks and `OptionRatings` for configuration forms.
 - JWKS retrieval (`RemoteKeySetProvider`) with caching and rate-limited refresh, and `KeySetVerifier` that refreshes
   once on unknown key IDs (key rotation).
+- Error codes for OpenID Connect: `security.invalid_id_token`, `security.invalid_userinfo`,
+  `security.authentication_requirement_not_met`.

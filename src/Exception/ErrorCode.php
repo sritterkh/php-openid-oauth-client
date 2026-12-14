@@ -24,6 +24,9 @@ enum ErrorCode: string
 
     case IssuerMismatch = 'security.issuer_mismatch';
     case InvalidResponse = 'security.invalid_response';
+    case InvalidIdToken = 'security.invalid_id_token';
+    case InvalidUserInfo = 'security.invalid_userinfo';
+    case AuthenticationRequirementNotMet = 'security.authentication_requirement_not_met';
 
     case TransactionNotFound = 'transaction.not_found';
     case TransactionExpired = 'transaction.expired';
