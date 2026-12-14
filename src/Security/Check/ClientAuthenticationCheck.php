@@ -42,7 +42,8 @@ final class ClientAuthenticationCheck implements SecurityCheck
             'RFC 9700, section 2.5',
         );
 
-        if ($subject->negotiated !== null && $subject->negotiated->clientAssertionAlgorithm !== null) {
+        // For client_secret_jwt, HMAC is inherent to the method and already reflected in its rating.
+        if ($subject->negotiated !== null && $subject->negotiated->clientAssertionAlgorithm !== null && $method === ClientAuthenticationMethod::PrivateKeyJwt) {
             $algorithm = $subject->negotiated->clientAssertionAlgorithm;
             yield new Finding(
                 'client_assertion_algorithm.' . $algorithm->value,

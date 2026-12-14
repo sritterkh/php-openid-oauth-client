@@ -196,6 +196,27 @@ final class SecurityScorerTest extends TestCase
     }
 
     #[Test]
+    public function loopbackHttpIsReportedHonestly(): void
+    {
+        $configuration = ClientConfiguration::builder('local')->issuer('http://localhost:8081/realms/dev')->clientId('c')->redirectUri('http://localhost:8080/callback')->build();
+
+        $finding = new SecurityScorer()->assessConfiguration($configuration)->findingsFor('settings.require_https')[0] ?? null;
+
+        self::assertSame('transport.loopback_http', $finding?->id);
+        self::assertSame(SecurityRating::Good, $finding->rating);
+    }
+
+    #[Test]
+    public function hmacAssertionsAreNotRatedTwice(): void
+    {
+        $configuration = TestClients::configuration(customize: static fn(ClientConfigurationBuilder $b) => $b->clientAuthentication(new AutomaticClientAuthentication(SecretReference::plain('a-secret-of-forty-bytes-0123456789abcdef'))));
+
+        $report = new SecurityScorer()->assessClient(TestClients::context($this->test, $configuration));
+
+        self::assertSame(['client_authentication.client_secret_jwt'], array_map(static fn(Finding $f): string => $f->id, $report->findingsFor('client.authentication')));
+    }
+
+    #[Test]
     public function httpEndpointsOfTheServerAreFlagged(): void
     {
         $configuration = TestClients::configuration(customize: static fn(ClientConfigurationBuilder $b) => $b->profile(Profiles::legacy()));

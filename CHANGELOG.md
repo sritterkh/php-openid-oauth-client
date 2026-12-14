@@ -41,3 +41,5 @@ All notable changes to `authwerk/oauth-client` are documented in this file. The 
   once on unknown key IDs (key rotation).
 - Error codes for OpenID Connect: `security.invalid_id_token`, `security.invalid_userinfo`,
   `security.authentication_requirement_not_met`.
+- The security scorer reports plain HTTP on loopback addresses as local-development setup, and rates the assertion
+  algorithm separately only for `private_key_jwt`.

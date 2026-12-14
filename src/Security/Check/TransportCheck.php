@@ -24,17 +24,24 @@ final class TransportCheck implements SecurityCheck
         }
 
         $insecure = false;
+        $loopback = false;
         foreach ($urls as $where => $list) {
             foreach ($list as $url) {
                 if (!UrlPolicy::isSecure($url, true)) {
                     $insecure = true;
                     yield new Finding('transport.plain_http', SecurityRating::Insecure, $where, \sprintf('"%s" does not use TLS.', $url), 'Use https for all endpoints and redirect URIs.', 'RFC 9700, section 2.6');
+                } elseif (str_starts_with(strtolower($url), 'http:')) {
+                    $loopback = true;
                 }
             }
         }
 
-        if (!$insecure) {
-            yield new Finding('transport.tls', SecurityRating::Excellent, 'settings.require_https', 'All endpoints and redirect URIs use TLS.');
+        if ($insecure) {
+            return;
         }
+
+        yield $loopback
+            ? new Finding('transport.loopback_http', SecurityRating::Good, 'settings.require_https', 'Plain HTTP is used on loopback addresses, which is acceptable for local development only.', 'Use https for all non-local deployments.', 'RFC 8252, section 7.3')
+            : new Finding('transport.tls', SecurityRating::Excellent, 'settings.require_https', 'All endpoints and redirect URIs use TLS.');
     }
 }
