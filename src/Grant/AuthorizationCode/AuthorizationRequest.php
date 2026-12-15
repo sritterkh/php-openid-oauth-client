@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Authwerk\OAuth\Grant\AuthorizationCode;
 
+use Authwerk\OAuth\AuthorizationDetails\AuthorizationDetails;
 use InvalidArgumentException;
 
 /**
@@ -39,6 +40,14 @@ final class AuthorizationRequest
     public function withRedirectUri(string $redirectUri): self
     {
         return new self($this->scopes, $redirectUri, $this->parameters);
+    }
+
+    /**
+     * Requests fine-grained permissions (RFC 9396). With pushed authorization requests, they never pass the browser.
+     */
+    public function withAuthorizationDetails(AuthorizationDetails $details): self
+    {
+        return new self($this->scopes, $this->redirectUri, [...$this->parameters, 'authorization_details' => $details->toJson()]);
     }
 
     public function withParameter(string $name, string $value): self

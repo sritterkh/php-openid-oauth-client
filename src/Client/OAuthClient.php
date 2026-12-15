@@ -6,7 +6,11 @@ namespace Authwerk\OAuth\Client;
 
 use Authwerk\OAuth\Bearer\BearerTokenUsage;
 use Authwerk\OAuth\Grant\AuthorizationCode\AuthorizationCodeFlow;
+use Authwerk\OAuth\Grant\ClientCredentialsGrant;
+use Authwerk\OAuth\Grant\DeviceAuthorization\DeviceAuthorizationFlow;
+use Authwerk\OAuth\Grant\JwtBearer\JwtBearerGrant;
 use Authwerk\OAuth\Grant\RefreshTokenGrant;
+use Authwerk\OAuth\Grant\TokenExchange\TokenExchangeGrant;
 use Authwerk\OAuth\Http\Environment;
 use Authwerk\OAuth\Introspection\TokenIntrospector;
 use Authwerk\OAuth\Metadata\AuthorizationServerMetadata;
@@ -49,6 +53,26 @@ final class OAuthClient
     public function refreshTokens(): RefreshTokenGrant
     {
         return new RefreshTokenGrant($this->context);
+    }
+
+    public function clientCredentials(): ClientCredentialsGrant
+    {
+        return new ClientCredentialsGrant($this->context);
+    }
+
+    public function deviceAuthorization(): DeviceAuthorizationFlow
+    {
+        return new DeviceAuthorizationFlow($this->context);
+    }
+
+    public function tokenExchange(): TokenExchangeGrant
+    {
+        return new TokenExchangeGrant($this->context);
+    }
+
+    public function jwtBearer(): JwtBearerGrant
+    {
+        return new JwtBearerGrant($this->context);
     }
 
     public function revocation(): TokenRevoker

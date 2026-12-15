@@ -21,12 +21,13 @@ final class TokenEndpoint
     public function __construct(private readonly ClientContext $context) {}
 
     /**
-     * @param array<string, string> $parameters      the grant-specific parameters
-     * @param list<string>|null     $requestedScopes the granted scopes if the response does not list them
+     * @param array<string, string>       $parameters         the grant-specific parameters
+     * @param list<string>|null           $requestedScopes    the granted scopes if the response does not list them
+     * @param array<string, list<string>> $repeatedParameters parameters with several values, e.g. "resource"
      *
      * @throws AuthwerkException
      */
-    public function request(array $parameters, ?AuthorizationTransaction $transaction = null, ?array $requestedScopes = null): TokenSet
+    public function request(array $parameters, ?AuthorizationTransaction $transaction = null, ?array $requestedScopes = null, array $repeatedParameters = []): TokenSet
     {
         $metadata = $this->context->metadata();
         $endpoint = $metadata->tokenEndpoint() ?? throw new ProviderIncompatibleException(
@@ -35,7 +36,7 @@ final class TokenEndpoint
         );
 
         $pipeline = $this->context->pipeline();
-        $request = $pipeline->contributeToTokenRequest(new FormRequest($endpoint, $parameters), $transaction);
+        $request = $pipeline->contributeToTokenRequest(new FormRequest($endpoint, $parameters, [], $repeatedParameters), $transaction);
         $request = $this->context->authenticate($request);
 
         $response = $this->context->transport->postForm($request, 'token endpoint');

@@ -37,6 +37,11 @@ final class OAuthClientTest extends TestCase
         $client->revocation()->revoke('rt');
         self::assertFalse($client->introspection()->introspect('at2')->active);
         self::assertCount(3, $test->http->requests);
+
+        self::assertInstanceOf(\Authwerk\OAuth\Grant\ClientCredentialsGrant::class, $client->clientCredentials());
+        self::assertInstanceOf(\Authwerk\OAuth\Grant\DeviceAuthorization\DeviceAuthorizationFlow::class, $client->deviceAuthorization());
+        self::assertInstanceOf(\Authwerk\OAuth\Grant\TokenExchange\TokenExchangeGrant::class, $client->tokenExchange());
+        self::assertInstanceOf(\Authwerk\OAuth\Grant\JwtBearer\JwtBearerGrant::class, $client->jwtBearer());
     }
 
     #[Test]

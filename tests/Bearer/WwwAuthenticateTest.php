@@ -87,4 +87,21 @@ final class WwwAuthenticateTest extends TestCase
         self::assertNull(BearerError::fromResponse(new Response(500)));
         self::assertSame([], new BearerError(null, [])->scopes());
     }
+
+    #[Test]
+    public function stepUpChallengesAreRecognised(): void
+    {
+        $response = new \Nyholm\Psr7\Response(401, ['WWW-Authenticate' => 'Bearer error="insufficient_user_authentication", error_description="A different authentication level is required", acr_values="phr phrh", max_age="300"']);
+        $error = BearerError::fromResponse($response);
+
+        self::assertNotNull($error);
+        self::assertTrue($error->isInsufficientUserAuthentication());
+        self::assertSame(['phr', 'phrh'], $error->acrValues());
+        self::assertSame(300, $error->maxAge());
+
+        $plain = new BearerError('invalid_token', ['max_age' => 'soon']);
+        self::assertFalse($plain->isInsufficientUserAuthentication());
+        self::assertSame([], $plain->acrValues());
+        self::assertNull($plain->maxAge());
+    }
 }

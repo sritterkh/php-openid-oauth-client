@@ -37,7 +37,7 @@ final class Transport
         $request = $this->environment->requestFactory->createRequest('POST', $form->uri)
             ->withHeader('Accept', 'application/json')
             ->withHeader('Content-Type', 'application/x-www-form-urlencoded')
-            ->withBody($this->environment->streamFactory->createStream(http_build_query($form->parameters, '', '&', \PHP_QUERY_RFC1738)));
+            ->withBody($this->environment->streamFactory->createStream($form->body()));
 
         foreach ($form->headers as $name => $value) {
             $request = $request->withHeader($name, $value);

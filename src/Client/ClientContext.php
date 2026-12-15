@@ -107,7 +107,7 @@ final class ClientContext
         $policy = $configuration->policy;
         $violations = [];
 
-        foreach (['authorization_endpoint', 'token_endpoint', 'jwks_uri', 'revocation_endpoint', 'introspection_endpoint', 'pushed_authorization_request_endpoint'] as $endpoint) {
+        foreach (['authorization_endpoint', 'token_endpoint', 'jwks_uri', 'revocation_endpoint', 'introspection_endpoint', 'pushed_authorization_request_endpoint', 'device_authorization_endpoint'] as $endpoint) {
             $url = $metadata->get($endpoint);
             if (\is_string($url) && !UrlPolicy::isSecure($url, $policy->requireHttps())) {
                 $violations[] = new Violation('baseline', \sprintf('The %s "%s" must use https.', str_replace('_', ' ', $endpoint), $url), Setting::RequireHttps->value);

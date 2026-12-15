@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Authwerk\OAuth\Token;
 
+use Authwerk\OAuth\AuthorizationDetails\AuthorizationDetails;
 use Authwerk\OAuth\Exception\InvalidResponseException;
 use DateTimeImmutable;
 use InvalidArgumentException;
@@ -95,6 +96,16 @@ final class TokenSet
     /**
      * Any member of the token response, e.g. "id_token".
      */
+    /**
+     * The authorization details granted with the tokens (RFC 9396, section 7), or null if none were returned.
+     *
+     * @throws \Authwerk\OAuth\Exception\InvalidResponseException if they are malformed
+     */
+    public function authorizationDetails(): ?AuthorizationDetails
+    {
+        return AuthorizationDetails::fromResponse($this->parameters['authorization_details'] ?? null);
+    }
+
     public function parameter(string $name): mixed
     {
         return $this->parameters[$name] ?? null;

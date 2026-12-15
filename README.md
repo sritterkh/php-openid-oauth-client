@@ -21,8 +21,13 @@ provides routing, sessions and user management. OpenID Connect builds on this pa
 
 | Specification | Support |
 |---|---|
-| RFC 6749 OAuth 2.0 | Authorization code grant, refresh token grant, error responses |
+| RFC 6749 OAuth 2.0 | Authorization code, refresh token and client credentials grants (with token cache), error responses |
 | RFC 6750 Bearer tokens | Authorization header, WWW-Authenticate parsing |
+| RFC 8628 Device authorization | Start, single polls for web apps, `await()` honouring `interval` and `slow_down` |
+| RFC 8693 Token exchange | Impersonation and delegation, repeated `audience` and `resource` |
+| RFC 7523 / RFC 7521 JWT bearer grant | Assertion creation with the configured key types and profile algorithms |
+| RFC 9396 Rich authorization requests | `authorization_details` in authorization, PAR and token requests, granted details in `TokenSet` |
+| RFC 9470 Step-up authentication | `insufficient_user_authentication` challenges with `acr_values` and `max_age` |
 | RFC 7636 PKCE | Always on (S256); verifier with 256 bits of entropy |
 | RFC 8414 Metadata | Discovery (RFC 8414 and OpenID Connect locations), strict issuer check, caching |
 | RFC 9207 Issuer identification | Mix-up defence, also for error responses |
@@ -33,8 +38,7 @@ provides routing, sessions and user management. OpenID Connect builds on this pa
 | RFC 9700 Security BCP | Baseline security profile, active by default |
 | — | Negotiation of the strongest common options, security scorer for configuration UIs |
 
-JAR, DPoP, mTLS, RAR, device flow, token exchange, client credentials and FAPI 2.0 follow in upcoming releases
-as extensions and profiles.
+JAR, DPoP, mTLS and FAPI 2.0 follow in upcoming releases as extensions and profiles.
 
 ## Installation
 
@@ -117,6 +121,45 @@ if ($tokens->isExpired($clock->now(), leeway: 30)) {
 }
 
 $client->revocation()->revokeTokenSet($tokens);
+```
+
+## Further grants
+
+```php
+// Client credentials (confidential clients); token() reuses a cached token until shortly before it expires
+$tokens = $client->clientCredentials()->token(['reports:read']);
+
+// Device authorization (TVs, CLI tools)
+$authorization = $client->deviceAuthorization()->start(['profile']);
+echo "Open {$authorization->verificationUri} and enter {$authorization->userCode}";
+$tokens = $client->deviceAuthorization()->await($authorization);
+// Web apps: keep $authorization->toArray() and call poll() per request instead of await()
+
+// Token exchange: a backend exchanges the user's token for a downstream API
+$result = $client->tokenExchange()->exchange(
+    TokenExchangeRequest::forSubject($userAccessToken)->withAudience('orders')->withScopes('orders:read'),
+);
+
+// JWT bearer grant
+$assertion = $client->jwtBearer()->createAssertion(KeyReference::file('/etc/authwerk/service.pem'), SignatureAlgorithm::ES256, 'service', 'alice');
+$tokens = $client->jwtBearer()->request($assertion, ['api']);
+```
+
+Rich authorization requests (RFC 9396) work with every grant:
+
+```php
+$details = AuthorizationDetails::of(['type' => 'payment_initiation', 'instructedAmount' => ['currency' => 'EUR', 'amount' => '45.00']]);
+$redirect = $client->authorizationCode()->start(new AuthorizationRequest()->withAuthorizationDetails($details));
+// later: $tokens->authorizationDetails()?->ofType('payment_initiation') — what was actually granted
+```
+
+Resource servers asking for a stronger authentication (RFC 9470):
+
+```php
+$challenge = BearerError::fromResponse($apiResponse);
+if ($challenge?->isInsufficientUserAuthentication()) {
+    // authwerk/openid-connect: $rp->authorize(AuthenticationRequest::forStepUp($challenge))
+}
 ```
 
 ## Transactions

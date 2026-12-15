@@ -8,6 +8,9 @@ All notable changes to `authwerk/oauth-client` are documented in this file. The 
 
 ### Added
 
+- Client credentials grant with token cache, device authorization grant (RFC 8628), token exchange (RFC 8693),
+  JWT bearer grant with assertion creation (RFC 7523), rich authorization requests (RFC 9396) for all grants,
+  step-up challenges of resource servers (RFC 9470), repeated form parameters.
 - Exception hierarchy with stable error codes, user-facing messages and log context.
 - `Environment` bundling PSR-18, PSR-17, PSR-16, PSR-20, PSR-3 services, the JOSE backend and key resolution.
 - HTTP transport with OAuth error response handling and response size limits.

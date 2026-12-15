@@ -54,6 +54,36 @@ final class BearerError
         return array_values(array_filter(explode(' ', $this->parameters['scope'] ?? ''), static fn(string $scope): bool => $scope !== ''));
     }
 
+    /**
+     * The resource server requires a stronger or fresher user authentication (RFC 9470, section 3): obtain new tokens
+     * with {@see acrValues()} and {@see maxAge()}, e.g. with AuthenticationRequest::forStepUp() of
+     * authwerk/openid-connect.
+     */
+    public function isInsufficientUserAuthentication(): bool
+    {
+        return $this->error === 'insufficient_user_authentication';
+    }
+
+    /**
+     * Required authentication context classes ("acr_values", RFC 9470).
+     *
+     * @return list<string>
+     */
+    public function acrValues(): array
+    {
+        return array_values(array_filter(explode(' ', $this->parameters['acr_values'] ?? ''), static fn(string $value): bool => $value !== ''));
+    }
+
+    /**
+     * Maximum age of the authentication in seconds ("max_age", RFC 9470), or null.
+     */
+    public function maxAge(): ?int
+    {
+        $maxAge = $this->parameters['max_age'] ?? null;
+
+        return $maxAge !== null && ctype_digit($maxAge) ? (int) $maxAge : null;
+    }
+
     public function parameter(string $name): ?string
     {
         return $this->parameters[strtolower($name)] ?? null;

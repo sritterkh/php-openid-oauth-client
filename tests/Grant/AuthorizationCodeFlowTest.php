@@ -46,6 +46,20 @@ final class AuthorizationCodeFlowTest extends TestCase
     }
 
     #[Test]
+    public function authorizationDetailsAreRequestedIfTheServerSupportsTheirTypes(): void
+    {
+        $details = \Authwerk\OAuth\AuthorizationDetails\AuthorizationDetails::of(['type' => 'payment_initiation']);
+        $flow = new AuthorizationCodeFlow(TestClients::context($this->test, TestClients::configuration(['authorization_details_types_supported' => ['payment_initiation']])));
+
+        $query = $this->query($flow->start(new AuthorizationRequest()->withAuthorizationDetails($details))->url);
+        self::assertSame('[{"type":"payment_initiation"}]', $query['authorization_details']);
+
+        $flow = new AuthorizationCodeFlow(TestClients::context($this->test, TestClients::configuration(['authorization_details_types_supported' => ['account_information']])));
+        $this->expectException(\Authwerk\OAuth\Exception\ProviderIncompatibleException::class);
+        $flow->start(new AuthorizationRequest()->withAuthorizationDetails($details));
+    }
+
+    #[Test]
     public function startBuildsTheAuthorizationRequest(): void
     {
         $redirect = $this->flow()->start(new AuthorizationRequest()->withParameter('login_hint', 'alice@example.org'));

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Authwerk\OAuth\Grant\AuthorizationCode;
 
 use Authwerk\Jose\Serialization\Base64Url;
+use Authwerk\OAuth\AuthorizationDetails\AuthorizationDetails;
 use Authwerk\OAuth\Client\ClientContext;
 use Authwerk\OAuth\Exception\AuthwerkException;
 use Authwerk\OAuth\Exception\InvalidResponseException;
@@ -51,6 +52,10 @@ final class AuthorizationCodeFlow
         ];
         if ($scopes !== []) {
             $parameters['scope'] = implode(' ', $scopes);
+        }
+
+        if (isset($request->parameters['authorization_details'])) {
+            AuthorizationDetails::fromResponse($request->parameters['authorization_details'])?->assertSupportedBy($metadata);
         }
 
         $builder = new AuthorizationRequestBuilder($this->context, [...$parameters, ...$request->parameters]);
