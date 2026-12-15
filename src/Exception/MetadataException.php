@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Exception;
+namespace Sritterkh\OAuth\Exception;
 
 /**
  * Authorization server metadata is invalid, e.g. the "issuer" does not match (RFC 8414, section 3.3).
  */
-final class MetadataException extends AbstractAuthwerkException
+final class MetadataException extends AbstractOAuthException
 {
     /**
      * @param array<string, scalar|null> $context

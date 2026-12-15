@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Http;
+namespace Sritterkh\OAuth\Tests\Http;
 
-use Authwerk\OAuth\Exception\InvalidGrantException;
-use Authwerk\OAuth\Exception\TransportException;
-use Authwerk\OAuth\Http\FormRequest;
-use Authwerk\OAuth\Http\JsonResponse;
-use Authwerk\OAuth\Http\Transport;
-use Authwerk\OAuth\Tests\Fixtures\NetworkException;
-use Authwerk\OAuth\Tests\Fixtures\TestEnvironment;
 use Nyholm\Psr7\Request;
 use Nyholm\Psr7\Response;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\OAuth\Exception\InvalidGrantException;
+use Sritterkh\OAuth\Exception\TransportException;
+use Sritterkh\OAuth\Http\FormRequest;
+use Sritterkh\OAuth\Http\JsonResponse;
+use Sritterkh\OAuth\Http\Transport;
+use Sritterkh\OAuth\Tests\Fixtures\NetworkException;
+use Sritterkh\OAuth\Tests\Fixtures\TestEnvironment;
 
 #[CoversClass(Transport::class)]
 #[CoversClass(FormRequest::class)]

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Security;
+namespace Sritterkh\OAuth\Security;
 
-use Authwerk\Jose\Algorithm\SignatureAlgorithm;
-use Authwerk\OAuth\ClientAuth\ClientAuthenticationMethod;
-use Authwerk\OAuth\Profile\Setting;
+use Sritterkh\Jose\Algorithm\SignatureAlgorithm;
+use Sritterkh\OAuth\ClientAuth\ClientAuthenticationMethod;
+use Sritterkh\OAuth\Profile\Setting;
 
 /**
  * Ratings of individual options, e.g. to annotate select boxes and inputs in configuration forms.

@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Grant;
+namespace Sritterkh\OAuth\Tests\Grant;
 
-use Authwerk\OAuth\AuthorizationDetails\AuthorizationDetails;
-use Authwerk\OAuth\Client\ClientConfigurationBuilder;
-use Authwerk\OAuth\ClientAuth\NoClientAuthentication;
-use Authwerk\OAuth\Exception\ConfigurationException;
-use Authwerk\OAuth\Grant\ClientCredentialsGrant;
-use Authwerk\OAuth\Tests\Fixtures\TestClients;
-use Authwerk\OAuth\Tests\Fixtures\TestEnvironment;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\OAuth\AuthorizationDetails\AuthorizationDetails;
+use Sritterkh\OAuth\Client\ClientConfigurationBuilder;
+use Sritterkh\OAuth\ClientAuth\NoClientAuthentication;
+use Sritterkh\OAuth\Exception\ConfigurationException;
+use Sritterkh\OAuth\Grant\ClientCredentialsGrant;
+use Sritterkh\OAuth\Tests\Fixtures\TestClients;
+use Sritterkh\OAuth\Tests\Fixtures\TestEnvironment;
 
 #[CoversClass(ClientCredentialsGrant::class)]
 final class ClientCredentialsGrantTest extends TestCase

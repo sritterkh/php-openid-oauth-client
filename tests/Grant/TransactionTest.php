@@ -2,14 +2,8 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Grant;
+namespace Sritterkh\OAuth\Tests\Grant;
 
-use Authwerk\OAuth\Exception\TransactionException;
-use Authwerk\OAuth\Grant\AuthorizationCode\ArrayTransactionStore;
-use Authwerk\OAuth\Grant\AuthorizationCode\AuthorizationRequest;
-use Authwerk\OAuth\Grant\AuthorizationCode\AuthorizationTransaction;
-use Authwerk\OAuth\Grant\AuthorizationCode\InMemoryTransactionStore;
-use Authwerk\OAuth\Tests\Fixtures\FrozenClock;
 use DateTimeImmutable;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -17,6 +11,12 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\OAuth\Exception\TransactionException;
+use Sritterkh\OAuth\Grant\AuthorizationCode\ArrayTransactionStore;
+use Sritterkh\OAuth\Grant\AuthorizationCode\AuthorizationRequest;
+use Sritterkh\OAuth\Grant\AuthorizationCode\AuthorizationTransaction;
+use Sritterkh\OAuth\Grant\AuthorizationCode\InMemoryTransactionStore;
+use Sritterkh\OAuth\Tests\Fixtures\FrozenClock;
 
 #[CoversClass(AuthorizationTransaction::class)]
 #[CoversClass(InMemoryTransactionStore::class)]
@@ -94,14 +94,14 @@ final class TransactionTest extends TestCase
         $store->save(self::transaction('a'));
 
         self::assertSame('kept', $session['other']);
-        self::assertIsArray($session['authwerk_transactions']);
-        self::assertArrayHasKey('a', $session['authwerk_transactions']);
+        self::assertIsArray($session['oauth_transactions']);
+        self::assertArrayHasKey('a', $session['oauth_transactions']);
 
         $copy = $session;
         $restoredStore = new ArrayTransactionStore($copy);
         self::assertSame('a', $restoredStore->take('a')?->state);
         self::assertNull($restoredStore->take('a'));
-        self::assertSame([], $copy['authwerk_transactions']);
+        self::assertSame([], $copy['oauth_transactions']);
     }
 
     #[Test]
@@ -126,7 +126,7 @@ final class TransactionTest extends TestCase
     #[TestWith([['a' => ['v' => 99]]])]
     public function theArrayStoreToleratesCorruptData(mixed $stored): void
     {
-        $session = ['authwerk_transactions' => $stored];
+        $session = ['oauth_transactions' => $stored];
 
         self::assertNull(new ArrayTransactionStore($session)->take('a'));
     }

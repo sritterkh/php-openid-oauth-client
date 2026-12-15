@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Credential;
+namespace Sritterkh\OAuth\Credential;
 
-use Authwerk\Jose\Jwk\JwkSet;
-use Authwerk\OAuth\Exception\ConfigurationException;
+use Sritterkh\Jose\Jwk\JwkSet;
+use Sritterkh\OAuth\Exception\ConfigurationException;
 
 /**
  * Resolves key and secret references. Implement this to connect a framework's secret storage.

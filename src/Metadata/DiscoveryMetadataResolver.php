@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Metadata;
+namespace Sritterkh\OAuth\Metadata;
 
-use Authwerk\OAuth\Exception\MetadataException;
-use Authwerk\OAuth\Exception\ProtocolErrorException;
-use Authwerk\OAuth\Exception\TransportException;
-use Authwerk\OAuth\Http\Environment;
-use Authwerk\OAuth\Http\Transport;
+use Sritterkh\OAuth\Exception\MetadataException;
+use Sritterkh\OAuth\Exception\ProtocolErrorException;
+use Sritterkh\OAuth\Exception\TransportException;
+use Sritterkh\OAuth\Http\Environment;
+use Sritterkh\OAuth\Http\Transport;
 
 /**
  * Discovers metadata from the well-known locations of the issuer and caches it (PSR-16).
@@ -91,6 +91,6 @@ final class DiscoveryMetadataResolver implements MetadataResolver
 
     private function cacheKey(): string
     {
-        return 'authwerk.metadata.' . hash('sha256', $this->mode->value . "\n" . $this->issuer);
+        return 'oauth.metadata.' . hash('sha256', $this->mode->value . "\n" . $this->issuer);
     }
 }

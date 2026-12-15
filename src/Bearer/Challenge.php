@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Bearer;
+namespace Sritterkh\OAuth\Bearer;
 
 /**
  * One authentication challenge of a WWW-Authenticate header (RFC 9110, section 11.6.1).

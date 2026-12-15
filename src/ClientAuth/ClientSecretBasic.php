@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\ClientAuth;
+namespace Sritterkh\OAuth\ClientAuth;
 
-use Authwerk\OAuth\Credential\SecretReference;
-use Authwerk\OAuth\Http\FormRequest;
-use Authwerk\OAuth\Profile\EffectivePolicy;
+use Sritterkh\OAuth\Credential\SecretReference;
+use Sritterkh\OAuth\Http\FormRequest;
+use Sritterkh\OAuth\Profile\EffectivePolicy;
 
 /**
  * HTTP Basic authentication with client ID and secret (RFC 6749, section 2.3.1). Both values are form-urlencoded

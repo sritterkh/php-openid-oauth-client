@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Profile;
+namespace Sritterkh\OAuth\Profile;
 
-use Authwerk\Jose\Algorithm\SignatureAlgorithm;
-use Authwerk\OAuth\ClientAuth\ClientAuthenticationMethod;
-use Authwerk\OAuth\Exception\ProfileViolationException;
 use BackedEnum;
+use Sritterkh\Jose\Algorithm\SignatureAlgorithm;
+use Sritterkh\OAuth\ClientAuth\ClientAuthenticationMethod;
+use Sritterkh\OAuth\Exception\ProfileViolationException;
 
 /**
  * The result of combining all active security profiles with the configured settings.

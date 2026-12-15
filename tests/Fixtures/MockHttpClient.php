@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Fixtures;
+namespace Sritterkh\OAuth\Tests\Fixtures;
 
 use Closure;
 use LogicException;

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Http;
+namespace Sritterkh\OAuth\Http;
 
 /**
  * An immutable form-encoded POST request to an authorization server endpoint (token, revocation, introspection, ...).

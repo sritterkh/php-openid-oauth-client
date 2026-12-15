@@ -2,36 +2,36 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\ClientAuth;
+namespace Sritterkh\OAuth\Tests\ClientAuth;
 
-use Authwerk\Jose\Algorithm\SignatureAlgorithm;
-use Authwerk\Jose\Jwk\Jwk;
-use Authwerk\Jose\Jwk\JwkSet;
-use Authwerk\Jose\WebToken\WebTokenJwsVerifier;
-use Authwerk\Jose\WebToken\WebTokenKeyGenerator;
-use Authwerk\OAuth\ClientAuth\ClientAssertion;
-use Authwerk\OAuth\ClientAuth\ClientAuthenticationContext;
-use Authwerk\OAuth\ClientAuth\ClientAuthenticationMethod;
-use Authwerk\OAuth\ClientAuth\ClientSecretBasic;
-use Authwerk\OAuth\ClientAuth\ClientSecretJwt;
-use Authwerk\OAuth\ClientAuth\ClientSecretPost;
-use Authwerk\OAuth\ClientAuth\NoClientAuthentication;
-use Authwerk\OAuth\ClientAuth\PrivateKeyJwt;
-use Authwerk\OAuth\Credential\KeyReference;
-use Authwerk\OAuth\Credential\SecretReference;
-use Authwerk\OAuth\Exception\ConfigurationException;
-use Authwerk\OAuth\Http\FormRequest;
-use Authwerk\OAuth\Metadata\AuthorizationServerMetadata;
-use Authwerk\OAuth\Profile\EffectivePolicy;
-use Authwerk\OAuth\Profile\Profiles;
-use Authwerk\OAuth\Tests\Fixtures\TestClients;
-use Authwerk\OAuth\Tests\Fixtures\TestEnvironment;
 use InvalidArgumentException;
 use OpenSSLAsymmetricKey;
 use OpenSSLCertificateSigningRequest;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\Jose\Algorithm\SignatureAlgorithm;
+use Sritterkh\Jose\Jwk\Jwk;
+use Sritterkh\Jose\Jwk\JwkSet;
+use Sritterkh\Jose\WebToken\WebTokenJwsVerifier;
+use Sritterkh\Jose\WebToken\WebTokenKeyGenerator;
+use Sritterkh\OAuth\ClientAuth\ClientAssertion;
+use Sritterkh\OAuth\ClientAuth\ClientAuthenticationContext;
+use Sritterkh\OAuth\ClientAuth\ClientAuthenticationMethod;
+use Sritterkh\OAuth\ClientAuth\ClientSecretBasic;
+use Sritterkh\OAuth\ClientAuth\ClientSecretJwt;
+use Sritterkh\OAuth\ClientAuth\ClientSecretPost;
+use Sritterkh\OAuth\ClientAuth\NoClientAuthentication;
+use Sritterkh\OAuth\ClientAuth\PrivateKeyJwt;
+use Sritterkh\OAuth\Credential\KeyReference;
+use Sritterkh\OAuth\Credential\SecretReference;
+use Sritterkh\OAuth\Exception\ConfigurationException;
+use Sritterkh\OAuth\Http\FormRequest;
+use Sritterkh\OAuth\Metadata\AuthorizationServerMetadata;
+use Sritterkh\OAuth\Profile\EffectivePolicy;
+use Sritterkh\OAuth\Profile\Profiles;
+use Sritterkh\OAuth\Tests\Fixtures\TestClients;
+use Sritterkh\OAuth\Tests\Fixtures\TestEnvironment;
 
 #[CoversClass(NoClientAuthentication::class)]
 #[CoversClass(ClientSecretBasic::class)]

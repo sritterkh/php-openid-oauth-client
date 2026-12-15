@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Grant\AuthorizationCode;
+namespace Sritterkh\OAuth\Grant\AuthorizationCode;
 
 /**
  * The result of starting an authorization: the URL to redirect the user agent to, and the transaction the

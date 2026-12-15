@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Credential;
+namespace Sritterkh\OAuth\Credential;
 
-use Authwerk\OAuth\Exception\ConfigurationException;
 use SensitiveParameter;
+use Sritterkh\OAuth\Exception\ConfigurationException;
 
 /**
  * A reference to a secret (e.g. a client secret), resolved by a {@see KeyProvider} at runtime.

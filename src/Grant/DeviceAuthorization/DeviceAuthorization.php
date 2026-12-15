@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Grant\DeviceAuthorization;
+namespace Sritterkh\OAuth\Grant\DeviceAuthorization;
 
-use Authwerk\OAuth\Exception\InvalidResponseException;
 use DateTimeImmutable;
 use InvalidArgumentException;
 use SensitiveParameter;
+use Sritterkh\OAuth\Exception\InvalidResponseException;
 
 /**
  * A pending device authorization (RFC 8628, section 3.2): show the user code and verification URI to the user, then

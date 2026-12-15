@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Profile\Constraint;
+namespace Sritterkh\OAuth\Profile\Constraint;
 
-use Authwerk\OAuth\Client\ClientConfiguration;
-use Authwerk\OAuth\Metadata\AuthorizationServerMetadata;
-use Authwerk\OAuth\Profile\Constraint;
+use Sritterkh\OAuth\Client\ClientConfiguration;
+use Sritterkh\OAuth\Metadata\AuthorizationServerMetadata;
+use Sritterkh\OAuth\Profile\Constraint;
 
 /**
  * The server must list S256 in "code_challenge_methods_supported". RFC 8414 defines an absent member as "PKCE is not

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Metadata;
+namespace Sritterkh\OAuth\Metadata;
 
-use Authwerk\OAuth\Exception\MetadataException;
-use Authwerk\OAuth\Exception\TransportException;
+use Sritterkh\OAuth\Exception\MetadataException;
+use Sritterkh\OAuth\Exception\TransportException;
 
 /**
  * Provides the metadata of the authorization server a client talks to.

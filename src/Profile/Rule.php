@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Profile;
+namespace Sritterkh\OAuth\Profile;
 
 use BackedEnum;
 use InvalidArgumentException;

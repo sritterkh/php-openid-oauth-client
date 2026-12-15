@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Extension;
+namespace Sritterkh\OAuth\Extension;
 
-use Authwerk\OAuth\Exception\ConfigurationException;
 use Closure;
+use Sritterkh\OAuth\Exception\ConfigurationException;
 
 /**
  * Creates extensions from array configurations. Register a factory per extension key.

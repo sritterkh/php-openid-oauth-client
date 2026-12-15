@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Fixtures;
+namespace Sritterkh\OAuth\Tests\Fixtures;
 
-use Authwerk\OAuth\Client\ClientConfiguration;
-use Authwerk\OAuth\Client\ClientContext;
-use Authwerk\OAuth\Extension\Extension;
-use Authwerk\OAuth\Metadata\AuthorizationServerMetadata;
+use Sritterkh\OAuth\Client\ClientConfiguration;
+use Sritterkh\OAuth\Client\ClientContext;
+use Sritterkh\OAuth\Extension\Extension;
+use Sritterkh\OAuth\Metadata\AuthorizationServerMetadata;
 
 /**
  * A configurable extension for tests.

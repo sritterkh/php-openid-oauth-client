@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Exception;
+namespace Sritterkh\OAuth\Exception;
 
 /**
  * The client configuration is incomplete or invalid. This is a programming or setup error, never a user error.
  */
-final class ConfigurationException extends AbstractAuthwerkException
+final class ConfigurationException extends AbstractOAuthException
 {
     /**
      * @param array<string, scalar|null> $context

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Security;
+namespace Sritterkh\OAuth\Security;
 
 /**
  * The result of a security assessment.

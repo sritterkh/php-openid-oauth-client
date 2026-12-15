@@ -2,23 +2,23 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Security;
+namespace Sritterkh\OAuth\Security;
 
-use Authwerk\Jose\Algorithm\SignatureAlgorithm;
-use Authwerk\Jose\Jwk\KeySelector;
-use Authwerk\OAuth\Client\ClientConfiguration;
-use Authwerk\OAuth\ClientAuth\AutomaticClientAuthentication;
-use Authwerk\OAuth\ClientAuth\ClientAuthenticationMethod;
-use Authwerk\OAuth\ClientAuth\ClientSecretJwt;
-use Authwerk\OAuth\ClientAuth\PrivateKeyJwt;
-use Authwerk\OAuth\Credential\KeyReference;
-use Authwerk\OAuth\Credential\SecretReference;
-use Authwerk\OAuth\Exception\ConfigurationException;
-use Authwerk\OAuth\Exception\ProviderIncompatibleException;
-use Authwerk\OAuth\Http\Environment;
-use Authwerk\OAuth\Metadata\AuthorizationServerMetadata;
-use Authwerk\OAuth\Profile\Setting;
-use Authwerk\OAuth\Profile\Violation;
+use Sritterkh\Jose\Algorithm\SignatureAlgorithm;
+use Sritterkh\Jose\Jwk\KeySelector;
+use Sritterkh\OAuth\Client\ClientConfiguration;
+use Sritterkh\OAuth\ClientAuth\AutomaticClientAuthentication;
+use Sritterkh\OAuth\ClientAuth\ClientAuthenticationMethod;
+use Sritterkh\OAuth\ClientAuth\ClientSecretJwt;
+use Sritterkh\OAuth\ClientAuth\PrivateKeyJwt;
+use Sritterkh\OAuth\Credential\KeyReference;
+use Sritterkh\OAuth\Credential\SecretReference;
+use Sritterkh\OAuth\Exception\ConfigurationException;
+use Sritterkh\OAuth\Exception\ProviderIncompatibleException;
+use Sritterkh\OAuth\Http\Environment;
+use Sritterkh\OAuth\Metadata\AuthorizationServerMetadata;
+use Sritterkh\OAuth\Profile\Setting;
+use Sritterkh\OAuth\Profile\Violation;
 
 /**
  * Chooses the strongest protocol options that configuration, profiles, credentials and server all support.

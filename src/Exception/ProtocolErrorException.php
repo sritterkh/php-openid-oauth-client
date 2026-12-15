@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Exception;
+namespace Sritterkh\OAuth\Exception;
 
 /**
  * The authorization server answered with an OAuth error response (RFC 6749, sections 4.1.2.1 and 5.2).
  *
  * Use {@see fromErrorResponse()} to obtain the most specific subclass for an error code.
  */
-abstract class ProtocolErrorException extends AbstractAuthwerkException
+abstract class ProtocolErrorException extends AbstractOAuthException
 {
     final public function __construct(
         public readonly string $error,

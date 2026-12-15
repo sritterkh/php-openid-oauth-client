@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Grant\TokenExchange;
+namespace Sritterkh\OAuth\Grant\TokenExchange;
 
-use Authwerk\OAuth\AuthorizationDetails\AuthorizationDetails;
 use InvalidArgumentException;
 use SensitiveParameter;
+use Sritterkh\OAuth\AuthorizationDetails\AuthorizationDetails;
 
 /**
  * A token exchange request (RFC 8693, section 2.1): exchange the token of a subject — and for delegation, an actor —

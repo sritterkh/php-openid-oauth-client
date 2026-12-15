@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Security;
+namespace Sritterkh\OAuth\Security;
 
-use Authwerk\OAuth\Client\ClientConfiguration;
-use Authwerk\OAuth\Credential\KeyProvider;
-use Authwerk\OAuth\Metadata\AuthorizationServerMetadata;
+use Sritterkh\OAuth\Client\ClientConfiguration;
+use Sritterkh\OAuth\Credential\KeyProvider;
+use Sritterkh\OAuth\Metadata\AuthorizationServerMetadata;
 
 /**
  * What a security check looks at. Metadata, negotiation result and key provider are optional: without them,

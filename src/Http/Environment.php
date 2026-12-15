@@ -2,11 +2,8 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Http;
+namespace Sritterkh\OAuth\Http;
 
-use Authwerk\Jose\JoseProvider;
-use Authwerk\OAuth\Credential\DefaultKeyProvider;
-use Authwerk\OAuth\Credential\KeyProvider;
 use Psr\Clock\ClockInterface;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestFactoryInterface;
@@ -14,6 +11,9 @@ use Psr\Http\Message\StreamFactoryInterface;
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
 use Psr\SimpleCache\CacheInterface;
+use Sritterkh\Jose\JoseProvider;
+use Sritterkh\OAuth\Credential\DefaultKeyProvider;
+use Sritterkh\OAuth\Credential\KeyProvider;
 
 /**
  * The services a client uses: HTTP, caching, time, cryptography, key resolution and logging.

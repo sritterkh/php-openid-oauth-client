@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Security\Check;
+namespace Sritterkh\OAuth\Security\Check;
 
-use Authwerk\OAuth\Http\UrlPolicy;
-use Authwerk\OAuth\Security\AssessmentSubject;
-use Authwerk\OAuth\Security\Finding;
-use Authwerk\OAuth\Security\SecurityCheck;
-use Authwerk\OAuth\Security\SecurityRating;
+use Sritterkh\OAuth\Http\UrlPolicy;
+use Sritterkh\OAuth\Security\AssessmentSubject;
+use Sritterkh\OAuth\Security\Finding;
+use Sritterkh\OAuth\Security\SecurityCheck;
+use Sritterkh\OAuth\Security\SecurityRating;
 
 final class TransportCheck implements SecurityCheck
 {

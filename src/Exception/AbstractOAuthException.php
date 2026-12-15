@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Exception;
+namespace Sritterkh\OAuth\Exception;
 
 use RuntimeException;
 use Throwable;
 
 /**
- * Common implementation of {@see AuthwerkException}.
+ * Common implementation of {@see OAuthException}.
  */
-abstract class AbstractAuthwerkException extends RuntimeException implements AuthwerkException
+abstract class AbstractOAuthException extends RuntimeException implements OAuthException
 {
     protected const GENERIC_PUBLIC_MESSAGE = 'The sign-in could not be completed. Please try again later.';
 

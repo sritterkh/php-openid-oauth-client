@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Token;
+namespace Sritterkh\OAuth\Token;
 
-use Authwerk\OAuth\AuthorizationDetails\AuthorizationDetails;
-use Authwerk\OAuth\Exception\InvalidResponseException;
 use DateTimeImmutable;
 use InvalidArgumentException;
+use Sritterkh\OAuth\AuthorizationDetails\AuthorizationDetails;
+use Sritterkh\OAuth\Exception\InvalidResponseException;
 
 /**
  * The tokens of a successful token response (RFC 6749, section 5.1). Immutable.
@@ -99,7 +99,7 @@ final class TokenSet
     /**
      * The authorization details granted with the tokens (RFC 9396, section 7), or null if none were returned.
      *
-     * @throws \Authwerk\OAuth\Exception\InvalidResponseException if they are malformed
+     * @throws \Sritterkh\OAuth\Exception\InvalidResponseException if they are malformed
      */
     public function authorizationDetails(): ?AuthorizationDetails
     {

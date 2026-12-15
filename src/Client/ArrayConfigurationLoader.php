@@ -2,25 +2,25 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Client;
+namespace Sritterkh\OAuth\Client;
 
-use Authwerk\Jose\Algorithm\SignatureAlgorithm;
-use Authwerk\OAuth\ClientAuth\AutomaticClientAuthentication;
-use Authwerk\OAuth\ClientAuth\ClientAuthentication;
-use Authwerk\OAuth\ClientAuth\ClientSecretBasic;
-use Authwerk\OAuth\ClientAuth\ClientSecretJwt;
-use Authwerk\OAuth\ClientAuth\ClientSecretPost;
-use Authwerk\OAuth\ClientAuth\NoClientAuthentication;
-use Authwerk\OAuth\ClientAuth\PrivateKeyJwt;
-use Authwerk\OAuth\Credential\KeyReference;
-use Authwerk\OAuth\Credential\SecretReference;
-use Authwerk\OAuth\Exception\ConfigurationException;
-use Authwerk\OAuth\Exception\MetadataException;
-use Authwerk\OAuth\Extension\ExtensionRegistry;
-use Authwerk\OAuth\Metadata\AuthorizationServerMetadata;
-use Authwerk\OAuth\Metadata\DiscoveryMode;
-use Authwerk\OAuth\Profile\ProfileRegistry;
-use Authwerk\OAuth\Profile\Setting;
+use Sritterkh\Jose\Algorithm\SignatureAlgorithm;
+use Sritterkh\OAuth\ClientAuth\AutomaticClientAuthentication;
+use Sritterkh\OAuth\ClientAuth\ClientAuthentication;
+use Sritterkh\OAuth\ClientAuth\ClientSecretBasic;
+use Sritterkh\OAuth\ClientAuth\ClientSecretJwt;
+use Sritterkh\OAuth\ClientAuth\ClientSecretPost;
+use Sritterkh\OAuth\ClientAuth\NoClientAuthentication;
+use Sritterkh\OAuth\ClientAuth\PrivateKeyJwt;
+use Sritterkh\OAuth\Credential\KeyReference;
+use Sritterkh\OAuth\Credential\SecretReference;
+use Sritterkh\OAuth\Exception\ConfigurationException;
+use Sritterkh\OAuth\Exception\MetadataException;
+use Sritterkh\OAuth\Extension\ExtensionRegistry;
+use Sritterkh\OAuth\Metadata\AuthorizationServerMetadata;
+use Sritterkh\OAuth\Metadata\DiscoveryMode;
+use Sritterkh\OAuth\Profile\ProfileRegistry;
+use Sritterkh\OAuth\Profile\Setting;
 
 /**
  * Loads a {@see ClientConfiguration} from the versioned array schema (version 1).

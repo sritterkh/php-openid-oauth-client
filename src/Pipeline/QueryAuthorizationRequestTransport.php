@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Pipeline;
+namespace Sritterkh\OAuth\Pipeline;
 
-use Authwerk\OAuth\Client\ClientContext;
-use Authwerk\OAuth\Http\UrlPolicy;
+use Sritterkh\OAuth\Client\ClientContext;
+use Sritterkh\OAuth\Http\UrlPolicy;
 
 /**
  * Sends the authorization request parameters in the query of the authorization endpoint URL (RFC 6749, section 4.1.1).

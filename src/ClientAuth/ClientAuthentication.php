@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\ClientAuth;
+namespace Sritterkh\OAuth\ClientAuth;
 
-use Authwerk\OAuth\Exception\ConfigurationException;
-use Authwerk\OAuth\Http\FormRequest;
-use Authwerk\OAuth\Profile\EffectivePolicy;
+use Sritterkh\OAuth\Exception\ConfigurationException;
+use Sritterkh\OAuth\Http\FormRequest;
+use Sritterkh\OAuth\Profile\EffectivePolicy;
 
 /**
  * Authenticates the client at the token, revocation, introspection and PAR endpoints.

@@ -2,24 +2,24 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Pipeline;
+namespace Sritterkh\OAuth\Tests\Pipeline;
 
-use Authwerk\OAuth\Client\ClientConfigurationBuilder;
-use Authwerk\OAuth\Exception\ConfigurationException;
-use Authwerk\OAuth\Grant\AuthorizationCode\AuthorizationTransaction;
-use Authwerk\OAuth\Http\FormRequest;
-use Authwerk\OAuth\Http\JsonResponse;
-use Authwerk\OAuth\Pipeline\AuthorizationRequestBuilder;
-use Authwerk\OAuth\Pipeline\Pipeline;
-use Authwerk\OAuth\Pipeline\QueryAuthorizationRequestTransport;
-use Authwerk\OAuth\Tests\Fixtures\TestClients;
-use Authwerk\OAuth\Tests\Fixtures\TestEnvironment;
-use Authwerk\OAuth\Tests\Fixtures\TestExtension;
 use DateTimeImmutable;
 use Nyholm\Psr7\Response;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\OAuth\Client\ClientConfigurationBuilder;
+use Sritterkh\OAuth\Exception\ConfigurationException;
+use Sritterkh\OAuth\Grant\AuthorizationCode\AuthorizationTransaction;
+use Sritterkh\OAuth\Http\FormRequest;
+use Sritterkh\OAuth\Http\JsonResponse;
+use Sritterkh\OAuth\Pipeline\AuthorizationRequestBuilder;
+use Sritterkh\OAuth\Pipeline\Pipeline;
+use Sritterkh\OAuth\Pipeline\QueryAuthorizationRequestTransport;
+use Sritterkh\OAuth\Tests\Fixtures\TestClients;
+use Sritterkh\OAuth\Tests\Fixtures\TestEnvironment;
+use Sritterkh\OAuth\Tests\Fixtures\TestExtension;
 
 #[CoversClass(Pipeline::class)]
 #[CoversClass(AuthorizationRequestBuilder::class)]

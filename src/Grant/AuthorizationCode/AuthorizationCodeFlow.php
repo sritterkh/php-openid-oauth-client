@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Grant\AuthorizationCode;
+namespace Sritterkh\OAuth\Grant\AuthorizationCode;
 
-use Authwerk\Jose\Serialization\Base64Url;
-use Authwerk\OAuth\AuthorizationDetails\AuthorizationDetails;
-use Authwerk\OAuth\Client\ClientContext;
-use Authwerk\OAuth\Exception\AuthwerkException;
-use Authwerk\OAuth\Exception\InvalidResponseException;
-use Authwerk\OAuth\Exception\ProtocolErrorException;
-use Authwerk\OAuth\Exception\ProviderIncompatibleException;
-use Authwerk\OAuth\Exception\TransactionException;
-use Authwerk\OAuth\Grant\TokenEndpoint;
-use Authwerk\OAuth\Pipeline\AuthorizationRequestBuilder;
-use Authwerk\OAuth\Profile\Violation;
 use Psr\Http\Message\ServerRequestInterface;
+use Sritterkh\Jose\Serialization\Base64Url;
+use Sritterkh\OAuth\AuthorizationDetails\AuthorizationDetails;
+use Sritterkh\OAuth\Client\ClientContext;
+use Sritterkh\OAuth\Exception\InvalidResponseException;
+use Sritterkh\OAuth\Exception\OAuthException;
+use Sritterkh\OAuth\Exception\ProtocolErrorException;
+use Sritterkh\OAuth\Exception\ProviderIncompatibleException;
+use Sritterkh\OAuth\Exception\TransactionException;
+use Sritterkh\OAuth\Grant\TokenEndpoint;
+use Sritterkh\OAuth\Pipeline\AuthorizationRequestBuilder;
+use Sritterkh\OAuth\Profile\Violation;
 
 /**
  * The authorization code grant (RFC 6749, section 4.1) with PKCE and issuer identification.
@@ -29,7 +29,7 @@ final class AuthorizationCodeFlow
     public function __construct(private readonly ClientContext $context) {}
 
     /**
-     * @throws AuthwerkException
+     * @throws OAuthException
      */
     public function start(AuthorizationRequest $request = new AuthorizationRequest()): AuthorizationRedirect
     {
@@ -84,7 +84,7 @@ final class AuthorizationCodeFlow
      *
      * @throws TransactionException   if no pending transaction matches (or it expired)
      * @throws ProtocolErrorException if the server returned an error (e.g. the user denied access)
-     * @throws AuthwerkException      on any other failure
+     * @throws OAuthException      on any other failure
      */
     public function complete(ServerRequestInterface $request, TransactionStore $store): AuthorizationCodeResult
     {
@@ -100,7 +100,7 @@ final class AuthorizationCodeFlow
      *
      * @param ServerRequestInterface|array<string, string> $response the callback request or its parameters
      *
-     * @throws AuthwerkException
+     * @throws OAuthException
      */
     public function completeWithTransaction(ServerRequestInterface|array $response, AuthorizationTransaction $transaction): AuthorizationCodeResult
     {

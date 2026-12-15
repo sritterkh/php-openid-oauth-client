@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Metadata;
+namespace Sritterkh\OAuth\Metadata;
 
 /**
  * Uses metadata provided in the configuration, for servers without discovery.

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Grant\TokenExchange;
+namespace Sritterkh\OAuth\Grant\TokenExchange;
 
 /**
  * Token type identifiers of RFC 8693, section 3.

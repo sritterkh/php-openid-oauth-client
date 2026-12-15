@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Profile;
+namespace Sritterkh\OAuth\Profile;
 
 /**
  * Factory for the built-in security profiles.

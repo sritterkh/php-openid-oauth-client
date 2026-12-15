@@ -2,23 +2,23 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Exception;
+namespace Sritterkh\OAuth\Tests\Exception;
 
-use Authwerk\OAuth\Exception\AbstractAuthwerkException;
-use Authwerk\OAuth\Exception\AccessDeniedException;
-use Authwerk\OAuth\Exception\ErrorCode;
-use Authwerk\OAuth\Exception\InteractionRequiredException;
-use Authwerk\OAuth\Exception\InvalidClientException;
-use Authwerk\OAuth\Exception\InvalidGrantException;
-use Authwerk\OAuth\Exception\OAuthErrorException;
-use Authwerk\OAuth\Exception\ProtocolErrorException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\OAuth\Exception\AbstractOAuthException;
+use Sritterkh\OAuth\Exception\AccessDeniedException;
+use Sritterkh\OAuth\Exception\ErrorCode;
+use Sritterkh\OAuth\Exception\InteractionRequiredException;
+use Sritterkh\OAuth\Exception\InvalidClientException;
+use Sritterkh\OAuth\Exception\InvalidGrantException;
+use Sritterkh\OAuth\Exception\OAuthErrorException;
+use Sritterkh\OAuth\Exception\ProtocolErrorException;
 
 #[CoversClass(ProtocolErrorException::class)]
-#[CoversClass(AbstractAuthwerkException::class)]
+#[CoversClass(AbstractOAuthException::class)]
 #[CoversClass(AccessDeniedException::class)]
 #[CoversClass(InteractionRequiredException::class)]
 final class ProtocolErrorExceptionTest extends TestCase

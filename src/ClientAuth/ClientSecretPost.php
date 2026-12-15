@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\ClientAuth;
+namespace Sritterkh\OAuth\ClientAuth;
 
-use Authwerk\OAuth\Credential\SecretReference;
-use Authwerk\OAuth\Http\FormRequest;
-use Authwerk\OAuth\Profile\EffectivePolicy;
+use Sritterkh\OAuth\Credential\SecretReference;
+use Sritterkh\OAuth\Http\FormRequest;
+use Sritterkh\OAuth\Profile\EffectivePolicy;
 
 /**
  * Client ID and secret in the request body (RFC 6749, section 2.3.1). Prefer client_secret_basic or, better,

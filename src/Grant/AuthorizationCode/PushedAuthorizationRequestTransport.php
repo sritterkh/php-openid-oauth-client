@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Grant\AuthorizationCode;
+namespace Sritterkh\OAuth\Grant\AuthorizationCode;
 
-use Authwerk\OAuth\Client\ClientContext;
-use Authwerk\OAuth\Exception\AuthwerkException;
-use Authwerk\OAuth\Exception\InvalidResponseException;
-use Authwerk\OAuth\Http\FormRequest;
-use Authwerk\OAuth\Http\UrlPolicy;
-use Authwerk\OAuth\Pipeline\AuthorizationRequestTransport;
+use Sritterkh\OAuth\Client\ClientContext;
+use Sritterkh\OAuth\Exception\InvalidResponseException;
+use Sritterkh\OAuth\Exception\OAuthException;
+use Sritterkh\OAuth\Http\FormRequest;
+use Sritterkh\OAuth\Http\UrlPolicy;
+use Sritterkh\OAuth\Pipeline\AuthorizationRequestTransport;
 
 /**
  * Pushed authorization requests (RFC 9126): the authorization request parameters are sent directly to the server,
@@ -23,7 +23,7 @@ use Authwerk\OAuth\Pipeline\AuthorizationRequestTransport;
 final class PushedAuthorizationRequestTransport implements AuthorizationRequestTransport
 {
     /**
-     * @throws AuthwerkException
+     * @throws OAuthException
      */
     public function createAuthorizationUrl(string $authorizationEndpoint, array $parameters, ClientContext $context): string
     {

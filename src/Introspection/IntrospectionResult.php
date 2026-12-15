@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Introspection;
+namespace Sritterkh\OAuth\Introspection;
 
 use DateTimeImmutable;
 

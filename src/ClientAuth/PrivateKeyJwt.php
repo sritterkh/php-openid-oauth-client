@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\ClientAuth;
+namespace Sritterkh\OAuth\ClientAuth;
 
-use Authwerk\Jose\Algorithm\SignatureAlgorithm;
-use Authwerk\Jose\Jwk\KeySelector;
-use Authwerk\OAuth\Credential\KeyReference;
-use Authwerk\OAuth\Exception\ConfigurationException;
-use Authwerk\OAuth\Http\FormRequest;
-use Authwerk\OAuth\Profile\EffectivePolicy;
+use Sritterkh\Jose\Algorithm\SignatureAlgorithm;
+use Sritterkh\Jose\Jwk\KeySelector;
+use Sritterkh\OAuth\Credential\KeyReference;
+use Sritterkh\OAuth\Exception\ConfigurationException;
+use Sritterkh\OAuth\Http\FormRequest;
+use Sritterkh\OAuth\Profile\EffectivePolicy;
 
 /**
  * JWT client assertion signed with the client's private key (RFC 7523, OpenID Connect Core 1.0, section 9).

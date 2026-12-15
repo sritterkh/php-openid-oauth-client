@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Grant\AuthorizationCode;
+namespace Sritterkh\OAuth\Grant\AuthorizationCode;
 
-use Authwerk\OAuth\Exception\TransactionException;
-use Authwerk\OAuth\Http\SystemClock;
 use Psr\Clock\ClockInterface;
+use Sritterkh\OAuth\Exception\TransactionException;
+use Sritterkh\OAuth\Http\SystemClock;
 
 /**
  * Keeps transactions in an array held by reference, typically the session (e.g. $_SESSION or a framework session
@@ -23,7 +23,7 @@ final class ArrayTransactionStore implements TransactionStore
      */
     public function __construct(
         array &$storage,
-        private readonly string $key = 'authwerk_transactions',
+        private readonly string $key = 'oauth_transactions',
         private readonly int $maxPending = 10,
         private readonly ClockInterface $clock = new SystemClock(),
     ) {

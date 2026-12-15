@@ -2,25 +2,25 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Client;
+namespace Sritterkh\OAuth\Client;
 
-use Authwerk\OAuth\ClientAuth\ClientAuthenticationContext;
-use Authwerk\OAuth\Exception\MetadataException;
-use Authwerk\OAuth\Exception\ProviderIncompatibleException;
-use Authwerk\OAuth\Exception\TransportException;
-use Authwerk\OAuth\Http\Environment;
-use Authwerk\OAuth\Http\FormRequest;
-use Authwerk\OAuth\Http\Transport;
-use Authwerk\OAuth\Http\UrlPolicy;
-use Authwerk\OAuth\Metadata\AuthorizationServerMetadata;
-use Authwerk\OAuth\Metadata\DiscoveryMetadataResolver;
-use Authwerk\OAuth\Metadata\MetadataResolver;
-use Authwerk\OAuth\Metadata\StaticMetadataResolver;
-use Authwerk\OAuth\Pipeline\Pipeline;
-use Authwerk\OAuth\Profile\Setting;
-use Authwerk\OAuth\Profile\Violation;
-use Authwerk\OAuth\Security\NegotiatedSecurity;
-use Authwerk\OAuth\Security\SecurityNegotiator;
+use Sritterkh\OAuth\ClientAuth\ClientAuthenticationContext;
+use Sritterkh\OAuth\Exception\MetadataException;
+use Sritterkh\OAuth\Exception\ProviderIncompatibleException;
+use Sritterkh\OAuth\Exception\TransportException;
+use Sritterkh\OAuth\Http\Environment;
+use Sritterkh\OAuth\Http\FormRequest;
+use Sritterkh\OAuth\Http\Transport;
+use Sritterkh\OAuth\Http\UrlPolicy;
+use Sritterkh\OAuth\Metadata\AuthorizationServerMetadata;
+use Sritterkh\OAuth\Metadata\DiscoveryMetadataResolver;
+use Sritterkh\OAuth\Metadata\MetadataResolver;
+use Sritterkh\OAuth\Metadata\StaticMetadataResolver;
+use Sritterkh\OAuth\Pipeline\Pipeline;
+use Sritterkh\OAuth\Profile\Setting;
+use Sritterkh\OAuth\Profile\Violation;
+use Sritterkh\OAuth\Security\NegotiatedSecurity;
+use Sritterkh\OAuth\Security\SecurityNegotiator;
 
 /**
  * Everything a protocol flow of one client needs: configuration, environment, metadata, pipeline and transport.

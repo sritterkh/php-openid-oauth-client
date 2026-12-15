@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Grant;
+namespace Sritterkh\OAuth\Grant;
 
-use Authwerk\OAuth\Client\ClientContext;
-use Authwerk\OAuth\Exception\AuthwerkException;
-use Authwerk\OAuth\Exception\ProviderIncompatibleException;
-use Authwerk\OAuth\Grant\AuthorizationCode\AuthorizationTransaction;
-use Authwerk\OAuth\Http\FormRequest;
-use Authwerk\OAuth\Profile\Violation;
-use Authwerk\OAuth\Token\TokenSet;
+use Sritterkh\OAuth\Client\ClientContext;
+use Sritterkh\OAuth\Exception\OAuthException;
+use Sritterkh\OAuth\Exception\ProviderIncompatibleException;
+use Sritterkh\OAuth\Grant\AuthorizationCode\AuthorizationTransaction;
+use Sritterkh\OAuth\Http\FormRequest;
+use Sritterkh\OAuth\Profile\Violation;
+use Sritterkh\OAuth\Token\TokenSet;
 
 /**
  * Sends token requests: applies pipeline contributors and client authentication, validates the response.
@@ -25,7 +25,7 @@ final class TokenEndpoint
      * @param list<string>|null           $requestedScopes    the granted scopes if the response does not list them
      * @param array<string, list<string>> $repeatedParameters parameters with several values, e.g. "resource"
      *
-     * @throws AuthwerkException
+     * @throws OAuthException
      */
     public function request(array $parameters, ?AuthorizationTransaction $transaction = null, ?array $requestedScopes = null, array $repeatedParameters = []): TokenSet
     {

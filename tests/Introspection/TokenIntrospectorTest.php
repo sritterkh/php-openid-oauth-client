@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Introspection;
+namespace Sritterkh\OAuth\Tests\Introspection;
 
-use Authwerk\OAuth\Exception\InvalidResponseException;
-use Authwerk\OAuth\Exception\ProviderIncompatibleException;
-use Authwerk\OAuth\Introspection\IntrospectionResult;
-use Authwerk\OAuth\Introspection\TokenIntrospector;
-use Authwerk\OAuth\Tests\Fixtures\TestClients;
-use Authwerk\OAuth\Tests\Fixtures\TestEnvironment;
-use Authwerk\OAuth\Token\TokenTypeHint;
 use DateTimeImmutable;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\OAuth\Exception\InvalidResponseException;
+use Sritterkh\OAuth\Exception\ProviderIncompatibleException;
+use Sritterkh\OAuth\Introspection\IntrospectionResult;
+use Sritterkh\OAuth\Introspection\TokenIntrospector;
+use Sritterkh\OAuth\Tests\Fixtures\TestClients;
+use Sritterkh\OAuth\Tests\Fixtures\TestEnvironment;
+use Sritterkh\OAuth\Token\TokenTypeHint;
 
 #[CoversClass(TokenIntrospector::class)]
 #[CoversClass(IntrospectionResult::class)]

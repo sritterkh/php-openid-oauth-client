@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Security\Check;
+namespace Sritterkh\OAuth\Security\Check;
 
-use Authwerk\OAuth\Profile\LegacyProfile;
-use Authwerk\OAuth\Profile\OAuth21Profile;
-use Authwerk\OAuth\Security\AssessmentSubject;
-use Authwerk\OAuth\Security\Finding;
-use Authwerk\OAuth\Security\SecurityCheck;
-use Authwerk\OAuth\Security\SecurityRating;
+use Sritterkh\OAuth\Profile\LegacyProfile;
+use Sritterkh\OAuth\Profile\OAuth21Profile;
+use Sritterkh\OAuth\Security\AssessmentSubject;
+use Sritterkh\OAuth\Security\Finding;
+use Sritterkh\OAuth\Security\SecurityCheck;
+use Sritterkh\OAuth\Security\SecurityRating;
 
 final class ProfileCheck implements SecurityCheck
 {

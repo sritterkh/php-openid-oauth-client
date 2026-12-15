@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Exception;
+namespace Sritterkh\OAuth\Exception;
 
 use Throwable;
 
 /**
- * Implemented by every exception thrown by the Authwerk OAuth and OpenID Connect layers.
+ * Implemented by every exception thrown by the OAuth and OpenID Connect libraries.
  *
  * Frameworks catch this interface at their integration boundary and map it to their own error handling:
  * {@see errorCode()} is stable and machine-readable, {@see publicMessage()} is safe to show to end users,
  * {@see context()} contains details for logging (never tokens, codes, secrets or keys).
  */
-interface AuthwerkException extends Throwable
+interface OAuthException extends Throwable
 {
     public function errorCode(): ErrorCode;
 

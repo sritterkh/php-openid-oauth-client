@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\AuthorizationDetails;
+namespace Sritterkh\OAuth\AuthorizationDetails;
 
-use Authwerk\OAuth\Exception\InvalidResponseException;
-use Authwerk\OAuth\Exception\ProviderIncompatibleException;
-use Authwerk\OAuth\Metadata\AuthorizationServerMetadata;
-use Authwerk\OAuth\Profile\Violation;
 use InvalidArgumentException;
+use Sritterkh\OAuth\Exception\InvalidResponseException;
+use Sritterkh\OAuth\Exception\ProviderIncompatibleException;
+use Sritterkh\OAuth\Metadata\AuthorizationServerMetadata;
+use Sritterkh\OAuth\Profile\Violation;
 
 /**
  * Rich authorization requests (RFC 9396): fine-grained permissions such as "transfer 45 EUR to this account",

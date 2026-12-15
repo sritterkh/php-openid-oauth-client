@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Pipeline;
+namespace Sritterkh\OAuth\Pipeline;
 
-use Authwerk\OAuth\Grant\AuthorizationCode\AuthorizationTransaction;
-use Authwerk\OAuth\Http\FormRequest;
+use Sritterkh\OAuth\Grant\AuthorizationCode\AuthorizationTransaction;
+use Sritterkh\OAuth\Http\FormRequest;
 
 /**
  * Adds parameters or headers to token requests (e.g. the PKCE verifier).

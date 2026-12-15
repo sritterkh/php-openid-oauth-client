@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Revocation;
+namespace Sritterkh\OAuth\Revocation;
 
-use Authwerk\OAuth\Client\ClientContext;
-use Authwerk\OAuth\Exception\AuthwerkException;
-use Authwerk\OAuth\Exception\ProviderIncompatibleException;
-use Authwerk\OAuth\Http\FormRequest;
-use Authwerk\OAuth\Profile\Violation;
-use Authwerk\OAuth\Token\TokenSet;
-use Authwerk\OAuth\Token\TokenTypeHint;
+use Sritterkh\OAuth\Client\ClientContext;
+use Sritterkh\OAuth\Exception\OAuthException;
+use Sritterkh\OAuth\Exception\ProviderIncompatibleException;
+use Sritterkh\OAuth\Http\FormRequest;
+use Sritterkh\OAuth\Profile\Violation;
+use Sritterkh\OAuth\Token\TokenSet;
+use Sritterkh\OAuth\Token\TokenTypeHint;
 
 /**
  * Revokes tokens (RFC 7009), e.g. on logout.
@@ -22,7 +22,7 @@ final class TokenRevoker
     /**
      * Revoking an unknown or already invalid token succeeds (section 2.2).
      *
-     * @throws AuthwerkException
+     * @throws OAuthException
      */
     public function revoke(string $token, ?TokenTypeHint $hint = null): void
     {
@@ -53,7 +53,7 @@ final class TokenRevoker
      * Revokes the refresh token if present (which usually invalidates the access tokens issued with it, section 2.1),
      * otherwise the access token.
      *
-     * @throws AuthwerkException
+     * @throws OAuthException
      */
     public function revokeTokenSet(TokenSet $tokens): void
     {

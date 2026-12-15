@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Revocation;
+namespace Sritterkh\OAuth\Tests\Revocation;
 
-use Authwerk\OAuth\Exception\OAuthErrorException;
-use Authwerk\OAuth\Exception\ProviderIncompatibleException;
-use Authwerk\OAuth\Exception\TransportException;
-use Authwerk\OAuth\Revocation\TokenRevoker;
-use Authwerk\OAuth\Tests\Fixtures\TestClients;
-use Authwerk\OAuth\Tests\Fixtures\TestEnvironment;
-use Authwerk\OAuth\Token\TokenSet;
-use Authwerk\OAuth\Token\TokenTypeHint;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\OAuth\Exception\OAuthErrorException;
+use Sritterkh\OAuth\Exception\ProviderIncompatibleException;
+use Sritterkh\OAuth\Exception\TransportException;
+use Sritterkh\OAuth\Revocation\TokenRevoker;
+use Sritterkh\OAuth\Tests\Fixtures\TestClients;
+use Sritterkh\OAuth\Tests\Fixtures\TestEnvironment;
+use Sritterkh\OAuth\Token\TokenSet;
+use Sritterkh\OAuth\Token\TokenTypeHint;
 
 #[CoversClass(TokenRevoker::class)]
 #[CoversClass(TokenTypeHint::class)]

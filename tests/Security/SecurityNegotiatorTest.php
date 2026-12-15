@@ -2,30 +2,30 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Security;
+namespace Sritterkh\OAuth\Tests\Security;
 
-use Authwerk\Jose\Algorithm\SignatureAlgorithm;
-use Authwerk\Jose\WebToken\WebTokenKeyGenerator;
-use Authwerk\OAuth\Client\ClientConfigurationBuilder;
-use Authwerk\OAuth\ClientAuth\AutomaticClientAuthentication;
-use Authwerk\OAuth\ClientAuth\ClientAuthentication;
-use Authwerk\OAuth\ClientAuth\ClientAuthenticationMethod;
-use Authwerk\OAuth\ClientAuth\ClientSecretJwt;
-use Authwerk\OAuth\ClientAuth\PrivateKeyJwt;
-use Authwerk\OAuth\Credential\KeyReference;
-use Authwerk\OAuth\Credential\SecretReference;
-use Authwerk\OAuth\Exception\ProviderIncompatibleException;
-use Authwerk\OAuth\Metadata\AuthorizationServerMetadata;
-use Authwerk\OAuth\Profile\Profiles;
-use Authwerk\OAuth\Profile\Setting;
-use Authwerk\OAuth\Security\NegotiatedSecurity;
-use Authwerk\OAuth\Security\SecurityNegotiator;
-use Authwerk\OAuth\Tests\Fixtures\TestClients;
-use Authwerk\OAuth\Tests\Fixtures\TestEnvironment;
 use Closure;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\Jose\Algorithm\SignatureAlgorithm;
+use Sritterkh\Jose\WebToken\WebTokenKeyGenerator;
+use Sritterkh\OAuth\Client\ClientConfigurationBuilder;
+use Sritterkh\OAuth\ClientAuth\AutomaticClientAuthentication;
+use Sritterkh\OAuth\ClientAuth\ClientAuthentication;
+use Sritterkh\OAuth\ClientAuth\ClientAuthenticationMethod;
+use Sritterkh\OAuth\ClientAuth\ClientSecretJwt;
+use Sritterkh\OAuth\ClientAuth\PrivateKeyJwt;
+use Sritterkh\OAuth\Credential\KeyReference;
+use Sritterkh\OAuth\Credential\SecretReference;
+use Sritterkh\OAuth\Exception\ProviderIncompatibleException;
+use Sritterkh\OAuth\Metadata\AuthorizationServerMetadata;
+use Sritterkh\OAuth\Profile\Profiles;
+use Sritterkh\OAuth\Profile\Setting;
+use Sritterkh\OAuth\Security\NegotiatedSecurity;
+use Sritterkh\OAuth\Security\SecurityNegotiator;
+use Sritterkh\OAuth\Tests\Fixtures\TestClients;
+use Sritterkh\OAuth\Tests\Fixtures\TestEnvironment;
 
 #[CoversClass(SecurityNegotiator::class)]
 #[CoversClass(NegotiatedSecurity::class)]
@@ -164,7 +164,7 @@ final class SecurityNegotiatorTest extends TestCase
         ));
         $this->test->http->queueResponse(200, ['access_token' => 'at', 'token_type' => 'Bearer']);
 
-        $context->transport->postForm($context->authenticate(new \Authwerk\OAuth\Http\FormRequest(TestClients::ISSUER . '/token', [])), 'token endpoint');
+        $context->transport->postForm($context->authenticate(new \Sritterkh\OAuth\Http\FormRequest(TestClients::ISSUER . '/token', [])), 'token endpoint');
 
         $parameters = $this->test->http->lastFormParameters();
         self::assertSame('urn:ietf:params:oauth:client-assertion-type:jwt-bearer', $parameters['client_assertion_type']);
@@ -177,8 +177,8 @@ final class SecurityNegotiatorTest extends TestCase
         $authentication = new AutomaticClientAuthentication(SecretReference::plain(self::SECRET_40), self::ecKey());
         $metadata = AuthorizationServerMetadata::fromArray(TestClients::metadataArray());
         $policy = TestClients::configuration()->policy;
-        $request = new \Authwerk\OAuth\Http\FormRequest(TestClients::ISSUER . '/token', []);
-        $context = static fn(?ClientAuthenticationMethod $method, ?SignatureAlgorithm $algorithm = null): \Authwerk\OAuth\ClientAuth\ClientAuthenticationContext => new \Authwerk\OAuth\ClientAuth\ClientAuthenticationContext('c', $metadata, $policy, new TestEnvironment()->environment, $method, $algorithm);
+        $request = new \Sritterkh\OAuth\Http\FormRequest(TestClients::ISSUER . '/token', []);
+        $context = static fn(?ClientAuthenticationMethod $method, ?SignatureAlgorithm $algorithm = null): \Sritterkh\OAuth\ClientAuth\ClientAuthenticationContext => new \Sritterkh\OAuth\ClientAuth\ClientAuthenticationContext('c', $metadata, $policy, new TestEnvironment()->environment, $method, $algorithm);
 
         self::assertArrayHasKey('client_assertion', $authentication->authenticate($request, $context(null, SignatureAlgorithm::ES256))->parameters, 'the first method is the default');
         self::assertArrayHasKey('client_assertion', $authentication->authenticate($request, $context(ClientAuthenticationMethod::ClientSecretJwt, SignatureAlgorithm::HS256))->parameters);

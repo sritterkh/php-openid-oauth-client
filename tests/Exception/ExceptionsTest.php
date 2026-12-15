@@ -2,25 +2,25 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Exception;
+namespace Sritterkh\OAuth\Tests\Exception;
 
-use Authwerk\OAuth\Exception\AbstractAuthwerkException;
-use Authwerk\OAuth\Exception\ConfigurationException;
-use Authwerk\OAuth\Exception\ErrorCode;
-use Authwerk\OAuth\Exception\InvalidResponseException;
-use Authwerk\OAuth\Exception\IssuerMismatchException;
-use Authwerk\OAuth\Exception\MetadataException;
-use Authwerk\OAuth\Exception\ProfileViolationException;
-use Authwerk\OAuth\Exception\ProviderIncompatibleException;
-use Authwerk\OAuth\Exception\TransactionException;
-use Authwerk\OAuth\Exception\TransportException;
-use Authwerk\OAuth\Profile\Violation;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
+use Sritterkh\OAuth\Exception\AbstractOAuthException;
+use Sritterkh\OAuth\Exception\ConfigurationException;
+use Sritterkh\OAuth\Exception\ErrorCode;
+use Sritterkh\OAuth\Exception\InvalidResponseException;
+use Sritterkh\OAuth\Exception\IssuerMismatchException;
+use Sritterkh\OAuth\Exception\MetadataException;
+use Sritterkh\OAuth\Exception\ProfileViolationException;
+use Sritterkh\OAuth\Exception\ProviderIncompatibleException;
+use Sritterkh\OAuth\Exception\TransactionException;
+use Sritterkh\OAuth\Exception\TransportException;
+use Sritterkh\OAuth\Profile\Violation;
 
-#[CoversClass(AbstractAuthwerkException::class)]
+#[CoversClass(AbstractOAuthException::class)]
 #[CoversClass(ConfigurationException::class)]
 #[CoversClass(InvalidResponseException::class)]
 #[CoversClass(IssuerMismatchException::class)]

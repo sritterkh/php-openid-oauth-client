@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Http;
+namespace Sritterkh\OAuth\Http;
 
-use Authwerk\OAuth\Exception\ProtocolErrorException;
-use Authwerk\OAuth\Exception\TransportException;
 use JsonException;
 use Psr\Http\Client\ClientExceptionInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
+use Sritterkh\OAuth\Exception\ProtocolErrorException;
+use Sritterkh\OAuth\Exception\TransportException;
 
 /**
  * Sends requests to authorization server endpoints and interprets the responses.

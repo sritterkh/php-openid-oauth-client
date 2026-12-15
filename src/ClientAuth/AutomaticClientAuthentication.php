@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\ClientAuth;
+namespace Sritterkh\OAuth\ClientAuth;
 
-use Authwerk\OAuth\Credential\KeyReference;
-use Authwerk\OAuth\Credential\SecretReference;
-use Authwerk\OAuth\Http\FormRequest;
-use Authwerk\OAuth\Profile\EffectivePolicy;
+use Sritterkh\OAuth\Credential\KeyReference;
+use Sritterkh\OAuth\Credential\SecretReference;
+use Sritterkh\OAuth\Http\FormRequest;
+use Sritterkh\OAuth\Profile\EffectivePolicy;
 
 /**
  * Chooses the strongest client authentication method the available credentials, the profiles and the server allow.
  *
  * With a private key: private_key_jwt. With a client secret: client_secret_jwt (if the secret has at least 256 bits),
  * client_secret_basic or client_secret_post — in this order of preference. Without credentials: public client.
- * Ideal for admin interfaces: the administrator enters credentials, Authwerk picks the best method after discovery.
+ * Ideal for admin interfaces: the administrator enters credentials, the client picks the best method after discovery.
  */
 final class AutomaticClientAuthentication implements ClientAuthentication
 {

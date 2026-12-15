@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Credential;
+namespace Sritterkh\OAuth\Tests\Credential;
 
-use Authwerk\OAuth\Credential\DefaultKeyProvider;
-use Authwerk\OAuth\Credential\KeyReference;
-use Authwerk\OAuth\Credential\SecretReference;
-use Authwerk\OAuth\Exception\ConfigurationException;
 use OpenSSLAsymmetricKey;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\OAuth\Credential\DefaultKeyProvider;
+use Sritterkh\OAuth\Credential\KeyReference;
+use Sritterkh\OAuth\Credential\SecretReference;
+use Sritterkh\OAuth\Exception\ConfigurationException;
 
 #[CoversClass(DefaultKeyProvider::class)]
 #[CoversClass(KeyReference::class)]
@@ -25,7 +25,7 @@ final class DefaultKeyProviderTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->directory = sys_get_temp_dir() . '/authwerk-' . bin2hex(random_bytes(6));
+        $this->directory = sys_get_temp_dir() . '/oauth-' . bin2hex(random_bytes(6));
         mkdir($this->directory);
     }
 
@@ -36,8 +36,8 @@ final class DefaultKeyProviderTest extends TestCase
             unlink($file);
         }
         rmdir($this->directory);
-        putenv('AUTHWERK_TEST_KEY');
-        putenv('AUTHWERK_TEST_SECRET');
+        putenv('OAUTH_TEST_KEY');
+        putenv('OAUTH_TEST_SECRET');
     }
 
     #[Test]
@@ -54,10 +54,10 @@ final class DefaultKeyProviderTest extends TestCase
     #[Test]
     public function itReadsKeysFromEnvironmentVariablesAndInlineJson(): void
     {
-        putenv('AUTHWERK_TEST_KEY=' . self::JWK);
+        putenv('OAUTH_TEST_KEY=' . self::JWK);
         $provider = new DefaultKeyProvider();
 
-        self::assertSame('k1', $provider->keys(KeyReference::environment('AUTHWERK_TEST_KEY'))->keys()[0]?->keyId());
+        self::assertSame('k1', $provider->keys(KeyReference::environment('OAUTH_TEST_KEY'))->keys()[0]?->keyId());
         self::assertSame('k1', $provider->keys(KeyReference::inline(self::JWK))->keys()[0]?->keyId());
     }
 
@@ -69,11 +69,11 @@ final class DefaultKeyProviderTest extends TestCase
         $plain = self::export($key);
         $encrypted = self::export($key, 'pass phrase');
         file_put_contents($this->directory . '/key.pem', $encrypted);
-        putenv('AUTHWERK_TEST_SECRET=pass phrase');
+        putenv('OAUTH_TEST_SECRET=pass phrase');
         $provider = new DefaultKeyProvider();
 
         $fromInline = $provider->keys(KeyReference::inline($plain))->keys()[0] ?? null;
-        $fromFile = $provider->keys(KeyReference::file($this->directory . '/key.pem')->withPassphrase(SecretReference::environment('AUTHWERK_TEST_SECRET')))->keys()[0] ?? null;
+        $fromFile = $provider->keys(KeyReference::file($this->directory . '/key.pem')->withPassphrase(SecretReference::environment('OAUTH_TEST_SECRET')))->keys()[0] ?? null;
 
         self::assertNotNull($fromInline);
         self::assertSame($fromInline->thumbprint(), $fromInline->keyId());
@@ -95,7 +95,7 @@ final class DefaultKeyProviderTest extends TestCase
 
     #[Test]
     #[TestWith(['file:///does/not/exist.json', 'does not exist'])]
-    #[TestWith(['env://AUTHWERK_UNSET_VARIABLE', 'is not set'])]
+    #[TestWith(['env://OAUTH_UNSET_VARIABLE', 'is not set'])]
     #[TestWith(['inline:{"kty":"RSA"}', 'not a valid JWK'])]
     #[TestWith(['inline:{"keys":[{"kty":"unknown"}]}', 'contains no usable key'])]
     #[TestWith(['vault://secret/key', 'not supported'])]
@@ -111,11 +111,11 @@ final class DefaultKeyProviderTest extends TestCase
     public function itResolvesSecrets(): void
     {
         file_put_contents($this->directory . '/secret', "file-secret\n");
-        putenv('AUTHWERK_TEST_SECRET=env-secret');
+        putenv('OAUTH_TEST_SECRET=env-secret');
         $provider = new DefaultKeyProvider();
 
         self::assertSame('file-secret', $provider->secret(SecretReference::file($this->directory . '/secret')));
-        self::assertSame('env-secret', $provider->secret(SecretReference::environment('AUTHWERK_TEST_SECRET')));
+        self::assertSame('env-secret', $provider->secret(SecretReference::environment('OAUTH_TEST_SECRET')));
         self::assertSame('plain-secret', $provider->secret(SecretReference::plain('plain-secret')));
         self::assertSame('plain-secret', $provider->secret(SecretReference::fromString('plain:plain-secret')));
     }

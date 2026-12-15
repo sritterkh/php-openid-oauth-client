@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Jwks;
+namespace Sritterkh\OAuth\Jwks;
 
-use Authwerk\Jose\Jwk\JwkSet;
+use Sritterkh\Jose\Jwk\JwkSet;
 
 final class StaticKeySetProvider implements KeySetProvider
 {

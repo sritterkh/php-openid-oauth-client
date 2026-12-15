@@ -1,21 +1,21 @@
-# authwerk/oauth-client
+# sritterkh/oauth-client
 
 **A standards-compliant, secure-by-default OAuth 2.x client for PHP — framework-agnostic and profile-driven.**
 
-[![CI](https://github.com/authwerk/authwerk/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/authwerk/authwerk/actions/workflows/ci.yml)
-[![Coverage](https://codecov.io/gh/authwerk/authwerk/graph/badge.svg?flag=oauth-client)](https://codecov.io/gh/authwerk/authwerk?flags[0]=oauth-client)
-[![PHPStan](https://img.shields.io/badge/PHPStan-level%20max-brightgreen.svg)](https://github.com/authwerk/authwerk/blob/main/phpstan.neon.dist)
-[![Packagist Version](https://img.shields.io/packagist/v/authwerk/oauth-client.svg)](https://packagist.org/packages/authwerk/oauth-client)
-[![Downloads](https://img.shields.io/packagist/dt/authwerk/oauth-client.svg)](https://packagist.org/packages/authwerk/oauth-client)
-[![PHP](https://img.shields.io/packagist/dependency-v/authwerk/oauth-client/php.svg)](https://packagist.org/packages/authwerk/oauth-client)
-[![License](https://img.shields.io/packagist/l/authwerk/oauth-client.svg)](LICENSE)
+[![CI](https://github.com/sritterkh/php-oauth-oidc/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sritterkh/php-oauth-oidc/actions/workflows/ci.yml)
+[![Coverage](https://codecov.io/gh/sritterkh/php-oauth-oidc/graph/badge.svg?flag=oauth-client)](https://codecov.io/gh/sritterkh/php-oauth-oidc?flags[0]=oauth-client)
+[![PHPStan](https://img.shields.io/badge/PHPStan-level%20max-brightgreen.svg)](https://github.com/sritterkh/php-oauth-oidc/blob/main/phpstan.neon.dist)
+[![Packagist Version](https://img.shields.io/packagist/v/sritterkh/oauth-client.svg)](https://packagist.org/packages/sritterkh/oauth-client)
+[![Downloads](https://img.shields.io/packagist/dt/sritterkh/oauth-client.svg)](https://packagist.org/packages/sritterkh/oauth-client)
+[![PHP](https://img.shields.io/packagist/dependency-v/sritterkh/oauth-client/php.svg)](https://packagist.org/packages/sritterkh/oauth-client)
+[![License](https://img.shields.io/packagist/l/sritterkh/oauth-client.svg)](LICENSE)
 
-Part of [Authwerk](https://github.com/authwerk/authwerk). The library implements the protocol; your framework
-provides routing, sessions and user management. OpenID Connect builds on this package in `authwerk/openid-connect`.
+Part of [php-oauth-oidc](https://github.com/sritterkh/php-oauth-oidc). The library implements the protocol; your framework
+provides routing, sessions and user management. OpenID Connect builds on this package in `sritterkh/openid-connect`.
 
 > [!NOTE]
-> This is a read-only split of the Authwerk monorepository. Please open issues and pull requests
-> [there](https://github.com/authwerk/authwerk).
+> This is a read-only split of the php-oauth-oidc monorepository. Please open issues and pull requests
+> [there](https://github.com/sritterkh/php-oauth-oidc).
 
 ## Features
 
@@ -43,7 +43,7 @@ JAR, DPoP, mTLS and FAPI 2.0 follow in upcoming releases as extensions and profi
 ## Installation
 
 ```bash
-composer require authwerk/oauth-client authwerk/jose-web-token
+composer require sritterkh/oauth-client sritterkh/jose-web-token
 ```
 
 You also need a PSR-18 HTTP client, PSR-17 factories and a PSR-16 cache — use what your framework provides, e.g.
@@ -54,8 +54,8 @@ You also need a PSR-18 HTTP client, PSR-17 factories and a PSR-16 cache — use 
 ### 1. Environment — the services, usually provided by your DI container
 
 ```php
-use Authwerk\Jose\WebToken\WebTokenJoseProvider;
-use Authwerk\OAuth\Http\Environment;
+use Sritterkh\Jose\WebToken\WebTokenJoseProvider;
+use Sritterkh\OAuth\Http\Environment;
 
 $environment = new Environment(
     httpClient: $psr18Client,
@@ -70,16 +70,16 @@ $environment = new Environment(
 ### 2. Configuration — what to talk to
 
 ```php
-use Authwerk\OAuth\Client\ClientConfiguration;
-use Authwerk\OAuth\Client\OAuthClient;
-use Authwerk\OAuth\ClientAuth\PrivateKeyJwt;
-use Authwerk\OAuth\Credential\KeyReference;
-use Authwerk\OAuth\Profile\Profiles;
+use Sritterkh\OAuth\Client\ClientConfiguration;
+use Sritterkh\OAuth\Client\OAuthClient;
+use Sritterkh\OAuth\ClientAuth\PrivateKeyJwt;
+use Sritterkh\OAuth\Credential\KeyReference;
+use Sritterkh\OAuth\Profile\Profiles;
 
 $configuration = ClientConfiguration::builder('frontend')
     ->issuer('https://id.example.com/realms/main')
     ->clientId('website')
-    ->clientAuthentication(new PrivateKeyJwt(KeyReference::file('/etc/authwerk/website.jwk.json')))
+    ->clientAuthentication(new PrivateKeyJwt(KeyReference::file('/etc/oauth/website.jwk.json')))
     ->redirectUri('https://www.example.com/auth/callback')
     ->scopes('api', 'offline_access')
     ->profile(Profiles::oauth21())
@@ -100,12 +100,12 @@ return new RedirectResponse($redirect->url);
 ### 4. Callback — in the route of your redirect URI
 
 ```php
-use Authwerk\OAuth\Exception\AuthwerkException;
+use Sritterkh\OAuth\Exception\OAuthException;
 
 try {
     $result = $client->authorizationCode()->complete($psr7ServerRequest, $transactionStore);
     $tokens = $result->tokens; // TokenSet
-} catch (AuthwerkException $e) {
+} catch (OAuthException $e) {
     $logger->warning($e->getMessage(), $e->context());
     // show $e->publicMessage() to the user, or map $e->errorCode() to your own messages
 }
@@ -141,7 +141,7 @@ $result = $client->tokenExchange()->exchange(
 );
 
 // JWT bearer grant
-$assertion = $client->jwtBearer()->createAssertion(KeyReference::file('/etc/authwerk/service.pem'), SignatureAlgorithm::ES256, 'service', 'alice');
+$assertion = $client->jwtBearer()->createAssertion(KeyReference::file('/etc/oauth/service.pem'), SignatureAlgorithm::ES256, 'service', 'alice');
 $tokens = $client->jwtBearer()->request($assertion, ['api']);
 ```
 
@@ -158,7 +158,7 @@ Resource servers asking for a stronger authentication (RFC 9470):
 ```php
 $challenge = BearerError::fromResponse($apiResponse);
 if ($challenge?->isInsufficientUserAuthentication()) {
-    // authwerk/openid-connect: $rp->authorize(AuthenticationRequest::forStepUp($challenge))
+    // sritterkh/openid-connect: $rp->authorize(AuthenticationRequest::forStepUp($challenge))
 }
 ```
 
@@ -188,7 +188,7 @@ $configuration = ClientConfiguration::fromArray('frontend', [
         'id' => 'website',
         'authentication' => [
             'method' => 'private_key_jwt', // auto | none | client_secret_basic | client_secret_post | client_secret_jwt | private_key_jwt
-            'key' => 'file:///etc/authwerk/website.pem',  // JWK, JWK Set or PEM (key, certificate, bundle)
+            'key' => 'file:///etc/oauth/website.pem',  // JWK, JWK Set or PEM (key, certificate, bundle)
             'key_passphrase' => 'env://KEY_PASSPHRASE',   // for encrypted PEM keys
             'algorithm' => 'ES256',        // optional
         ],
@@ -238,8 +238,8 @@ contradictions are reported. Settings can be tightened per client:
 ### Custom profiles
 
 ```php
-use Authwerk\OAuth\ClientAuth\ClientAuthenticationMethod;
-use Authwerk\OAuth\Profile\{Profiles, Rule, SecurityProfile, Setting};
+use Sritterkh\OAuth\ClientAuth\ClientAuthenticationMethod;
+use Sritterkh\OAuth\Profile\{Profiles, Rule, SecurityProfile, Setting};
 
 final class CorporateProfile implements SecurityProfile
 {
@@ -262,17 +262,17 @@ a machine-readable description, e.g. to disable forbidden options in admin inter
 
 ## Negotiation and security assessment
 
-After discovery, Authwerk chooses the strongest options that configuration, profiles, credentials and server all
+After discovery, the client chooses the strongest options that configuration, profiles, credentials and server all
 support — client authentication method, client assertion algorithm, PKCE method, issuer identification and pushed
 authorization requests:
 
 ```php
-use Authwerk\OAuth\ClientAuth\AutomaticClientAuthentication;
+use Sritterkh\OAuth\ClientAuth\AutomaticClientAuthentication;
 
-// Let Authwerk pick private_key_jwt, client_secret_jwt, client_secret_basic or client_secret_post:
+// Let the client pick private_key_jwt, client_secret_jwt, client_secret_basic or client_secret_post:
 $builder->clientAuthentication(new AutomaticClientAuthentication(
     secret: SecretReference::environment('CLIENT_SECRET'),
-    key: KeyReference::file('/etc/authwerk/client.pem'),
+    key: KeyReference::file('/etc/oauth/client.pem'),
 ));
 
 $client->context->negotiated()->describe(); // what was chosen
@@ -282,7 +282,7 @@ The `SecurityScorer` rates a configuration — before saving, or including serve
 administrators with findings and recommendations:
 
 ```php
-use Authwerk\OAuth\Security\{OptionRatings, SecurityScorer};
+use Sritterkh\OAuth\Security\{OptionRatings, SecurityScorer};
 
 $report = (new SecurityScorer())->assessClient($client->context);
 $report->grade();                                   // "A" … "F"
@@ -298,7 +298,7 @@ Finding IDs are stable and suitable as translation keys. Add your own checks wit
 
 ## Error handling
 
-Every exception implements `Authwerk\OAuth\Exception\AuthwerkException`:
+Every exception implements `Sritterkh\OAuth\Exception\OAuthException`:
 
 | Method | Purpose |
 |---|---|
@@ -314,7 +314,7 @@ Main types: `ConfigurationException`, `ProfileViolationException`, `ProviderInco
 
 ## Extensions
 
-Extensions implement `Authwerk\OAuth\Extension\Extension` and contribute to the protocol pipeline (authorization
+Extensions implement `Sritterkh\OAuth\Extension\Extension` and contribute to the protocol pipeline (authorization
 request, request transport, authorization response, token request, token response). Enable them with
 `$builder->enable(new MyExtension())` or, via an `ExtensionRegistry`, in array configurations.
 

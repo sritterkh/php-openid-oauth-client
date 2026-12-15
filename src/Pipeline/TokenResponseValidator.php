@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Pipeline;
+namespace Sritterkh\OAuth\Pipeline;
 
-use Authwerk\OAuth\Exception\AuthwerkException;
-use Authwerk\OAuth\Grant\AuthorizationCode\AuthorizationTransaction;
-use Authwerk\OAuth\Http\JsonResponse;
+use Sritterkh\OAuth\Exception\OAuthException;
+use Sritterkh\OAuth\Grant\AuthorizationCode\AuthorizationTransaction;
+use Sritterkh\OAuth\Http\JsonResponse;
 
 /**
  * Validates successful token responses (e.g. the ID token in OpenID Connect).
@@ -14,7 +14,7 @@ use Authwerk\OAuth\Http\JsonResponse;
 interface TokenResponseValidator
 {
     /**
-     * @throws AuthwerkException
+     * @throws OAuthException
      */
     public function validateTokenResponse(JsonResponse $response, ?AuthorizationTransaction $transaction): void;
 }

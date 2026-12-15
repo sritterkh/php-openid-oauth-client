@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Profile;
+namespace Sritterkh\OAuth\Profile;
 
-use Authwerk\OAuth\Profile\Constraint\ServerMustAdvertisePkce;
+use Sritterkh\OAuth\Profile\Constraint\ServerMustAdvertisePkce;
 
 /**
  * OAuth 2.1 (draft-ietf-oauth-v2-1). For clients, OAuth 2.1 largely codifies the baseline; in addition, the

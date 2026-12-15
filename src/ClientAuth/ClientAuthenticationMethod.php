@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\ClientAuth;
+namespace Sritterkh\OAuth\ClientAuth;
 
 /**
  * Registered token endpoint authentication methods (RFC 7591 section 2, RFC 7523, RFC 8705, OpenID Connect Core 9).

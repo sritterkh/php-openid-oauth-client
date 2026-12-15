@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Profile;
+namespace Sritterkh\OAuth\Profile;
 
-use Authwerk\OAuth\Exception\ProfileViolationException;
 use BackedEnum;
+use Sritterkh\OAuth\Exception\ProfileViolationException;
 
 /**
  * Combines profiles and configured settings into an {@see EffectivePolicy}.

@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\ClientAuth;
+namespace Sritterkh\OAuth\ClientAuth;
 
-use Authwerk\Jose\Algorithm\SignatureAlgorithm;
-use Authwerk\Jose\Exception\JoseException;
-use Authwerk\Jose\Jwk\Jwk;
-use Authwerk\Jose\Serialization\Base64Url;
-use Authwerk\OAuth\Exception\ConfigurationException;
-use Authwerk\OAuth\Exception\ErrorCode;
-use Authwerk\OAuth\Http\FormRequest;
-use Authwerk\OAuth\Profile\EffectivePolicy;
 use JsonException;
+use Sritterkh\Jose\Algorithm\SignatureAlgorithm;
+use Sritterkh\Jose\Exception\JoseException;
+use Sritterkh\Jose\Jwk\Jwk;
+use Sritterkh\Jose\Serialization\Base64Url;
+use Sritterkh\OAuth\Exception\ConfigurationException;
+use Sritterkh\OAuth\Exception\ErrorCode;
+use Sritterkh\OAuth\Http\FormRequest;
+use Sritterkh\OAuth\Profile\EffectivePolicy;
 
 /**
  * Creates JWT client assertions (RFC 7523, sections 2.2 and 3).

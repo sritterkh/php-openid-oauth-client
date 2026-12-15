@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Fixtures;
+namespace Sritterkh\OAuth\Tests\Fixtures;
 
-use Authwerk\OAuth\Client\ClientConfiguration;
-use Authwerk\OAuth\Client\ClientConfigurationBuilder;
-use Authwerk\OAuth\Client\ClientContext;
-use Authwerk\OAuth\ClientAuth\ClientSecretBasic;
-use Authwerk\OAuth\Credential\SecretReference;
-use Authwerk\OAuth\Metadata\AuthorizationServerMetadata;
 use Closure;
+use Sritterkh\OAuth\Client\ClientConfiguration;
+use Sritterkh\OAuth\Client\ClientConfigurationBuilder;
+use Sritterkh\OAuth\Client\ClientContext;
+use Sritterkh\OAuth\ClientAuth\ClientSecretBasic;
+use Sritterkh\OAuth\Credential\SecretReference;
+use Sritterkh\OAuth\Metadata\AuthorizationServerMetadata;
 
 /**
  * Standard metadata and configurations for tests.

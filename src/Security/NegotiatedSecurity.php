@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Security;
+namespace Sritterkh\OAuth\Security;
 
-use Authwerk\Jose\Algorithm\SignatureAlgorithm;
-use Authwerk\OAuth\ClientAuth\ClientAuthenticationMethod;
+use Sritterkh\Jose\Algorithm\SignatureAlgorithm;
+use Sritterkh\OAuth\ClientAuth\ClientAuthenticationMethod;
 
 /**
  * The protocol options chosen for a client and its authorization server: the strongest combination that the

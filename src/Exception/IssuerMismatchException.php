@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Exception;
+namespace Sritterkh\OAuth\Exception;
 
 /**
  * The issuer of a response does not match the expected authorization server (mix-up attack defence, RFC 9207).

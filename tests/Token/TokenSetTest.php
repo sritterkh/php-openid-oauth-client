@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Token;
+namespace Sritterkh\OAuth\Tests\Token;
 
-use Authwerk\OAuth\Exception\InvalidResponseException;
-use Authwerk\OAuth\Token\TokenSet;
 use DateTimeImmutable;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\OAuth\Exception\InvalidResponseException;
+use Sritterkh\OAuth\Token\TokenSet;
 
 #[CoversClass(TokenSet::class)]
 final class TokenSetTest extends TestCase

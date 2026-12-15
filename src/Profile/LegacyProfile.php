@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Profile;
+namespace Sritterkh\OAuth\Profile;
 
 /**
  * Relaxed rules for authorization servers that do not support current best practice (e.g. no PKCE, no TLS in

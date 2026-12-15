@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Credential;
+namespace Sritterkh\OAuth\Credential;
 
-use Authwerk\Jose\Exception\InvalidKeyException;
-use Authwerk\Jose\Jwk\Jwk;
-use Authwerk\Jose\Jwk\JwkSet;
-use Authwerk\Jose\Jwk\PemImporter;
-use Authwerk\OAuth\Exception\ConfigurationException;
-use Authwerk\OAuth\Exception\ErrorCode;
+use Sritterkh\Jose\Exception\InvalidKeyException;
+use Sritterkh\Jose\Jwk\Jwk;
+use Sritterkh\Jose\Jwk\JwkSet;
+use Sritterkh\Jose\Jwk\PemImporter;
+use Sritterkh\OAuth\Exception\ConfigurationException;
+use Sritterkh\OAuth\Exception\ErrorCode;
 
 /**
  * Resolves "file://", "env://", "inline:" and "plain:" references. Keys may be JWKs, JWK Sets or PEM; PEM keys without

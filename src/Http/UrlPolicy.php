@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Http;
+namespace Sritterkh\OAuth\Http;
 
 /**
  * Checks URLs against transport security requirements (RFC 9700, section 2.6 and RFC 8252, section 7.3).

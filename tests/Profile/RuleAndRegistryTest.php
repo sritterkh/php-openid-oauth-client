@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Profile;
+namespace Sritterkh\OAuth\Tests\Profile;
 
-use Authwerk\OAuth\Exception\ConfigurationException;
-use Authwerk\OAuth\Profile\ProfileRegistry;
-use Authwerk\OAuth\Profile\Rule;
-use Authwerk\OAuth\Profile\RuleType;
-use Authwerk\OAuth\Profile\Setting;
-use Authwerk\OAuth\Profile\SettingKind;
-use Authwerk\OAuth\Tests\Fixtures\TestProfile;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\OAuth\Exception\ConfigurationException;
+use Sritterkh\OAuth\Profile\ProfileRegistry;
+use Sritterkh\OAuth\Profile\Rule;
+use Sritterkh\OAuth\Profile\RuleType;
+use Sritterkh\OAuth\Profile\Setting;
+use Sritterkh\OAuth\Profile\SettingKind;
+use Sritterkh\OAuth\Tests\Fixtures\TestProfile;
 
 #[CoversClass(Rule::class)]
 #[CoversClass(ProfileRegistry::class)]
@@ -49,7 +49,7 @@ final class RuleAndRegistryTest extends TestCase
     #[Test]
     public function allowNormalizesEnumsAndDuplicates(): void
     {
-        $rule = Rule::allow(Setting::ClientAuthenticationMethods, [\Authwerk\OAuth\ClientAuth\ClientAuthenticationMethod::PrivateKeyJwt, 'private_key_jwt', 'tls_client_auth']);
+        $rule = Rule::allow(Setting::ClientAuthenticationMethods, [\Sritterkh\OAuth\ClientAuth\ClientAuthenticationMethod::PrivateKeyJwt, 'private_key_jwt', 'tls_client_auth']);
 
         self::assertSame(RuleType::Allow, $rule->type);
         self::assertSame(['private_key_jwt', 'tls_client_auth'], $rule->value);

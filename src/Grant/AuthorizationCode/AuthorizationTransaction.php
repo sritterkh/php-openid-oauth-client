@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Grant\AuthorizationCode;
+namespace Sritterkh\OAuth\Grant\AuthorizationCode;
 
-use Authwerk\OAuth\Exception\TransactionException;
 use DateTimeImmutable;
+use Sritterkh\OAuth\Exception\TransactionException;
 
 /**
  * The state of a pending authorization request, kept by the framework until the callback arrives.

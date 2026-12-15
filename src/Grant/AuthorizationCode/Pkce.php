@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Grant\AuthorizationCode;
+namespace Sritterkh\OAuth\Grant\AuthorizationCode;
 
-use Authwerk\Jose\Serialization\Base64Url;
-use Authwerk\OAuth\Client\ClientContext;
-use Authwerk\OAuth\Http\FormRequest;
-use Authwerk\OAuth\Pipeline\AuthorizationRequestBuilder;
-use Authwerk\OAuth\Pipeline\AuthorizationRequestContributor;
-use Authwerk\OAuth\Pipeline\TokenRequestContributor;
+use Sritterkh\Jose\Serialization\Base64Url;
+use Sritterkh\OAuth\Client\ClientContext;
+use Sritterkh\OAuth\Http\FormRequest;
+use Sritterkh\OAuth\Pipeline\AuthorizationRequestBuilder;
+use Sritterkh\OAuth\Pipeline\AuthorizationRequestContributor;
+use Sritterkh\OAuth\Pipeline\TokenRequestContributor;
 
 /**
  * Proof Key for Code Exchange (RFC 7636) with the negotiated method; always used unless the legacy profile is active

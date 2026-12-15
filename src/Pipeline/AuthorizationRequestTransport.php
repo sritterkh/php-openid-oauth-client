@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Pipeline;
+namespace Sritterkh\OAuth\Pipeline;
 
-use Authwerk\OAuth\Client\ClientContext;
+use Sritterkh\OAuth\Client\ClientContext;
 
 /**
  * Turns the parameters of an authorization request into the URL the user agent is redirected to.

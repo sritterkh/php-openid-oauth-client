@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Profile;
+namespace Sritterkh\OAuth\Profile;
 
-use Authwerk\OAuth\Exception\ConfigurationException;
+use Sritterkh\OAuth\Exception\ConfigurationException;
 
 /**
  * Resolves profile names used in array configurations. Contains the built-in profiles; register your own.

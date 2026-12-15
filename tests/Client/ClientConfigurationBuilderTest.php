@@ -2,37 +2,37 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Client;
+namespace Sritterkh\OAuth\Tests\Client;
 
-use Authwerk\Jose\Algorithm\SignatureAlgorithm;
-use Authwerk\OAuth\Client\ClientConfiguration;
-use Authwerk\OAuth\Client\ClientConfigurationBuilder;
-use Authwerk\OAuth\ClientAuth\ClientAuthentication;
-use Authwerk\OAuth\ClientAuth\ClientAuthenticationContext;
-use Authwerk\OAuth\ClientAuth\ClientAuthenticationMethod;
-use Authwerk\OAuth\ClientAuth\ClientSecretJwt;
-use Authwerk\OAuth\ClientAuth\NoClientAuthentication;
-use Authwerk\OAuth\ClientAuth\PrivateKeyJwt;
-use Authwerk\OAuth\Credential\KeyReference;
-use Authwerk\OAuth\Credential\SecretReference;
-use Authwerk\OAuth\Exception\ConfigurationException;
-use Authwerk\OAuth\Exception\ProfileViolationException;
-use Authwerk\OAuth\Http\FormRequest;
-use Authwerk\OAuth\Metadata\AuthorizationServerMetadata;
-use Authwerk\OAuth\Metadata\DiscoveryMode;
-use Authwerk\OAuth\Profile\Constraint;
-use Authwerk\OAuth\Profile\EffectivePolicy;
-use Authwerk\OAuth\Profile\Profiles;
-use Authwerk\OAuth\Profile\Rule;
-use Authwerk\OAuth\Profile\Setting;
-use Authwerk\OAuth\Profile\Violation;
-use Authwerk\OAuth\Tests\Fixtures\TestClients;
-use Authwerk\OAuth\Tests\Fixtures\TestExtension;
-use Authwerk\OAuth\Tests\Fixtures\TestProfile;
 use Closure;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\Jose\Algorithm\SignatureAlgorithm;
+use Sritterkh\OAuth\Client\ClientConfiguration;
+use Sritterkh\OAuth\Client\ClientConfigurationBuilder;
+use Sritterkh\OAuth\ClientAuth\ClientAuthentication;
+use Sritterkh\OAuth\ClientAuth\ClientAuthenticationContext;
+use Sritterkh\OAuth\ClientAuth\ClientAuthenticationMethod;
+use Sritterkh\OAuth\ClientAuth\ClientSecretJwt;
+use Sritterkh\OAuth\ClientAuth\NoClientAuthentication;
+use Sritterkh\OAuth\ClientAuth\PrivateKeyJwt;
+use Sritterkh\OAuth\Credential\KeyReference;
+use Sritterkh\OAuth\Credential\SecretReference;
+use Sritterkh\OAuth\Exception\ConfigurationException;
+use Sritterkh\OAuth\Exception\ProfileViolationException;
+use Sritterkh\OAuth\Http\FormRequest;
+use Sritterkh\OAuth\Metadata\AuthorizationServerMetadata;
+use Sritterkh\OAuth\Metadata\DiscoveryMode;
+use Sritterkh\OAuth\Profile\Constraint;
+use Sritterkh\OAuth\Profile\EffectivePolicy;
+use Sritterkh\OAuth\Profile\Profiles;
+use Sritterkh\OAuth\Profile\Rule;
+use Sritterkh\OAuth\Profile\Setting;
+use Sritterkh\OAuth\Profile\Violation;
+use Sritterkh\OAuth\Tests\Fixtures\TestClients;
+use Sritterkh\OAuth\Tests\Fixtures\TestExtension;
+use Sritterkh\OAuth\Tests\Fixtures\TestProfile;
 
 #[CoversClass(ClientConfiguration::class)]
 #[CoversClass(ClientConfigurationBuilder::class)]

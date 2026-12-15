@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Grant\DeviceAuthorization;
+namespace Sritterkh\OAuth\Grant\DeviceAuthorization;
 
-use Authwerk\OAuth\AuthorizationDetails\AuthorizationDetails;
-use Authwerk\OAuth\Client\ClientContext;
-use Authwerk\OAuth\Exception\AccessDeniedException;
-use Authwerk\OAuth\Exception\AuthwerkException;
-use Authwerk\OAuth\Exception\InvalidResponseException;
-use Authwerk\OAuth\Exception\OAuthErrorException;
-use Authwerk\OAuth\Exception\ProviderIncompatibleException;
-use Authwerk\OAuth\Exception\TransactionException;
-use Authwerk\OAuth\Grant\TokenEndpoint;
-use Authwerk\OAuth\Http\FormRequest;
-use Authwerk\OAuth\Http\UrlPolicy;
-use Authwerk\OAuth\Profile\Violation;
-use Authwerk\OAuth\Token\TokenSet;
+use Sritterkh\OAuth\AuthorizationDetails\AuthorizationDetails;
+use Sritterkh\OAuth\Client\ClientContext;
+use Sritterkh\OAuth\Exception\AccessDeniedException;
+use Sritterkh\OAuth\Exception\InvalidResponseException;
+use Sritterkh\OAuth\Exception\OAuthErrorException;
+use Sritterkh\OAuth\Exception\OAuthException;
+use Sritterkh\OAuth\Exception\ProviderIncompatibleException;
+use Sritterkh\OAuth\Exception\TransactionException;
+use Sritterkh\OAuth\Grant\TokenEndpoint;
+use Sritterkh\OAuth\Http\FormRequest;
+use Sritterkh\OAuth\Http\UrlPolicy;
+use Sritterkh\OAuth\Profile\Violation;
+use Sritterkh\OAuth\Token\TokenSet;
 
 /**
  * Device authorization grant (RFC 8628) for devices without a browser or with limited input: TVs, CLI tools, IoT.
@@ -42,7 +42,7 @@ final class DeviceAuthorizationFlow
      * @param list<string>|null     $scopes     null: the configured scopes
      * @param array<string, string> $parameters further parameters
      *
-     * @throws AuthwerkException
+     * @throws OAuthException
      */
     public function start(?array $scopes = null, ?AuthorizationDetails $authorizationDetails = null, array $parameters = []): DeviceAuthorization
     {
@@ -80,7 +80,7 @@ final class DeviceAuthorizationFlow
      *
      * @throws AccessDeniedException if the user denied the request
      * @throws TransactionException  if the authorization expired
-     * @throws AuthwerkException     on any other failure
+     * @throws OAuthException     on any other failure
      */
     public function poll(DeviceAuthorization $authorization): DevicePollResult
     {
@@ -110,7 +110,7 @@ final class DeviceAuthorizationFlow
      *
      * @throws AccessDeniedException
      * @throws TransactionException
-     * @throws AuthwerkException
+     * @throws OAuthException
      */
     public function await(DeviceAuthorization $authorization, ?callable $sleep = null, ?callable $onPending = null): TokenSet
     {

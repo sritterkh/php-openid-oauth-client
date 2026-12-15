@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Metadata;
+namespace Sritterkh\OAuth\Tests\Metadata;
 
-use Authwerk\OAuth\Exception\MetadataException;
-use Authwerk\OAuth\Exception\TransportException;
-use Authwerk\OAuth\Metadata\AuthorizationServerMetadata;
-use Authwerk\OAuth\Metadata\DiscoveryMetadataResolver;
-use Authwerk\OAuth\Metadata\DiscoveryMode;
-use Authwerk\OAuth\Metadata\StaticMetadataResolver;
-use Authwerk\OAuth\Tests\Fixtures\TestEnvironment;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\OAuth\Exception\MetadataException;
+use Sritterkh\OAuth\Exception\TransportException;
+use Sritterkh\OAuth\Metadata\AuthorizationServerMetadata;
+use Sritterkh\OAuth\Metadata\DiscoveryMetadataResolver;
+use Sritterkh\OAuth\Metadata\DiscoveryMode;
+use Sritterkh\OAuth\Metadata\StaticMetadataResolver;
+use Sritterkh\OAuth\Tests\Fixtures\TestEnvironment;
 
 #[CoversClass(DiscoveryMetadataResolver::class)]
 #[CoversClass(DiscoveryMode::class)]

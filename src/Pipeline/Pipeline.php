@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Pipeline;
+namespace Sritterkh\OAuth\Pipeline;
 
-use Authwerk\OAuth\Client\ClientContext;
-use Authwerk\OAuth\Exception\ConfigurationException;
-use Authwerk\OAuth\Grant\AuthorizationCode\AuthorizationTransaction;
-use Authwerk\OAuth\Grant\AuthorizationCode\IssuerIdentification;
-use Authwerk\OAuth\Grant\AuthorizationCode\Pkce;
-use Authwerk\OAuth\Grant\AuthorizationCode\PushedAuthorizationRequestTransport;
-use Authwerk\OAuth\Http\FormRequest;
-use Authwerk\OAuth\Http\JsonResponse;
+use Sritterkh\OAuth\Client\ClientContext;
+use Sritterkh\OAuth\Exception\ConfigurationException;
+use Sritterkh\OAuth\Grant\AuthorizationCode\AuthorizationTransaction;
+use Sritterkh\OAuth\Grant\AuthorizationCode\IssuerIdentification;
+use Sritterkh\OAuth\Grant\AuthorizationCode\Pkce;
+use Sritterkh\OAuth\Grant\AuthorizationCode\PushedAuthorizationRequestTransport;
+use Sritterkh\OAuth\Http\FormRequest;
+use Sritterkh\OAuth\Http\JsonResponse;
 
 /**
  * The contributors of all built-in features and enabled extensions, sorted by stage.

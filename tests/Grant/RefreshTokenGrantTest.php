@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Grant;
+namespace Sritterkh\OAuth\Tests\Grant;
 
-use Authwerk\OAuth\Exception\InvalidGrantException;
-use Authwerk\OAuth\Grant\RefreshTokenGrant;
-use Authwerk\OAuth\Tests\Fixtures\TestClients;
-use Authwerk\OAuth\Tests\Fixtures\TestEnvironment;
-use Authwerk\OAuth\Token\TokenSet;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\OAuth\Exception\InvalidGrantException;
+use Sritterkh\OAuth\Grant\RefreshTokenGrant;
+use Sritterkh\OAuth\Tests\Fixtures\TestClients;
+use Sritterkh\OAuth\Tests\Fixtures\TestEnvironment;
+use Sritterkh\OAuth\Token\TokenSet;
 
 #[CoversClass(RefreshTokenGrant::class)]
 final class RefreshTokenGrantTest extends TestCase

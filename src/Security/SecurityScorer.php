@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Security;
+namespace Sritterkh\OAuth\Security;
 
-use Authwerk\OAuth\Client\ClientConfiguration;
-use Authwerk\OAuth\Client\ClientContext;
-use Authwerk\OAuth\Exception\AuthwerkException;
-use Authwerk\OAuth\Security\Check\ClientAuthenticationCheck;
-use Authwerk\OAuth\Security\Check\ProfileCheck;
-use Authwerk\OAuth\Security\Check\ProtocolCheck;
-use Authwerk\OAuth\Security\Check\ServerFeatureCheck;
-use Authwerk\OAuth\Security\Check\TransportCheck;
+use Sritterkh\OAuth\Client\ClientConfiguration;
+use Sritterkh\OAuth\Client\ClientContext;
+use Sritterkh\OAuth\Exception\OAuthException;
+use Sritterkh\OAuth\Security\Check\ClientAuthenticationCheck;
+use Sritterkh\OAuth\Security\Check\ProfileCheck;
+use Sritterkh\OAuth\Security\Check\ProtocolCheck;
+use Sritterkh\OAuth\Security\Check\ServerFeatureCheck;
+use Sritterkh\OAuth\Security\Check\TransportCheck;
 
 /**
  * Rates the security of a client configuration and, if known, its authorization server and negotiated options.
@@ -70,7 +70,7 @@ final class SecurityScorer
     {
         try {
             $subject = new AssessmentSubject($context->configuration, $context->metadata(), $context->negotiated(), $context->environment->keys);
-        } catch (AuthwerkException $e) {
+        } catch (OAuthException $e) {
             $report = $this->assess(new AssessmentSubject($context->configuration, null, null, $context->environment->keys));
 
             return new SecurityReport([

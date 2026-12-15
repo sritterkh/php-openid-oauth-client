@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Profile;
+namespace Sritterkh\OAuth\Profile;
 
-use Authwerk\Jose\Algorithm\SignatureAlgorithm;
+use Sritterkh\Jose\Algorithm\SignatureAlgorithm;
 
 /**
  * Current security best practice for OAuth clients (RFC 9700). Active unless the legacy profile is chosen.

@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Bearer;
+namespace Sritterkh\OAuth\Tests\Bearer;
 
-use Authwerk\OAuth\Bearer\BearerTokenUsage;
-use Authwerk\OAuth\Token\TokenSet;
 use InvalidArgumentException;
 use Nyholm\Psr7\Request;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\OAuth\Bearer\BearerTokenUsage;
+use Sritterkh\OAuth\Token\TokenSet;
 
 #[CoversClass(BearerTokenUsage::class)]
 final class BearerTokenUsageTest extends TestCase

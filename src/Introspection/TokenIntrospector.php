@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Introspection;
+namespace Sritterkh\OAuth\Introspection;
 
-use Authwerk\OAuth\Client\ClientContext;
-use Authwerk\OAuth\Exception\AuthwerkException;
-use Authwerk\OAuth\Exception\InvalidResponseException;
-use Authwerk\OAuth\Exception\ProviderIncompatibleException;
-use Authwerk\OAuth\Http\FormRequest;
-use Authwerk\OAuth\Profile\Violation;
-use Authwerk\OAuth\Token\TokenTypeHint;
+use Sritterkh\OAuth\Client\ClientContext;
+use Sritterkh\OAuth\Exception\InvalidResponseException;
+use Sritterkh\OAuth\Exception\OAuthException;
+use Sritterkh\OAuth\Exception\ProviderIncompatibleException;
+use Sritterkh\OAuth\Http\FormRequest;
+use Sritterkh\OAuth\Profile\Violation;
+use Sritterkh\OAuth\Token\TokenTypeHint;
 
 /**
  * Asks the authorization server about the state of a token (RFC 7662).
@@ -20,7 +20,7 @@ final class TokenIntrospector
     public function __construct(private readonly ClientContext $context) {}
 
     /**
-     * @throws AuthwerkException
+     * @throws OAuthException
      */
     public function introspect(string $token, ?TokenTypeHint $hint = null): IntrospectionResult
     {

@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Grant;
+namespace Sritterkh\OAuth\Tests\Grant;
 
-use Authwerk\OAuth\AuthorizationDetails\AuthorizationDetails;
-use Authwerk\OAuth\Exception\InvalidResponseException;
-use Authwerk\OAuth\Grant\TokenExchange\TokenExchangeGrant;
-use Authwerk\OAuth\Grant\TokenExchange\TokenExchangeRequest;
-use Authwerk\OAuth\Grant\TokenExchange\TokenExchangeResult;
-use Authwerk\OAuth\Grant\TokenExchange\TokenType;
-use Authwerk\OAuth\Http\FormRequest;
-use Authwerk\OAuth\Tests\Fixtures\TestClients;
-use Authwerk\OAuth\Tests\Fixtures\TestEnvironment;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\OAuth\AuthorizationDetails\AuthorizationDetails;
+use Sritterkh\OAuth\Exception\InvalidResponseException;
+use Sritterkh\OAuth\Grant\TokenExchange\TokenExchangeGrant;
+use Sritterkh\OAuth\Grant\TokenExchange\TokenExchangeRequest;
+use Sritterkh\OAuth\Grant\TokenExchange\TokenExchangeResult;
+use Sritterkh\OAuth\Grant\TokenExchange\TokenType;
+use Sritterkh\OAuth\Http\FormRequest;
+use Sritterkh\OAuth\Tests\Fixtures\TestClients;
+use Sritterkh\OAuth\Tests\Fixtures\TestEnvironment;
 
 #[CoversClass(TokenExchangeGrant::class)]
 #[CoversClass(TokenExchangeRequest::class)]

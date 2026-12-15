@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Fixtures;
+namespace Sritterkh\OAuth\Tests\Fixtures;
 
-use Authwerk\OAuth\Profile\Rule;
-use Authwerk\OAuth\Profile\SecurityProfile;
+use Sritterkh\OAuth\Profile\Rule;
+use Sritterkh\OAuth\Profile\SecurityProfile;
 
 /**
  * A configurable profile for tests.

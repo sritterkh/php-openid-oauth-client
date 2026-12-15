@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Grant\TokenExchange;
+namespace Sritterkh\OAuth\Grant\TokenExchange;
 
-use Authwerk\OAuth\Token\TokenSet;
+use Sritterkh\OAuth\Token\TokenSet;
 
 /**
  * The issued token (in {@see TokenSet::$accessToken}, whatever its type) and its type (RFC 8693, section 2.2.1).

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Grant\AuthorizationCode;
+namespace Sritterkh\OAuth\Grant\AuthorizationCode;
 
-use Authwerk\OAuth\Client\ClientContext;
-use Authwerk\OAuth\Exception\IssuerMismatchException;
-use Authwerk\OAuth\Pipeline\AuthorizationResponseValidator;
+use Sritterkh\OAuth\Client\ClientContext;
+use Sritterkh\OAuth\Exception\IssuerMismatchException;
+use Sritterkh\OAuth\Pipeline\AuthorizationResponseValidator;
 
 /**
  * Authorization server issuer identification (RFC 9207), the defence against mix-up attacks.

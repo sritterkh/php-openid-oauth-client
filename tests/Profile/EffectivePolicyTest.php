@@ -2,26 +2,26 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Profile;
+namespace Sritterkh\OAuth\Tests\Profile;
 
-use Authwerk\Jose\Algorithm\SignatureAlgorithm;
-use Authwerk\OAuth\ClientAuth\ClientAuthenticationMethod;
-use Authwerk\OAuth\Exception\ProfileViolationException;
-use Authwerk\OAuth\Profile\BaselineProfile;
-use Authwerk\OAuth\Profile\Constraint\ServerMustAdvertisePkce;
-use Authwerk\OAuth\Profile\EffectivePolicy;
-use Authwerk\OAuth\Profile\LegacyProfile;
-use Authwerk\OAuth\Profile\OAuth21Profile;
-use Authwerk\OAuth\Profile\PolicyBuilder;
-use Authwerk\OAuth\Profile\Profiles;
-use Authwerk\OAuth\Profile\Rule;
-use Authwerk\OAuth\Profile\Setting;
-use Authwerk\OAuth\Profile\Violation;
-use Authwerk\OAuth\Tests\Fixtures\TestProfile;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\Jose\Algorithm\SignatureAlgorithm;
+use Sritterkh\OAuth\ClientAuth\ClientAuthenticationMethod;
+use Sritterkh\OAuth\Exception\ProfileViolationException;
+use Sritterkh\OAuth\Profile\BaselineProfile;
+use Sritterkh\OAuth\Profile\Constraint\ServerMustAdvertisePkce;
+use Sritterkh\OAuth\Profile\EffectivePolicy;
+use Sritterkh\OAuth\Profile\LegacyProfile;
+use Sritterkh\OAuth\Profile\OAuth21Profile;
+use Sritterkh\OAuth\Profile\PolicyBuilder;
+use Sritterkh\OAuth\Profile\Profiles;
+use Sritterkh\OAuth\Profile\Rule;
+use Sritterkh\OAuth\Profile\Setting;
+use Sritterkh\OAuth\Profile\Violation;
+use Sritterkh\OAuth\Tests\Fixtures\TestProfile;
 
 #[CoversClass(EffectivePolicy::class)]
 #[CoversClass(PolicyBuilder::class)]
@@ -272,7 +272,7 @@ final class EffectivePolicyTest extends TestCase
     }
 
     /**
-     * @param list<\Authwerk\OAuth\Profile\SecurityProfile> $profiles
+     * @param list<\Sritterkh\OAuth\Profile\SecurityProfile> $profiles
      * @param array<string, list<string>|bool|int>        $configured
      *
      * @return non-empty-list<Violation>

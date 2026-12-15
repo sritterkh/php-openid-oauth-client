@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Jwks;
+namespace Sritterkh\OAuth\Tests\Jwks;
 
-use Authwerk\Jose\Algorithm\SignatureAlgorithm;
-use Authwerk\Jose\Exception\KeyNotFoundException;
-use Authwerk\Jose\Jwk\JwkSet;
-use Authwerk\Jose\WebToken\WebTokenJwsSigner;
-use Authwerk\Jose\WebToken\WebTokenJwsVerifier;
-use Authwerk\Jose\WebToken\WebTokenKeyGenerator;
-use Authwerk\OAuth\Exception\InvalidResponseException;
-use Authwerk\OAuth\Jwks\KeySetVerifier;
-use Authwerk\OAuth\Jwks\RemoteKeySetProvider;
-use Authwerk\OAuth\Jwks\StaticKeySetProvider;
-use Authwerk\OAuth\Tests\Fixtures\TestEnvironment;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\Jose\Algorithm\SignatureAlgorithm;
+use Sritterkh\Jose\Exception\KeyNotFoundException;
+use Sritterkh\Jose\Jwk\JwkSet;
+use Sritterkh\Jose\WebToken\WebTokenJwsSigner;
+use Sritterkh\Jose\WebToken\WebTokenJwsVerifier;
+use Sritterkh\Jose\WebToken\WebTokenKeyGenerator;
+use Sritterkh\OAuth\Exception\InvalidResponseException;
+use Sritterkh\OAuth\Jwks\KeySetVerifier;
+use Sritterkh\OAuth\Jwks\RemoteKeySetProvider;
+use Sritterkh\OAuth\Jwks\StaticKeySetProvider;
+use Sritterkh\OAuth\Tests\Fixtures\TestEnvironment;
 
 #[CoversClass(RemoteKeySetProvider::class)]
 #[CoversClass(StaticKeySetProvider::class)]

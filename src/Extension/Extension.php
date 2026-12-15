@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Extension;
+namespace Sritterkh\OAuth\Extension;
 
-use Authwerk\OAuth\Client\ClientConfiguration;
-use Authwerk\OAuth\Client\ClientContext;
-use Authwerk\OAuth\Metadata\AuthorizationServerMetadata;
+use Sritterkh\OAuth\Client\ClientConfiguration;
+use Sritterkh\OAuth\Client\ClientContext;
+use Sritterkh\OAuth\Metadata\AuthorizationServerMetadata;
 
 /**
  * An optional protocol extension (e.g. PAR, DPoP, RAR). Extensions hook into the protocol flows by returning
- * contributors that implement the interfaces in {@see \Authwerk\OAuth\Pipeline}.
+ * contributors that implement the interfaces in {@see \Sritterkh\OAuth\Pipeline}.
  */
 interface Extension
 {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Exception;
+namespace Sritterkh\OAuth\Exception;
 
 /**
  * The authorization server requires user interaction (login, consent or account selection), e.g. after prompt=none.

@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Security\Check;
+namespace Sritterkh\OAuth\Security\Check;
 
-use Authwerk\OAuth\ClientAuth\AutomaticClientAuthentication;
-use Authwerk\OAuth\ClientAuth\ClientAuthenticationMethod;
-use Authwerk\OAuth\ClientAuth\ClientSecretBasic;
-use Authwerk\OAuth\ClientAuth\ClientSecretJwt;
-use Authwerk\OAuth\ClientAuth\ClientSecretPost;
-use Authwerk\OAuth\ClientAuth\PrivateKeyJwt;
-use Authwerk\OAuth\Credential\KeyReference;
-use Authwerk\OAuth\Credential\SecretReference;
-use Authwerk\OAuth\Exception\ConfigurationException;
-use Authwerk\OAuth\Security\AssessmentSubject;
-use Authwerk\OAuth\Security\Finding;
-use Authwerk\OAuth\Security\SecurityCheck;
-use Authwerk\OAuth\Security\SecurityRanking;
-use Authwerk\OAuth\Security\SecurityRating;
+use Sritterkh\OAuth\ClientAuth\AutomaticClientAuthentication;
+use Sritterkh\OAuth\ClientAuth\ClientAuthenticationMethod;
+use Sritterkh\OAuth\ClientAuth\ClientSecretBasic;
+use Sritterkh\OAuth\ClientAuth\ClientSecretJwt;
+use Sritterkh\OAuth\ClientAuth\ClientSecretPost;
+use Sritterkh\OAuth\ClientAuth\PrivateKeyJwt;
+use Sritterkh\OAuth\Credential\KeyReference;
+use Sritterkh\OAuth\Credential\SecretReference;
+use Sritterkh\OAuth\Exception\ConfigurationException;
+use Sritterkh\OAuth\Security\AssessmentSubject;
+use Sritterkh\OAuth\Security\Finding;
+use Sritterkh\OAuth\Security\SecurityCheck;
+use Sritterkh\OAuth\Security\SecurityRanking;
+use Sritterkh\OAuth\Security\SecurityRating;
 
 final class ClientAuthenticationCheck implements SecurityCheck
 {

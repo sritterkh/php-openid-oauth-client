@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Fixtures;
+namespace Sritterkh\OAuth\Tests\Fixtures;
 
-use Authwerk\Jose\WebToken\WebTokenJoseProvider;
-use Authwerk\OAuth\Credential\DefaultKeyProvider;
-use Authwerk\OAuth\Http\Environment;
 use Nyholm\Psr7\Factory\Psr17Factory;
+use Sritterkh\Jose\WebToken\WebTokenJoseProvider;
+use Sritterkh\OAuth\Credential\DefaultKeyProvider;
+use Sritterkh\OAuth\Http\Environment;
 
 /**
  * Builds an {@see Environment} with test doubles and exposes them for assertions.

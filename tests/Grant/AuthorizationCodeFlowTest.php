@@ -2,33 +2,33 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Grant;
+namespace Sritterkh\OAuth\Tests\Grant;
 
-use Authwerk\Jose\Serialization\Base64Url;
-use Authwerk\OAuth\Client\ClientConfiguration;
-use Authwerk\OAuth\Client\ClientConfigurationBuilder;
-use Authwerk\OAuth\Exception\AccessDeniedException;
-use Authwerk\OAuth\Exception\ConfigurationException;
-use Authwerk\OAuth\Exception\InvalidResponseException;
-use Authwerk\OAuth\Exception\IssuerMismatchException;
-use Authwerk\OAuth\Exception\ProviderIncompatibleException;
-use Authwerk\OAuth\Exception\TransactionException;
-use Authwerk\OAuth\Grant\AuthorizationCode\AuthorizationCodeFlow;
-use Authwerk\OAuth\Grant\AuthorizationCode\AuthorizationCodeResult;
-use Authwerk\OAuth\Grant\AuthorizationCode\AuthorizationRedirect;
-use Authwerk\OAuth\Grant\AuthorizationCode\AuthorizationRequest;
-use Authwerk\OAuth\Grant\AuthorizationCode\InMemoryTransactionStore;
-use Authwerk\OAuth\Grant\AuthorizationCode\IssuerIdentification;
-use Authwerk\OAuth\Grant\AuthorizationCode\Pkce;
-use Authwerk\OAuth\Grant\TokenEndpoint;
-use Authwerk\OAuth\Profile\Profiles;
-use Authwerk\OAuth\Profile\Setting;
-use Authwerk\OAuth\Tests\Fixtures\TestClients;
-use Authwerk\OAuth\Tests\Fixtures\TestEnvironment;
 use Nyholm\Psr7\ServerRequest;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\Jose\Serialization\Base64Url;
+use Sritterkh\OAuth\Client\ClientConfiguration;
+use Sritterkh\OAuth\Client\ClientConfigurationBuilder;
+use Sritterkh\OAuth\Exception\AccessDeniedException;
+use Sritterkh\OAuth\Exception\ConfigurationException;
+use Sritterkh\OAuth\Exception\InvalidResponseException;
+use Sritterkh\OAuth\Exception\IssuerMismatchException;
+use Sritterkh\OAuth\Exception\ProviderIncompatibleException;
+use Sritterkh\OAuth\Exception\TransactionException;
+use Sritterkh\OAuth\Grant\AuthorizationCode\AuthorizationCodeFlow;
+use Sritterkh\OAuth\Grant\AuthorizationCode\AuthorizationCodeResult;
+use Sritterkh\OAuth\Grant\AuthorizationCode\AuthorizationRedirect;
+use Sritterkh\OAuth\Grant\AuthorizationCode\AuthorizationRequest;
+use Sritterkh\OAuth\Grant\AuthorizationCode\InMemoryTransactionStore;
+use Sritterkh\OAuth\Grant\AuthorizationCode\IssuerIdentification;
+use Sritterkh\OAuth\Grant\AuthorizationCode\Pkce;
+use Sritterkh\OAuth\Grant\TokenEndpoint;
+use Sritterkh\OAuth\Profile\Profiles;
+use Sritterkh\OAuth\Profile\Setting;
+use Sritterkh\OAuth\Tests\Fixtures\TestClients;
+use Sritterkh\OAuth\Tests\Fixtures\TestEnvironment;
 
 #[CoversClass(AuthorizationCodeFlow::class)]
 #[CoversClass(AuthorizationRedirect::class)]
@@ -48,14 +48,14 @@ final class AuthorizationCodeFlowTest extends TestCase
     #[Test]
     public function authorizationDetailsAreRequestedIfTheServerSupportsTheirTypes(): void
     {
-        $details = \Authwerk\OAuth\AuthorizationDetails\AuthorizationDetails::of(['type' => 'payment_initiation']);
+        $details = \Sritterkh\OAuth\AuthorizationDetails\AuthorizationDetails::of(['type' => 'payment_initiation']);
         $flow = new AuthorizationCodeFlow(TestClients::context($this->test, TestClients::configuration(['authorization_details_types_supported' => ['payment_initiation']])));
 
         $query = $this->query($flow->start(new AuthorizationRequest()->withAuthorizationDetails($details))->url);
         self::assertSame('[{"type":"payment_initiation"}]', $query['authorization_details']);
 
         $flow = new AuthorizationCodeFlow(TestClients::context($this->test, TestClients::configuration(['authorization_details_types_supported' => ['account_information']])));
-        $this->expectException(\Authwerk\OAuth\Exception\ProviderIncompatibleException::class);
+        $this->expectException(\Sritterkh\OAuth\Exception\ProviderIncompatibleException::class);
         $flow->start(new AuthorizationRequest()->withAuthorizationDetails($details));
     }
 
@@ -238,7 +238,7 @@ final class AuthorizationCodeFlowTest extends TestCase
     #[Test]
     public function transactionsOfOtherClientsAreRejected(): void
     {
-        $other = ClientConfiguration::builder('other')->metadata(\Authwerk\OAuth\Metadata\AuthorizationServerMetadata::fromArray(TestClients::metadataArray()))->clientId('c')->redirectUri(TestClients::REDIRECT_URI)->build();
+        $other = ClientConfiguration::builder('other')->metadata(\Sritterkh\OAuth\Metadata\AuthorizationServerMetadata::fromArray(TestClients::metadataArray()))->clientId('c')->redirectUri(TestClients::REDIRECT_URI)->build();
         $transaction = $this->flow($other)->start()->transaction;
 
         $this->expectException(TransactionException::class);

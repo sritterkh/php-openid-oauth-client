@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Security\Check;
+namespace Sritterkh\OAuth\Security\Check;
 
-use Authwerk\Jose\Algorithm\SignatureAlgorithm;
-use Authwerk\OAuth\Profile\Setting;
-use Authwerk\OAuth\Security\AssessmentSubject;
-use Authwerk\OAuth\Security\Finding;
-use Authwerk\OAuth\Security\OptionRatings;
-use Authwerk\OAuth\Security\SecurityCheck;
-use Authwerk\OAuth\Security\SecurityRanking;
-use Authwerk\OAuth\Security\SecurityRating;
+use Sritterkh\Jose\Algorithm\SignatureAlgorithm;
+use Sritterkh\OAuth\Profile\Setting;
+use Sritterkh\OAuth\Security\AssessmentSubject;
+use Sritterkh\OAuth\Security\Finding;
+use Sritterkh\OAuth\Security\OptionRatings;
+use Sritterkh\OAuth\Security\SecurityCheck;
+use Sritterkh\OAuth\Security\SecurityRanking;
+use Sritterkh\OAuth\Security\SecurityRating;
 
 /**
  * PKCE, issuer identification, accepted algorithms and timing settings.

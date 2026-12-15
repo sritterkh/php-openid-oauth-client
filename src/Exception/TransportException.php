@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Exception;
+namespace Sritterkh\OAuth\Exception;
 
 use Throwable;
 
@@ -10,7 +10,7 @@ use Throwable;
  * The authorization server could not be reached or answered with something that is neither a success nor an OAuth
  * error response.
  */
-final class TransportException extends AbstractAuthwerkException
+final class TransportException extends AbstractOAuthException
 {
     public static function requestFailed(string $endpoint, Throwable $previous): self
     {

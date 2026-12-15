@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Exception;
+namespace Sritterkh\OAuth\Exception;
 
-use Authwerk\OAuth\Profile\Violation;
+use Sritterkh\OAuth\Profile\Violation;
 
 /**
  * The authorization server does not support what the configuration or the active security profiles require,
  * e.g. PKCE with S256 or a required endpoint.
  */
-final class ProviderIncompatibleException extends AbstractAuthwerkException
+final class ProviderIncompatibleException extends AbstractOAuthException
 {
     /**
      * @param non-empty-list<Violation> $violations

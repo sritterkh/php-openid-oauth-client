@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Client;
+namespace Sritterkh\OAuth\Client;
 
-use Authwerk\OAuth\ClientAuth\ClientAuthentication;
-use Authwerk\OAuth\Exception\ConfigurationException;
-use Authwerk\OAuth\Exception\ProfileViolationException;
-use Authwerk\OAuth\Extension\Extension;
-use Authwerk\OAuth\Extension\ExtensionRegistry;
-use Authwerk\OAuth\Metadata\AuthorizationServerMetadata;
-use Authwerk\OAuth\Metadata\DiscoveryMode;
-use Authwerk\OAuth\Profile\EffectivePolicy;
-use Authwerk\OAuth\Profile\ProfileRegistry;
-use Authwerk\OAuth\Profile\SecurityProfile;
+use Sritterkh\OAuth\ClientAuth\ClientAuthentication;
+use Sritterkh\OAuth\Exception\ConfigurationException;
+use Sritterkh\OAuth\Exception\ProfileViolationException;
+use Sritterkh\OAuth\Extension\Extension;
+use Sritterkh\OAuth\Extension\ExtensionRegistry;
+use Sritterkh\OAuth\Metadata\AuthorizationServerMetadata;
+use Sritterkh\OAuth\Metadata\DiscoveryMode;
+use Sritterkh\OAuth\Profile\EffectivePolicy;
+use Sritterkh\OAuth\Profile\ProfileRegistry;
+use Sritterkh\OAuth\Profile\SecurityProfile;
 
 /**
  * The immutable, validated configuration of one OAuth client. It contains no secrets, only references to them.

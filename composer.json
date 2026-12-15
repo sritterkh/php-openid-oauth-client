@@ -1,5 +1,5 @@
 {
-    "name": "authwerk/oauth-client",
+    "name": "sritterkh/oauth-client",
     "description": "Standards-compliant OAuth 2.x client for PHP: authorization code with PKCE, RFC 8414 metadata, private_key_jwt, RFC 9207, revocation, introspection and security profiles.",
     "license": "MIT",
     "type": "library",
@@ -17,20 +17,20 @@
     ],
     "authors": [
         {
-            "name": "Authwerk contributors",
-            "homepage": "https://github.com/authwerk/authwerk/graphs/contributors"
+            "name": "php-oauth-oidc contributors",
+            "homepage": "https://github.com/sritterkh/php-oauth-oidc/graphs/contributors"
         }
     ],
-    "homepage": "https://github.com/authwerk/authwerk",
+    "homepage": "https://github.com/sritterkh/php-oauth-oidc",
     "support": {
-        "issues": "https://github.com/authwerk/authwerk/issues",
-        "source": "https://github.com/authwerk/authwerk",
-        "security": "https://github.com/authwerk/authwerk/security/policy"
+        "issues": "https://github.com/sritterkh/php-oauth-oidc/issues",
+        "source": "https://github.com/sritterkh/php-oauth-oidc",
+        "security": "https://github.com/sritterkh/php-oauth-oidc/security/policy"
     },
     "require": {
         "php": ">=8.4",
         "ext-json": "*",
-        "authwerk/jose": "self.version",
+        "sritterkh/jose": "self.version",
         "psr/clock": "^1.0",
         "psr/http-client": "^1.0",
         "psr/http-factory": "^1.1",
@@ -39,22 +39,22 @@
         "psr/simple-cache": "^2.0 || ^3.0"
     },
     "require-dev": {
-        "authwerk/jose-web-token": "self.version",
+        "sritterkh/jose-web-token": "self.version",
         "nyholm/psr7": "^1.8.2",
         "phpunit/phpunit": "^12.5 || ^13.5"
     },
     "suggest": {
-        "authwerk/jose-web-token": "Default JOSE backend, needed for private_key_jwt and client_secret_jwt."
+        "sritterkh/jose-web-token": "Default JOSE backend, needed for private_key_jwt and client_secret_jwt."
     },
     "minimum-stability": "stable",
     "autoload": {
         "psr-4": {
-            "Authwerk\\OAuth\\": "src/"
+            "Sritterkh\\OAuth\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Authwerk\\OAuth\\Tests\\": "tests/"
+            "Sritterkh\\OAuth\\Tests\\": "tests/"
         }
     },
     "config": {

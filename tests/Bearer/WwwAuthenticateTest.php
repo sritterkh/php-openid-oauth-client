@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Bearer;
+namespace Sritterkh\OAuth\Tests\Bearer;
 
-use Authwerk\OAuth\Bearer\BearerError;
-use Authwerk\OAuth\Bearer\Challenge;
-use Authwerk\OAuth\Bearer\WwwAuthenticate;
 use Nyholm\Psr7\Response;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\OAuth\Bearer\BearerError;
+use Sritterkh\OAuth\Bearer\Challenge;
+use Sritterkh\OAuth\Bearer\WwwAuthenticate;
 
 #[CoversClass(WwwAuthenticate::class)]
 #[CoversClass(Challenge::class)]

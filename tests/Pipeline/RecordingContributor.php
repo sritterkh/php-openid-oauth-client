@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Pipeline;
+namespace Sritterkh\OAuth\Tests\Pipeline;
 
-use Authwerk\OAuth\Grant\AuthorizationCode\AuthorizationTransaction;
-use Authwerk\OAuth\Http\FormRequest;
-use Authwerk\OAuth\Http\JsonResponse;
-use Authwerk\OAuth\Pipeline\AuthorizationRequestBuilder;
-use Authwerk\OAuth\Pipeline\AuthorizationRequestContributor;
-use Authwerk\OAuth\Pipeline\AuthorizationResponseValidator;
-use Authwerk\OAuth\Pipeline\TokenRequestContributor;
-use Authwerk\OAuth\Pipeline\TokenResponseValidator;
+use Sritterkh\OAuth\Grant\AuthorizationCode\AuthorizationTransaction;
+use Sritterkh\OAuth\Http\FormRequest;
+use Sritterkh\OAuth\Http\JsonResponse;
+use Sritterkh\OAuth\Pipeline\AuthorizationRequestBuilder;
+use Sritterkh\OAuth\Pipeline\AuthorizationRequestContributor;
+use Sritterkh\OAuth\Pipeline\AuthorizationResponseValidator;
+use Sritterkh\OAuth\Pipeline\TokenRequestContributor;
+use Sritterkh\OAuth\Pipeline\TokenResponseValidator;
 
 final class RecordingContributor implements AuthorizationRequestContributor, AuthorizationResponseValidator, TokenRequestContributor, TokenResponseValidator
 {

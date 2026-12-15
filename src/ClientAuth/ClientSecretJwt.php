@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\ClientAuth;
+namespace Sritterkh\OAuth\ClientAuth;
 
-use Authwerk\Jose\Algorithm\SignatureAlgorithm;
-use Authwerk\Jose\Jwk\Jwk;
-use Authwerk\Jose\Serialization\Base64Url;
-use Authwerk\OAuth\Credential\SecretReference;
-use Authwerk\OAuth\Http\FormRequest;
-use Authwerk\OAuth\Profile\EffectivePolicy;
 use InvalidArgumentException;
+use Sritterkh\Jose\Algorithm\SignatureAlgorithm;
+use Sritterkh\Jose\Jwk\Jwk;
+use Sritterkh\Jose\Serialization\Base64Url;
+use Sritterkh\OAuth\Credential\SecretReference;
+use Sritterkh\OAuth\Http\FormRequest;
+use Sritterkh\OAuth\Profile\EffectivePolicy;
 
 /**
  * JWT client assertion signed with the client secret (OpenID Connect Core 1.0, section 9; RFC 7523).

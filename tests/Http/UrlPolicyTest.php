@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Http;
+namespace Sritterkh\OAuth\Tests\Http;
 
-use Authwerk\OAuth\Http\SystemClock;
-use Authwerk\OAuth\Http\UrlPolicy;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\OAuth\Http\SystemClock;
+use Sritterkh\OAuth\Http\UrlPolicy;
 
 #[CoversClass(UrlPolicy::class)]
 #[CoversClass(SystemClock::class)]

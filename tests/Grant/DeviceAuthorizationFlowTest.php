@@ -2,25 +2,25 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Grant;
+namespace Sritterkh\OAuth\Tests\Grant;
 
-use Authwerk\OAuth\AuthorizationDetails\AuthorizationDetails;
-use Authwerk\OAuth\Exception\AccessDeniedException;
-use Authwerk\OAuth\Exception\InvalidResponseException;
-use Authwerk\OAuth\Exception\OAuthErrorException;
-use Authwerk\OAuth\Exception\ProviderIncompatibleException;
-use Authwerk\OAuth\Exception\TransactionException;
-use Authwerk\OAuth\Grant\DeviceAuthorization\DeviceAuthorization;
-use Authwerk\OAuth\Grant\DeviceAuthorization\DeviceAuthorizationFlow;
-use Authwerk\OAuth\Grant\DeviceAuthorization\DevicePollResult;
-use Authwerk\OAuth\Tests\Fixtures\TestClients;
-use Authwerk\OAuth\Tests\Fixtures\TestEnvironment;
 use DateTimeImmutable;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\OAuth\AuthorizationDetails\AuthorizationDetails;
+use Sritterkh\OAuth\Exception\AccessDeniedException;
+use Sritterkh\OAuth\Exception\InvalidResponseException;
+use Sritterkh\OAuth\Exception\OAuthErrorException;
+use Sritterkh\OAuth\Exception\ProviderIncompatibleException;
+use Sritterkh\OAuth\Exception\TransactionException;
+use Sritterkh\OAuth\Grant\DeviceAuthorization\DeviceAuthorization;
+use Sritterkh\OAuth\Grant\DeviceAuthorization\DeviceAuthorizationFlow;
+use Sritterkh\OAuth\Grant\DeviceAuthorization\DevicePollResult;
+use Sritterkh\OAuth\Tests\Fixtures\TestClients;
+use Sritterkh\OAuth\Tests\Fixtures\TestEnvironment;
 
 #[CoversClass(DeviceAuthorizationFlow::class)]
 #[CoversClass(DeviceAuthorization::class)]

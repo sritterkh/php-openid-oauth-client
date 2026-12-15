@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Client;
+namespace Sritterkh\OAuth\Tests\Client;
 
-use Authwerk\OAuth\Client\OAuthClient;
-use Authwerk\OAuth\Metadata\AuthorizationServerMetadata;
-use Authwerk\OAuth\Metadata\StaticMetadataResolver;
-use Authwerk\OAuth\Tests\Fixtures\TestClients;
-use Authwerk\OAuth\Tests\Fixtures\TestEnvironment;
-use Authwerk\OAuth\Token\TokenSet;
 use Nyholm\Psr7\Request;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\OAuth\Client\OAuthClient;
+use Sritterkh\OAuth\Metadata\AuthorizationServerMetadata;
+use Sritterkh\OAuth\Metadata\StaticMetadataResolver;
+use Sritterkh\OAuth\Tests\Fixtures\TestClients;
+use Sritterkh\OAuth\Tests\Fixtures\TestEnvironment;
+use Sritterkh\OAuth\Token\TokenSet;
 
 #[CoversClass(OAuthClient::class)]
 final class OAuthClientTest extends TestCase
@@ -38,10 +38,10 @@ final class OAuthClientTest extends TestCase
         self::assertFalse($client->introspection()->introspect('at2')->active);
         self::assertCount(3, $test->http->requests);
 
-        self::assertInstanceOf(\Authwerk\OAuth\Grant\ClientCredentialsGrant::class, $client->clientCredentials());
-        self::assertInstanceOf(\Authwerk\OAuth\Grant\DeviceAuthorization\DeviceAuthorizationFlow::class, $client->deviceAuthorization());
-        self::assertInstanceOf(\Authwerk\OAuth\Grant\TokenExchange\TokenExchangeGrant::class, $client->tokenExchange());
-        self::assertInstanceOf(\Authwerk\OAuth\Grant\JwtBearer\JwtBearerGrant::class, $client->jwtBearer());
+        self::assertInstanceOf(\Sritterkh\OAuth\Grant\ClientCredentialsGrant::class, $client->clientCredentials());
+        self::assertInstanceOf(\Sritterkh\OAuth\Grant\DeviceAuthorization\DeviceAuthorizationFlow::class, $client->deviceAuthorization());
+        self::assertInstanceOf(\Sritterkh\OAuth\Grant\TokenExchange\TokenExchangeGrant::class, $client->tokenExchange());
+        self::assertInstanceOf(\Sritterkh\OAuth\Grant\JwtBearer\JwtBearerGrant::class, $client->jwtBearer());
     }
 
     #[Test]

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Grant\TokenExchange;
+namespace Sritterkh\OAuth\Grant\TokenExchange;
 
-use Authwerk\OAuth\Client\ClientContext;
-use Authwerk\OAuth\Exception\AuthwerkException;
-use Authwerk\OAuth\Exception\InvalidResponseException;
-use Authwerk\OAuth\Grant\TokenEndpoint;
+use Sritterkh\OAuth\Client\ClientContext;
+use Sritterkh\OAuth\Exception\InvalidResponseException;
+use Sritterkh\OAuth\Exception\OAuthException;
+use Sritterkh\OAuth\Grant\TokenEndpoint;
 
 /**
  * OAuth 2.0 token exchange (RFC 8693): impersonation and delegation, e.g. a backend service exchanging a user's
@@ -20,7 +20,7 @@ final class TokenExchangeGrant
     public function __construct(private readonly ClientContext $context) {}
 
     /**
-     * @throws AuthwerkException
+     * @throws OAuthException
      */
     public function exchange(TokenExchangeRequest $request): TokenExchangeResult
     {

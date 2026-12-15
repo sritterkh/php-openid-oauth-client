@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Jwks;
+namespace Sritterkh\OAuth\Jwks;
 
-use Authwerk\Jose\Exception\InvalidKeyException;
-use Authwerk\Jose\Jwk\JwkSet;
-use Authwerk\OAuth\Exception\InvalidResponseException;
-use Authwerk\OAuth\Http\Environment;
-use Authwerk\OAuth\Http\Transport;
+use Sritterkh\Jose\Exception\InvalidKeyException;
+use Sritterkh\Jose\Jwk\JwkSet;
+use Sritterkh\OAuth\Exception\InvalidResponseException;
+use Sritterkh\OAuth\Http\Environment;
+use Sritterkh\OAuth\Http\Transport;
 
 /**
  * Fetches a JWK Set from a URL and caches it (PSR-16).
@@ -79,6 +79,6 @@ final class RemoteKeySetProvider implements KeySetProvider
 
     private function cacheKey(): string
     {
-        return 'authwerk.jwks.' . hash('sha256', $this->uri);
+        return 'oauth.jwks.' . hash('sha256', $this->uri);
     }
 }

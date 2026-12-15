@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Grant;
+namespace Sritterkh\OAuth\Grant;
 
-use Authwerk\OAuth\Client\ClientContext;
-use Authwerk\OAuth\Exception\AuthwerkException;
-use Authwerk\OAuth\Exception\InvalidGrantException;
-use Authwerk\OAuth\Token\TokenSet;
 use InvalidArgumentException;
+use Sritterkh\OAuth\Client\ClientContext;
+use Sritterkh\OAuth\Exception\InvalidGrantException;
+use Sritterkh\OAuth\Exception\OAuthException;
+use Sritterkh\OAuth\Token\TokenSet;
 
 /**
  * Refreshes access tokens (RFC 6749, section 6).
@@ -23,7 +23,7 @@ final class RefreshTokenGrant
      * @param list<string>|null $scopes a subset of the originally granted scopes, or null to keep them
      *
      * @throws InvalidGrantException if the refresh token is invalid or revoked: the user must log in again
-     * @throws AuthwerkException     on any other failure
+     * @throws OAuthException     on any other failure
      */
     public function refresh(TokenSet $tokens, ?array $scopes = null): TokenSet
     {
@@ -37,7 +37,7 @@ final class RefreshTokenGrant
      *
      * @param list<string>|null $scopes
      *
-     * @throws AuthwerkException
+     * @throws OAuthException
      */
     public function refreshToken(string $refreshToken, ?array $scopes = null): TokenSet
     {

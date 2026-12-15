@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Pipeline;
+namespace Sritterkh\OAuth\Pipeline;
 
 /**
  * Adds parameters to authorization requests (e.g. PKCE, RAR, prompt).

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Bearer;
+namespace Sritterkh\OAuth\Bearer;
 
-use Authwerk\OAuth\Token\TokenSet;
 use InvalidArgumentException;
 use Psr\Http\Message\RequestInterface;
+use Sritterkh\OAuth\Token\TokenSet;
 
 /**
  * Sends bearer tokens to resource servers (RFC 6750).

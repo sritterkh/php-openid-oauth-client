@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Pipeline;
+namespace Sritterkh\OAuth\Pipeline;
 
-use Authwerk\OAuth\Client\ClientContext;
+use Sritterkh\OAuth\Client\ClientContext;
 
 /**
  * The authorization request while contributors add parameters and transaction data to it.

@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Grant\JwtBearer;
+namespace Sritterkh\OAuth\Grant\JwtBearer;
 
-use Authwerk\Jose\Algorithm\SignatureAlgorithm;
-use Authwerk\Jose\Exception\JoseException;
-use Authwerk\Jose\Jwk\KeySelector;
-use Authwerk\Jose\Serialization\Base64Url;
-use Authwerk\OAuth\AuthorizationDetails\AuthorizationDetails;
-use Authwerk\OAuth\Client\ClientContext;
-use Authwerk\OAuth\Credential\KeyReference;
-use Authwerk\OAuth\Exception\AuthwerkException;
-use Authwerk\OAuth\Exception\ConfigurationException;
-use Authwerk\OAuth\Exception\ErrorCode;
-use Authwerk\OAuth\Grant\TokenEndpoint;
-use Authwerk\OAuth\Token\TokenSet;
 use JsonException;
 use SensitiveParameter;
+use Sritterkh\Jose\Algorithm\SignatureAlgorithm;
+use Sritterkh\Jose\Exception\JoseException;
+use Sritterkh\Jose\Jwk\KeySelector;
+use Sritterkh\Jose\Serialization\Base64Url;
+use Sritterkh\OAuth\AuthorizationDetails\AuthorizationDetails;
+use Sritterkh\OAuth\Client\ClientContext;
+use Sritterkh\OAuth\Credential\KeyReference;
+use Sritterkh\OAuth\Exception\ConfigurationException;
+use Sritterkh\OAuth\Exception\ErrorCode;
+use Sritterkh\OAuth\Exception\OAuthException;
+use Sritterkh\OAuth\Grant\TokenEndpoint;
+use Sritterkh\OAuth\Token\TokenSet;
 
 /**
  * JWT bearer authorization grant (RFC 7523, section 2.1; RFC 7521): a signed JWT asserting a subject is exchanged for
@@ -37,7 +37,7 @@ final class JwtBearerGrant
      *
      * @param list<string>|null $scopes null: the configured scopes
      *
-     * @throws AuthwerkException
+     * @throws OAuthException
      */
     public function request(#[SensitiveParameter] string $assertion, ?array $scopes = null, ?AuthorizationDetails $authorizationDetails = null): TokenSet
     {
@@ -62,7 +62,7 @@ final class JwtBearerGrant
      * @param array<string, mixed> $claims  further claims; the registered ones above cannot be overridden
      *
      * @throws ConfigurationException if the key or algorithm cannot be used
-     * @throws AuthwerkException
+     * @throws OAuthException
      */
     public function createAssertion(KeyReference $key, SignatureAlgorithm $algorithm, string $issuer, string $subject, array $claims = [], int $lifetime = 60): string
     {

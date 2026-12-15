@@ -2,37 +2,37 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Security;
+namespace Sritterkh\OAuth\Tests\Security;
 
-use Authwerk\Jose\Algorithm\SignatureAlgorithm;
-use Authwerk\Jose\WebToken\WebTokenKeyGenerator;
-use Authwerk\OAuth\Client\ClientConfiguration;
-use Authwerk\OAuth\Client\ClientConfigurationBuilder;
-use Authwerk\OAuth\ClientAuth\AutomaticClientAuthentication;
-use Authwerk\OAuth\ClientAuth\ClientSecretPost;
-use Authwerk\OAuth\ClientAuth\NoClientAuthentication;
-use Authwerk\OAuth\ClientAuth\PrivateKeyJwt;
-use Authwerk\OAuth\Credential\KeyReference;
-use Authwerk\OAuth\Credential\SecretReference;
-use Authwerk\OAuth\Metadata\AuthorizationServerMetadata;
-use Authwerk\OAuth\Profile\Profiles;
-use Authwerk\OAuth\Profile\Setting;
-use Authwerk\OAuth\Security\AssessmentSubject;
-use Authwerk\OAuth\Security\Check\ClientAuthenticationCheck;
-use Authwerk\OAuth\Security\Check\ProfileCheck;
-use Authwerk\OAuth\Security\Check\ProtocolCheck;
-use Authwerk\OAuth\Security\Check\ServerFeatureCheck;
-use Authwerk\OAuth\Security\Check\TransportCheck;
-use Authwerk\OAuth\Security\Finding;
-use Authwerk\OAuth\Security\SecurityCheck;
-use Authwerk\OAuth\Security\SecurityRating;
-use Authwerk\OAuth\Security\SecurityReport;
-use Authwerk\OAuth\Security\SecurityScorer;
-use Authwerk\OAuth\Tests\Fixtures\TestClients;
-use Authwerk\OAuth\Tests\Fixtures\TestEnvironment;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\Jose\Algorithm\SignatureAlgorithm;
+use Sritterkh\Jose\WebToken\WebTokenKeyGenerator;
+use Sritterkh\OAuth\Client\ClientConfiguration;
+use Sritterkh\OAuth\Client\ClientConfigurationBuilder;
+use Sritterkh\OAuth\ClientAuth\AutomaticClientAuthentication;
+use Sritterkh\OAuth\ClientAuth\ClientSecretPost;
+use Sritterkh\OAuth\ClientAuth\NoClientAuthentication;
+use Sritterkh\OAuth\ClientAuth\PrivateKeyJwt;
+use Sritterkh\OAuth\Credential\KeyReference;
+use Sritterkh\OAuth\Credential\SecretReference;
+use Sritterkh\OAuth\Metadata\AuthorizationServerMetadata;
+use Sritterkh\OAuth\Profile\Profiles;
+use Sritterkh\OAuth\Profile\Setting;
+use Sritterkh\OAuth\Security\AssessmentSubject;
+use Sritterkh\OAuth\Security\Check\ClientAuthenticationCheck;
+use Sritterkh\OAuth\Security\Check\ProfileCheck;
+use Sritterkh\OAuth\Security\Check\ProtocolCheck;
+use Sritterkh\OAuth\Security\Check\ServerFeatureCheck;
+use Sritterkh\OAuth\Security\Check\TransportCheck;
+use Sritterkh\OAuth\Security\Finding;
+use Sritterkh\OAuth\Security\SecurityCheck;
+use Sritterkh\OAuth\Security\SecurityRating;
+use Sritterkh\OAuth\Security\SecurityReport;
+use Sritterkh\OAuth\Security\SecurityScorer;
+use Sritterkh\OAuth\Tests\Fixtures\TestClients;
+use Sritterkh\OAuth\Tests\Fixtures\TestEnvironment;
 
 #[CoversClass(SecurityScorer::class)]
 #[CoversClass(SecurityReport::class)]
@@ -155,7 +155,7 @@ final class SecurityScorerTest extends TestCase
     {
         $rsa = KeyReference::inline((string) json_encode(new WebTokenKeyGenerator()->generateSigningKey(SignatureAlgorithm::PS256)->toArray()));
         $withRsa = TestClients::configuration(customize: static fn(ClientConfigurationBuilder $b) => $b->clientAuthentication(new AutomaticClientAuthentication(null, $rsa)));
-        $unresolvable = TestClients::configuration(customize: static fn(ClientConfigurationBuilder $b) => $b->clientAuthentication(new PrivateKeyJwt(KeyReference::environment('AUTHWERK_UNSET'))));
+        $unresolvable = TestClients::configuration(customize: static fn(ClientConfigurationBuilder $b) => $b->clientAuthentication(new PrivateKeyJwt(KeyReference::environment('OAUTH_UNSET'))));
 
         $rsaReport = new SecurityScorer()->assessClient(TestClients::context($this->test, $withRsa));
         $unresolvableReport = new SecurityScorer()->assess(new AssessmentSubject($unresolvable, null, null, $this->test->environment->keys));

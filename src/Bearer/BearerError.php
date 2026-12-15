@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Bearer;
+namespace Sritterkh\OAuth\Bearer;
 
 use Psr\Http\Message\ResponseInterface;
 
@@ -57,7 +57,7 @@ final class BearerError
     /**
      * The resource server requires a stronger or fresher user authentication (RFC 9470, section 3): obtain new tokens
      * with {@see acrValues()} and {@see maxAge()}, e.g. with AuthenticationRequest::forStepUp() of
-     * authwerk/openid-connect.
+     * sritterkh/openid-connect.
      */
     public function isInsufficientUserAuthentication(): bool
     {

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Grant\AuthorizationCode;
+namespace Sritterkh\OAuth\Grant\AuthorizationCode;
 
-use Authwerk\OAuth\Token\TokenSet;
+use Sritterkh\OAuth\Token\TokenSet;
 
 /**
  * The tokens obtained for an authorization code, together with the transaction they belong to.

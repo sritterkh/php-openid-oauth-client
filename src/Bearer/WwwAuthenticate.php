@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Bearer;
+namespace Sritterkh\OAuth\Bearer;
 
 use Psr\Http\Message\ResponseInterface;
 

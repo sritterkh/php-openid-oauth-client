@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\AuthorizationDetails;
+namespace Sritterkh\OAuth\Tests\AuthorizationDetails;
 
-use Authwerk\OAuth\AuthorizationDetails\AuthorizationDetails;
-use Authwerk\OAuth\Exception\InvalidResponseException;
-use Authwerk\OAuth\Exception\ProviderIncompatibleException;
-use Authwerk\OAuth\Metadata\AuthorizationServerMetadata;
-use Authwerk\OAuth\Tests\Fixtures\TestClients;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\OAuth\AuthorizationDetails\AuthorizationDetails;
+use Sritterkh\OAuth\Exception\InvalidResponseException;
+use Sritterkh\OAuth\Exception\ProviderIncompatibleException;
+use Sritterkh\OAuth\Metadata\AuthorizationServerMetadata;
+use Sritterkh\OAuth\Tests\Fixtures\TestClients;
 
 #[CoversClass(AuthorizationDetails::class)]
 final class AuthorizationDetailsTest extends TestCase

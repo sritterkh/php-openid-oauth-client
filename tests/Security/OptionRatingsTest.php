@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Security;
+namespace Sritterkh\OAuth\Tests\Security;
 
-use Authwerk\OAuth\Profile\Setting;
-use Authwerk\OAuth\Security\OptionRatings;
-use Authwerk\OAuth\Security\SecurityRating;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\OAuth\Profile\Setting;
+use Sritterkh\OAuth\Security\OptionRatings;
+use Sritterkh\OAuth\Security\SecurityRating;
 
 #[CoversClass(OptionRatings::class)]
 final class OptionRatingsTest extends TestCase

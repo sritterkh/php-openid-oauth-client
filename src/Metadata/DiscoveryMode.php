@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Metadata;
+namespace Sritterkh\OAuth\Metadata;
 
 /**
  * Which well-known location(s) to use for metadata discovery.

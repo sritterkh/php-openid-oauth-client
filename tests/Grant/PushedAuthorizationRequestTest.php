@@ -2,29 +2,29 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Grant;
+namespace Sritterkh\OAuth\Tests\Grant;
 
-use Authwerk\OAuth\Client\ClientConfiguration;
-use Authwerk\OAuth\Client\ClientConfigurationBuilder;
-use Authwerk\OAuth\Exception\InvalidResponseException;
-use Authwerk\OAuth\Exception\OAuthErrorException;
-use Authwerk\OAuth\Exception\ProfileViolationException;
-use Authwerk\OAuth\Exception\ProviderIncompatibleException;
-use Authwerk\OAuth\Grant\AuthorizationCode\AuthorizationCodeFlow;
-use Authwerk\OAuth\Grant\AuthorizationCode\AuthorizationRequest;
-use Authwerk\OAuth\Grant\AuthorizationCode\Pkce;
-use Authwerk\OAuth\Grant\AuthorizationCode\PushedAuthorizationRequestTransport;
-use Authwerk\OAuth\Pipeline\Pipeline;
-use Authwerk\OAuth\Profile\Setting;
-use Authwerk\OAuth\Security\NegotiatedSecurity;
-use Authwerk\OAuth\Security\SecurityNegotiator;
-use Authwerk\OAuth\Tests\Fixtures\TestClients;
-use Authwerk\OAuth\Tests\Fixtures\TestEnvironment;
 use Closure;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\OAuth\Client\ClientConfiguration;
+use Sritterkh\OAuth\Client\ClientConfigurationBuilder;
+use Sritterkh\OAuth\Exception\InvalidResponseException;
+use Sritterkh\OAuth\Exception\OAuthErrorException;
+use Sritterkh\OAuth\Exception\ProfileViolationException;
+use Sritterkh\OAuth\Exception\ProviderIncompatibleException;
+use Sritterkh\OAuth\Grant\AuthorizationCode\AuthorizationCodeFlow;
+use Sritterkh\OAuth\Grant\AuthorizationCode\AuthorizationRequest;
+use Sritterkh\OAuth\Grant\AuthorizationCode\Pkce;
+use Sritterkh\OAuth\Grant\AuthorizationCode\PushedAuthorizationRequestTransport;
+use Sritterkh\OAuth\Pipeline\Pipeline;
+use Sritterkh\OAuth\Profile\Setting;
+use Sritterkh\OAuth\Security\NegotiatedSecurity;
+use Sritterkh\OAuth\Security\SecurityNegotiator;
+use Sritterkh\OAuth\Tests\Fixtures\TestClients;
+use Sritterkh\OAuth\Tests\Fixtures\TestEnvironment;
 
 #[CoversClass(PushedAuthorizationRequestTransport::class)]
 #[CoversClass(SecurityNegotiator::class)]

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Profile;
+namespace Sritterkh\OAuth\Profile;
 
 /**
  * A named set of rules restricting what a client may be configured to do, e.g. "oauth21" or "fapi2-security".

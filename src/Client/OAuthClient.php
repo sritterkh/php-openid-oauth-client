@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Client;
+namespace Sritterkh\OAuth\Client;
 
-use Authwerk\OAuth\Bearer\BearerTokenUsage;
-use Authwerk\OAuth\Grant\AuthorizationCode\AuthorizationCodeFlow;
-use Authwerk\OAuth\Grant\ClientCredentialsGrant;
-use Authwerk\OAuth\Grant\DeviceAuthorization\DeviceAuthorizationFlow;
-use Authwerk\OAuth\Grant\JwtBearer\JwtBearerGrant;
-use Authwerk\OAuth\Grant\RefreshTokenGrant;
-use Authwerk\OAuth\Grant\TokenExchange\TokenExchangeGrant;
-use Authwerk\OAuth\Http\Environment;
-use Authwerk\OAuth\Introspection\TokenIntrospector;
-use Authwerk\OAuth\Metadata\AuthorizationServerMetadata;
-use Authwerk\OAuth\Metadata\MetadataResolver;
-use Authwerk\OAuth\Revocation\TokenRevoker;
+use Sritterkh\OAuth\Bearer\BearerTokenUsage;
+use Sritterkh\OAuth\Grant\AuthorizationCode\AuthorizationCodeFlow;
+use Sritterkh\OAuth\Grant\ClientCredentialsGrant;
+use Sritterkh\OAuth\Grant\DeviceAuthorization\DeviceAuthorizationFlow;
+use Sritterkh\OAuth\Grant\JwtBearer\JwtBearerGrant;
+use Sritterkh\OAuth\Grant\RefreshTokenGrant;
+use Sritterkh\OAuth\Grant\TokenExchange\TokenExchangeGrant;
+use Sritterkh\OAuth\Http\Environment;
+use Sritterkh\OAuth\Introspection\TokenIntrospector;
+use Sritterkh\OAuth\Metadata\AuthorizationServerMetadata;
+use Sritterkh\OAuth\Metadata\MetadataResolver;
+use Sritterkh\OAuth\Revocation\TokenRevoker;
 
 /**
  * Entry point to one configured OAuth client. Create as many as needed; instances share nothing but the environment.

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Profile;
+namespace Sritterkh\OAuth\Profile;
 
-use Authwerk\OAuth\Client\ClientConfiguration;
-use Authwerk\OAuth\Metadata\AuthorizationServerMetadata;
+use Sritterkh\OAuth\Client\ClientConfiguration;
+use Sritterkh\OAuth\Metadata\AuthorizationServerMetadata;
 
 /**
  * A custom profile rule that cannot be expressed declaratively.

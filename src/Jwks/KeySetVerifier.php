@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Jwks;
+namespace Sritterkh\OAuth\Jwks;
 
-use Authwerk\Jose\Algorithm\SignatureAlgorithm;
-use Authwerk\Jose\Exception\JoseException;
-use Authwerk\Jose\Exception\KeyNotFoundException;
-use Authwerk\Jose\Jws\JwsVerifier;
-use Authwerk\Jose\Jws\VerifiedJws;
+use Sritterkh\Jose\Algorithm\SignatureAlgorithm;
+use Sritterkh\Jose\Exception\JoseException;
+use Sritterkh\Jose\Exception\KeyNotFoundException;
+use Sritterkh\Jose\Jws\JwsVerifier;
+use Sritterkh\Jose\Jws\VerifiedJws;
 
 /**
  * Verifies a JWS with the keys of a provider and refreshes them once if the signing key is unknown (key rotation).

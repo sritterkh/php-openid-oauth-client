@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Client;
+namespace Sritterkh\OAuth\Client;
 
-use Authwerk\OAuth\ClientAuth\ClientAuthentication;
-use Authwerk\OAuth\ClientAuth\ClientAuthenticationMethod;
-use Authwerk\OAuth\ClientAuth\NoClientAuthentication;
-use Authwerk\OAuth\Exception\ConfigurationException;
-use Authwerk\OAuth\Exception\ProfileViolationException;
-use Authwerk\OAuth\Extension\Extension;
-use Authwerk\OAuth\Http\UrlPolicy;
-use Authwerk\OAuth\Metadata\AuthorizationServerMetadata;
-use Authwerk\OAuth\Metadata\DiscoveryMode;
-use Authwerk\OAuth\Profile\EffectivePolicy;
-use Authwerk\OAuth\Profile\SecurityProfile;
-use Authwerk\OAuth\Profile\Setting;
-use Authwerk\OAuth\Profile\Violation;
 use BackedEnum;
+use Sritterkh\OAuth\ClientAuth\ClientAuthentication;
+use Sritterkh\OAuth\ClientAuth\ClientAuthenticationMethod;
+use Sritterkh\OAuth\ClientAuth\NoClientAuthentication;
+use Sritterkh\OAuth\Exception\ConfigurationException;
+use Sritterkh\OAuth\Exception\ProfileViolationException;
+use Sritterkh\OAuth\Extension\Extension;
+use Sritterkh\OAuth\Http\UrlPolicy;
+use Sritterkh\OAuth\Metadata\AuthorizationServerMetadata;
+use Sritterkh\OAuth\Metadata\DiscoveryMode;
+use Sritterkh\OAuth\Profile\EffectivePolicy;
+use Sritterkh\OAuth\Profile\SecurityProfile;
+use Sritterkh\OAuth\Profile\Setting;
+use Sritterkh\OAuth\Profile\Violation;
 
 /**
  * Fluent builder for {@see ClientConfiguration}.

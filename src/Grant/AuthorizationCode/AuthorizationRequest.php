@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Grant\AuthorizationCode;
+namespace Sritterkh\OAuth\Grant\AuthorizationCode;
 
-use Authwerk\OAuth\AuthorizationDetails\AuthorizationDetails;
 use InvalidArgumentException;
+use Sritterkh\OAuth\AuthorizationDetails\AuthorizationDetails;
 
 /**
  * What the application wants to request. Immutable; all values are optional.
  */
 final class AuthorizationRequest
 {
-    /** Parameters controlled by Authwerk that must not be set directly. */
+    /** Parameters controlled by the client that must not be set directly. */
     public const RESERVED_PARAMETERS = [
         'response_type', 'client_id', 'redirect_uri', 'state', 'code_challenge', 'code_challenge_method', 'request',
         'request_uri', 'client_secret', 'client_assertion', 'client_assertion_type',
@@ -58,7 +58,7 @@ final class AuthorizationRequest
     private static function assertNotReserved(string $name): void
     {
         if (\in_array($name, self::RESERVED_PARAMETERS, true) || $name === 'scope') {
-            throw new InvalidArgumentException(\sprintf('The parameter "%s" is managed by Authwerk and cannot be set directly.', $name));
+            throw new InvalidArgumentException(\sprintf('The parameter "%s" is managed by the client and cannot be set directly.', $name));
         }
     }
 }

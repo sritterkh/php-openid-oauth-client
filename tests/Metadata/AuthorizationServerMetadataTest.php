@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Metadata;
+namespace Sritterkh\OAuth\Tests\Metadata;
 
-use Authwerk\OAuth\Exception\MetadataException;
-use Authwerk\OAuth\Metadata\AuthorizationServerMetadata;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\OAuth\Exception\MetadataException;
+use Sritterkh\OAuth\Metadata\AuthorizationServerMetadata;
 
 #[CoversClass(AuthorizationServerMetadata::class)]
 final class AuthorizationServerMetadataTest extends TestCase

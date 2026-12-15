@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Grant;
+namespace Sritterkh\OAuth\Grant;
 
-use Authwerk\OAuth\AuthorizationDetails\AuthorizationDetails;
-use Authwerk\OAuth\Client\ClientContext;
-use Authwerk\OAuth\ClientAuth\ClientAuthenticationMethod;
-use Authwerk\OAuth\Exception\AuthwerkException;
-use Authwerk\OAuth\Exception\ConfigurationException;
-use Authwerk\OAuth\Token\TokenSet;
 use InvalidArgumentException;
+use Sritterkh\OAuth\AuthorizationDetails\AuthorizationDetails;
+use Sritterkh\OAuth\Client\ClientContext;
+use Sritterkh\OAuth\ClientAuth\ClientAuthenticationMethod;
+use Sritterkh\OAuth\Exception\ConfigurationException;
+use Sritterkh\OAuth\Exception\OAuthException;
+use Sritterkh\OAuth\Token\TokenSet;
 
 /**
  * Tokens for the client itself, without a user (RFC 6749, section 4.4) — e.g. for calling APIs from cron jobs.
@@ -32,7 +32,7 @@ final class ClientCredentialsGrant
      * @param array<string, string> $parameters further parameters, e.g. "resource"
      *
      * @throws ConfigurationException if the client has no credentials
-     * @throws AuthwerkException      on any other failure
+     * @throws OAuthException      on any other failure
      */
     public function request(?array $scopes = null, ?AuthorizationDetails $authorizationDetails = null, array $parameters = []): TokenSet
     {
@@ -59,13 +59,13 @@ final class ClientCredentialsGrant
      * @param list<string>|null     $scopes
      * @param array<string, string> $parameters
      *
-     * @throws AuthwerkException
+     * @throws OAuthException
      */
     public function token(?array $scopes = null, ?AuthorizationDetails $authorizationDetails = null, array $parameters = []): TokenSet
     {
         $environment = $this->context->environment;
         $configuration = $this->context->configuration;
-        $key = 'authwerk.client_credentials.' . hash('sha256', json_encode([
+        $key = 'oauth.client_credentials.' . hash('sha256', json_encode([
             $configuration->issuer, $configuration->clientId, $scopes ?? $configuration->scopes, $authorizationDetails?->details, $parameters,
         ], \JSON_THROW_ON_ERROR));
 

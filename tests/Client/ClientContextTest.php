@@ -2,28 +2,28 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Client;
+namespace Sritterkh\OAuth\Tests\Client;
 
-use Authwerk\OAuth\Client\ClientConfiguration;
-use Authwerk\OAuth\Client\ClientConfigurationBuilder;
-use Authwerk\OAuth\Client\ClientContext;
-use Authwerk\OAuth\ClientAuth\NoClientAuthentication;
-use Authwerk\OAuth\Exception\ProviderIncompatibleException;
-use Authwerk\OAuth\Http\FormRequest;
-use Authwerk\OAuth\Metadata\DiscoveryMetadataResolver;
-use Authwerk\OAuth\Metadata\StaticMetadataResolver;
-use Authwerk\OAuth\Profile\Constraint\ServerMustAdvertisePkce;
-use Authwerk\OAuth\Profile\Profiles;
-use Authwerk\OAuth\Profile\Setting;
-use Authwerk\OAuth\Profile\Violation;
-use Authwerk\OAuth\Tests\Fixtures\TestClients;
-use Authwerk\OAuth\Tests\Fixtures\TestEnvironment;
-use Authwerk\OAuth\Tests\Fixtures\TestExtension;
 use Closure;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\OAuth\Client\ClientConfiguration;
+use Sritterkh\OAuth\Client\ClientConfigurationBuilder;
+use Sritterkh\OAuth\Client\ClientContext;
+use Sritterkh\OAuth\ClientAuth\NoClientAuthentication;
+use Sritterkh\OAuth\Exception\ProviderIncompatibleException;
+use Sritterkh\OAuth\Http\FormRequest;
+use Sritterkh\OAuth\Metadata\DiscoveryMetadataResolver;
+use Sritterkh\OAuth\Metadata\StaticMetadataResolver;
+use Sritterkh\OAuth\Profile\Constraint\ServerMustAdvertisePkce;
+use Sritterkh\OAuth\Profile\Profiles;
+use Sritterkh\OAuth\Profile\Setting;
+use Sritterkh\OAuth\Profile\Violation;
+use Sritterkh\OAuth\Tests\Fixtures\TestClients;
+use Sritterkh\OAuth\Tests\Fixtures\TestEnvironment;
+use Sritterkh\OAuth\Tests\Fixtures\TestExtension;
 
 #[CoversClass(ClientContext::class)]
 #[CoversClass(ServerMustAdvertisePkce::class)]

@@ -2,23 +2,23 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Tests\Client;
+namespace Sritterkh\OAuth\Tests\Client;
 
-use Authwerk\Jose\Algorithm\SignatureAlgorithm;
-use Authwerk\OAuth\Client\ArrayConfigurationLoader;
-use Authwerk\OAuth\Client\ClientConfiguration;
-use Authwerk\OAuth\ClientAuth\ClientAuthenticationMethod;
-use Authwerk\OAuth\Exception\ConfigurationException;
-use Authwerk\OAuth\Extension\ExtensionRegistry;
-use Authwerk\OAuth\Metadata\DiscoveryMode;
-use Authwerk\OAuth\Profile\ProfileRegistry;
-use Authwerk\OAuth\Tests\Fixtures\TestClients;
-use Authwerk\OAuth\Tests\Fixtures\TestExtension;
-use Authwerk\OAuth\Tests\Fixtures\TestProfile;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Sritterkh\Jose\Algorithm\SignatureAlgorithm;
+use Sritterkh\OAuth\Client\ArrayConfigurationLoader;
+use Sritterkh\OAuth\Client\ClientConfiguration;
+use Sritterkh\OAuth\ClientAuth\ClientAuthenticationMethod;
+use Sritterkh\OAuth\Exception\ConfigurationException;
+use Sritterkh\OAuth\Extension\ExtensionRegistry;
+use Sritterkh\OAuth\Metadata\DiscoveryMode;
+use Sritterkh\OAuth\Profile\ProfileRegistry;
+use Sritterkh\OAuth\Tests\Fixtures\TestClients;
+use Sritterkh\OAuth\Tests\Fixtures\TestExtension;
+use Sritterkh\OAuth\Tests\Fixtures\TestProfile;
 
 #[CoversClass(ArrayConfigurationLoader::class)]
 #[CoversClass(ExtensionRegistry::class)]

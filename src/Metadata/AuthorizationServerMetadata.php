@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Metadata;
+namespace Sritterkh\OAuth\Metadata;
 
-use Authwerk\OAuth\Exception\MetadataException;
-use Authwerk\OAuth\Http\UrlPolicy;
+use Sritterkh\OAuth\Exception\MetadataException;
+use Sritterkh\OAuth\Http\UrlPolicy;
 
 /**
  * Authorization server metadata (RFC 8414, section 2) including the members registered by later specifications

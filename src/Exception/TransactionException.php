@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Exception;
+namespace Sritterkh\OAuth\Exception;
 
 /**
  * No pending authorization transaction matches the callback (unknown or reused "state"), or it has expired.
@@ -10,7 +10,7 @@ namespace Authwerk\OAuth\Exception;
  * Typical causes: the user opened the callback URL twice, used the back button, or the session expired. Integrations
  * usually restart the login.
  */
-final class TransactionException extends AbstractAuthwerkException
+final class TransactionException extends AbstractOAuthException
 {
     public static function notFound(): self
     {

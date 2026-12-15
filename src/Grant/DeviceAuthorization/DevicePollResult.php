@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Authwerk\OAuth\Grant\DeviceAuthorization;
+namespace Sritterkh\OAuth\Grant\DeviceAuthorization;
 
-use Authwerk\OAuth\Token\TokenSet;
+use Sritterkh\OAuth\Token\TokenSet;
 
 /**
  * The outcome of one poll: still pending (poll again after {@see $authorization}'s interval) or completed.
