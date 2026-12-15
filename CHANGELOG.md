@@ -8,6 +8,8 @@ All notable changes to `sritterkh/oauth-client` are documented in this file. The
 
 ### Added
 
+- Dynamic client registration (RFC 7591) with initial access tokens; authorization response parameters in
+  `AuthorizationCodeResult`.
 - Client credentials grant with token cache, device authorization grant (RFC 8628), token exchange (RFC 8693),
   JWT bearer grant with assertion creation (RFC 7523), rich authorization requests (RFC 9396) for all grants,
   step-up challenges of resource servers (RFC 9470), repeated form parameters.

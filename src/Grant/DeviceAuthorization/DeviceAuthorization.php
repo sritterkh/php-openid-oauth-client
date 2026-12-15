@@ -35,11 +35,9 @@ final class DeviceAuthorization
      */
     public static function fromResponse(array $response, DateTimeImmutable $now): self
     {
-        foreach (['device_code', 'user_code', 'verification_uri'] as $member) {
-            if (!\is_string($response[$member] ?? null) || $response[$member] === '') {
-                throw InvalidResponseException::create(\sprintf('The device authorization response contains no "%s".', $member));
-            }
-        }
+        $deviceCode = self::requiredString($response, 'device_code');
+        $userCode = self::requiredString($response, 'user_code');
+        $verificationUri = self::requiredString($response, 'verification_uri');
         $expiresIn = $response['expires_in'] ?? null;
         if (!\is_int($expiresIn) || $expiresIn <= 0) {
             throw InvalidResponseException::create('The "expires_in" of the device authorization response is not a positive integer.');
@@ -50,13 +48,6 @@ final class DeviceAuthorization
         }
         $complete = $response['verification_uri_complete'] ?? null;
 
-        /** @var string $deviceCode */
-        $deviceCode = $response['device_code'];
-        /** @var string $userCode */
-        $userCode = $response['user_code'];
-        /** @var string $verificationUri */
-        $verificationUri = $response['verification_uri'];
-
         return new self(
             $deviceCode,
             $userCode,
@@ -65,6 +56,21 @@ final class DeviceAuthorization
             $now->modify(\sprintf('+%d seconds', $expiresIn)),
             $interval,
         );
+    }
+
+    /**
+     * @param array<string, mixed> $response
+     *
+     * @throws InvalidResponseException
+     */
+    private static function requiredString(array $response, string $member): string
+    {
+        $value = $response[$member] ?? null;
+        if (!\is_string($value) || $value === '') {
+            throw InvalidResponseException::create(\sprintf('The device authorization response contains no "%s".', $member));
+        }
+
+        return $value;
     }
 
     public function isExpired(DateTimeImmutable $now): bool

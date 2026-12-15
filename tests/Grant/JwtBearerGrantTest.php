@@ -37,6 +37,8 @@ final class JwtBearerGrantTest extends TestCase
         self::assertSame('alice', $claims['sub'], 'registered claims cannot be overridden');
         self::assertSame(TestClients::ISSUER, $claims['aud']);
         self::assertSame('a', $claims['tenant']);
+        self::assertIsInt($claims['exp']);
+        self::assertIsInt($claims['iat']);
         self::assertSame(60, $claims['exp'] - $claims['iat']);
         self::assertSame('JWT', CompactJws::fromString($assertion)->header['typ']);
 

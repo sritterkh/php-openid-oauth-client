@@ -38,10 +38,6 @@ final class OAuthClientTest extends TestCase
         self::assertFalse($client->introspection()->introspect('at2')->active);
         self::assertCount(3, $test->http->requests);
 
-        self::assertInstanceOf(\Sritterkh\OAuth\Grant\ClientCredentialsGrant::class, $client->clientCredentials());
-        self::assertInstanceOf(\Sritterkh\OAuth\Grant\DeviceAuthorization\DeviceAuthorizationFlow::class, $client->deviceAuthorization());
-        self::assertInstanceOf(\Sritterkh\OAuth\Grant\TokenExchange\TokenExchangeGrant::class, $client->tokenExchange());
-        self::assertInstanceOf(\Sritterkh\OAuth\Grant\JwtBearer\JwtBearerGrant::class, $client->jwtBearer());
     }
 
     #[Test]

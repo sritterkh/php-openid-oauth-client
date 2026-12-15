@@ -11,8 +11,12 @@ use Sritterkh\OAuth\Token\TokenSet;
  */
 final class AuthorizationCodeResult
 {
+    /**
+     * @param array<string, string> $responseParameters the authorization response without the code, e.g. "session_state"
+     */
     public function __construct(
         public readonly TokenSet $tokens,
         public readonly AuthorizationTransaction $transaction,
+        public readonly array $responseParameters = [],
     ) {}
 }

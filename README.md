@@ -27,6 +27,7 @@ provides routing, sessions and user management. OpenID Connect builds on this pa
 | RFC 8693 Token exchange | Impersonation and delegation, repeated `audience` and `resource` |
 | RFC 7523 / RFC 7521 JWT bearer grant | Assertion creation with the configured key types and profile algorithms |
 | RFC 9396 Rich authorization requests | `authorization_details` in authorization, PAR and token requests, granted details in `TokenSet` |
+| RFC 7591 Dynamic client registration | Initial access tokens, protection against replaced redirect URIs |
 | RFC 9470 Step-up authentication | `insufficient_user_authentication` challenges with `acr_values` and `max_age` |
 | RFC 7636 PKCE | Always on (S256); verifier with 256 bits of entropy |
 | RFC 8414 Metadata | Discovery (RFC 8414 and OpenID Connect locations), strict issuer check, caching |

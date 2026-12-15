@@ -133,7 +133,7 @@ final class AuthorizationCodeFlow
             'redirect_uri' => $transaction->redirectUri,
         ], $transaction, $transaction->scopes);
 
-        return new AuthorizationCodeResult($tokens, $transaction);
+        return new AuthorizationCodeResult($tokens, $transaction, array_diff_key($parameters, ['code' => true]));
     }
 
     /**

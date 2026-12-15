@@ -65,8 +65,11 @@ final class AuthorizationDetails
             if (!\is_array($detail) || !\is_string($detail['type'] ?? null)) {
                 throw InvalidResponseException::create('An authorization detail in the response has no type.');
             }
-            /** @var array<string, mixed> $detail */
-            $details[] = $detail;
+            $members = [];
+            foreach ($detail as $name => $member) {
+                $members[(string) $name] = $member;
+            }
+            $details[] = $members;
         }
 
         return new self($details);
@@ -77,7 +80,7 @@ final class AuthorizationDetails
      */
     public function types(): array
     {
-        return array_values(array_unique(array_map(static fn(array $detail): string => (string) $detail['type'], $this->details)));
+        return array_values(array_unique(array_map(self::typeOf(...), $this->details)));
     }
 
     /**
@@ -87,7 +90,15 @@ final class AuthorizationDetails
      */
     public function ofType(string $type): array
     {
-        return array_values(array_filter($this->details, static fn(array $detail): bool => $detail['type'] === $type));
+        return array_values(array_filter($this->details, static fn(array $detail): bool => self::typeOf($detail) === $type));
+    }
+
+    /**
+     * @param array<string, mixed> $detail
+     */
+    private static function typeOf(array $detail): string
+    {
+        return \is_string($detail['type'] ?? null) ? $detail['type'] : '';
     }
 
     /**
@@ -107,7 +118,7 @@ final class AuthorizationDetails
         if (!\is_array($supported)) {
             return;
         }
-        $unsupported = array_diff($this->types(), $supported);
+        $unsupported = array_diff($this->types(), array_filter($supported, is_string(...)));
         if ($unsupported !== []) {
             throw new ProviderIncompatibleException($metadata->issuer, [
                 new Violation('authorization_details', \sprintf('The server does not support the authorization details types: %s.', implode(', ', $unsupported))),

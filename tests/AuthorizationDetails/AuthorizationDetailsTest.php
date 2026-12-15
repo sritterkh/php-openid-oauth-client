@@ -35,6 +35,9 @@ final class AuthorizationDetailsTest extends TestCase
         self::assertNull(AuthorizationDetails::fromResponse(null));
     }
 
+    /**
+     * @param list<array<string, mixed>> $details
+     */
     #[Test]
     #[TestWith([[]])]
     #[TestWith([[['actions' => ['read']]]])]
@@ -43,7 +46,7 @@ final class AuthorizationDetailsTest extends TestCase
     {
         $this->expectException(InvalidArgumentException::class);
 
-        AuthorizationDetails::of(...$details);
+        AuthorizationDetails::of(...array_map(static fn(array $detail): array => $detail, $details));
     }
 
     #[Test]

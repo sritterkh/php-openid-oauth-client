@@ -125,6 +125,9 @@ final class DeviceAuthorizationFlowTest extends TestCase
         $this->flow->poll($this->authorization());
     }
 
+    /**
+     * @param array<string, mixed> $overrides
+     */
     #[Test]
     #[TestWith([['user_code' => null]])]
     #[TestWith([['expires_in' => 0]])]
