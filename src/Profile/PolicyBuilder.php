@@ -251,7 +251,7 @@ final class PolicyBuilder
 
         return match ($setting->kind()) {
             SettingKind::List => $this->allowed[$key] ?? $setting->universe(),
-            SettingKind::Flag => isset($this->enforced[$key]),
+            SettingKind::Flag => isset($this->enforced[$key]) || $setting->defaultValue() === true,
             SettingKind::Integer => max(
                 $this->bounds[$key]['min'] ?? \PHP_INT_MIN,
                 min($this->bounds[$key]['max'] ?? \PHP_INT_MAX, (int) $setting->defaultValue()),

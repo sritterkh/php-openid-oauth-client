@@ -54,6 +54,10 @@ final class SecurityNegotiator
             $this->pkceMethod($configuration, $metadata),
             $policy->requireIssuerParameter() || $metadata->authorizationResponseIssParameterSupported(),
             SecurityRanking::sortByStrength($policy->tokenSigningAlgorithms(), SecurityRanking::signatureAlgorithm(...)),
+            // PAR keeps the request parameters out of the browser: used whenever the server offers it, unless disabled.
+            // A server that requires PAR gets it even then, as it would reject every other request.
+            $metadata->pushedAuthorizationRequestEndpoint() !== null
+                && ($policy->usePushedAuthorizationRequests() || $policy->requirePushedAuthorizationRequests() || $metadata->requirePushedAuthorizationRequests()),
         );
     }
 

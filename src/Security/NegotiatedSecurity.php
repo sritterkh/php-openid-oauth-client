@@ -23,11 +23,12 @@ final class NegotiatedSecurity
         public readonly ?string $pkceMethod,
         public readonly bool $issuerParameterRequired,
         public readonly array $tokenSigningAlgorithms,
+        public readonly bool $pushedAuthorizationRequests = false,
         public readonly array $extensions = [],
     ) {}
 
     /**
-     * @return array{client_authentication_method: string, client_assertion_algorithm: string|null, pkce_method: string|null, issuer_parameter_required: bool, token_signing_algorithms: list<string>, extensions: array<string, mixed>}
+     * @return array{client_authentication_method: string, client_assertion_algorithm: string|null, pkce_method: string|null, issuer_parameter_required: bool, token_signing_algorithms: list<string>, pushed_authorization_requests: bool, extensions: array<string, mixed>}
      */
     public function describe(): array
     {
@@ -37,6 +38,7 @@ final class NegotiatedSecurity
             'pkce_method' => $this->pkceMethod,
             'issuer_parameter_required' => $this->issuerParameterRequired,
             'token_signing_algorithms' => array_map(static fn(SignatureAlgorithm $algorithm): string => $algorithm->value, $this->tokenSigningAlgorithms),
+            'pushed_authorization_requests' => $this->pushedAuthorizationRequests,
             'extensions' => $this->extensions,
         ];
     }

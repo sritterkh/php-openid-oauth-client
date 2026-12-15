@@ -119,6 +119,10 @@ final class ClientContext
             $violations[] = new Violation('profiles', \sprintf('PKCE is required, but the server supports none of the allowed methods (%s).', implode(', ', $policy->pkceMethods())), Setting::RequirePkce->value);
         }
 
+        if ($policy->requirePushedAuthorizationRequests() && $metadata->pushedAuthorizationRequestEndpoint() === null) {
+            $violations[] = new Violation('profiles', 'Pushed authorization requests are required, but the server has no PAR endpoint (RFC 9126).', Setting::RequirePushedAuthorizationRequests->value);
+        }
+
         if ($policy->requireIssuerParameter() && !$metadata->authorizationResponseIssParameterSupported()) {
             $violations[] = new Violation('profiles', 'The server must include "iss" in authorization responses (RFC 9207).', Setting::RequireIssuerParameter->value);
         }

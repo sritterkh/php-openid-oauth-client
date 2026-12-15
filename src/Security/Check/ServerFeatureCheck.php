@@ -31,8 +31,13 @@ final class ServerFeatureCheck implements SecurityCheck
             );
         }
 
-        if ($metadata?->pushedAuthorizationRequestEndpoint() !== null && !$configuration->hasExtension('par')) {
-            yield new Finding('authorization_request.par_available', SecurityRating::Good, 'extensions', 'The server supports pushed authorization requests, but they are not used.', 'Enable PAR to keep authorization request parameters out of the browser.', 'RFC 9126');
-        }
+        $usesPar = $subject->negotiated?->pushedAuthorizationRequests;
+        $serverSupportsPar = $metadata?->pushedAuthorizationRequestEndpoint() !== null;
+        yield match (true) {
+            $usesPar === true => new Finding('authorization_request.par', SecurityRating::Excellent, 'settings.pushed_authorization_requests', 'Authorization requests are pushed to the server; the browser only carries a reference.', null, 'RFC 9126'),
+            !$configuration->policy->usePushedAuthorizationRequests() => new Finding('authorization_request.par_disabled', SecurityRating::Good, 'settings.pushed_authorization_requests', 'Pushed authorization requests are disabled.', 'Enable PAR to keep authorization request parameters out of the browser.', 'RFC 9126'),
+            $metadata !== null && !$serverSupportsPar => new Finding('authorization_request.par_unsupported', SecurityRating::Good, 'server.pushed_authorization_request_endpoint', 'The server does not support pushed authorization requests.', 'Enable PAR (RFC 9126) at the authorization server if possible.', 'RFC 9126'),
+            default => new Finding('authorization_request.par_when_supported', SecurityRating::Good, 'settings.pushed_authorization_requests', 'Pushed authorization requests are used if the server supports them.', null, 'RFC 9126'),
+        };
     }
 }

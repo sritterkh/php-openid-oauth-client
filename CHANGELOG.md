@@ -43,3 +43,5 @@ All notable changes to `authwerk/oauth-client` are documented in this file. The 
   `security.authentication_requirement_not_met`.
 - The security scorer reports plain HTTP on loopback addresses as local-development setup, and rates the assertion
   algorithm separately only for `private_key_jwt`.
+- Pushed authorization requests (RFC 9126): negotiated automatically when the server offers PAR (settings
+  `pushed_authorization_requests`, `require_pushed_authorization_requests`); always used if the server requires it.

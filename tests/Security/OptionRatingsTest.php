@@ -43,6 +43,10 @@ final class OptionRatingsTest extends TestCase
         yield 'pkce optional' => [Setting::RequirePkce, false, SecurityRating::Weak];
         yield 'iss optional' => [Setting::RequireIssuerParameter, false, SecurityRating::Good];
         yield 'iss required' => [Setting::RequireIssuerParameter, true, SecurityRating::Excellent];
+        yield 'par used' => [Setting::PushedAuthorizationRequests, true, SecurityRating::Excellent];
+        yield 'par disabled' => [Setting::PushedAuthorizationRequests, false, SecurityRating::Good];
+        yield 'par required' => [Setting::RequirePushedAuthorizationRequests, true, SecurityRating::Excellent];
+        yield 'par optional' => [Setting::RequirePushedAuthorizationRequests, false, SecurityRating::Good];
         yield 'skew 30' => [Setting::MaxClockSkew, 30, SecurityRating::Excellent];
         yield 'skew 60' => [Setting::MaxClockSkew, 60, SecurityRating::Good];
         yield 'skew 120' => [Setting::MaxClockSkew, 120, SecurityRating::Acceptable];

@@ -135,9 +135,19 @@ final class SecurityScorerTest extends TestCase
 
         $report = new SecurityScorer()->assessClient(TestClients::context($this->test, $configuration));
 
-        $ids = array_map(static fn(Finding $f): string => $f->id, $report->findingsFor('extensions'));
-        self::assertSame(['tokens.bearer', 'authorization_request.par_available'], $ids);
+        self::assertSame(['tokens.bearer'], array_map(static fn(Finding $f): string => $f->id, $report->findingsFor('extensions')));
         self::assertStringContainsString('enable DPoP', (string) $report->findingsFor('extensions')[0]?->recommendation);
+        self::assertSame('authorization_request.par', $report->findingsFor('settings.pushed_authorization_requests')[0]->id ?? null, 'PAR is negotiated automatically');
+    }
+
+    #[Test]
+    public function parFindingsReflectConfigurationAndServer(): void
+    {
+        $disabled = TestClients::configuration(customize: static fn(ClientConfigurationBuilder $b) => $b->setting(Setting::PushedAuthorizationRequests, false));
+
+        self::assertSame('authorization_request.par_disabled', new SecurityScorer()->assessConfiguration($disabled)->findingsFor('settings.pushed_authorization_requests')[0]->id ?? null);
+        self::assertSame('authorization_request.par_when_supported', new SecurityScorer()->assessConfiguration(TestClients::configuration())->findingsFor('settings.pushed_authorization_requests')[0]->id ?? null);
+        self::assertSame('authorization_request.par_unsupported', new SecurityScorer()->assessClient(TestClients::context($this->test))->findingsFor('server.pushed_authorization_request_endpoint')[0]->id ?? null);
     }
 
     #[Test]

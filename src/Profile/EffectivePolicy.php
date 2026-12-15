@@ -118,6 +118,16 @@ final class EffectivePolicy
         return $this->flag(Setting::RequireIssuerParameter);
     }
 
+    public function usePushedAuthorizationRequests(): bool
+    {
+        return $this->flag(Setting::PushedAuthorizationRequests);
+    }
+
+    public function requirePushedAuthorizationRequests(): bool
+    {
+        return $this->flag(Setting::RequirePushedAuthorizationRequests);
+    }
+
     public function maxClockSkew(): int
     {
         return $this->integer(Setting::MaxClockSkew);

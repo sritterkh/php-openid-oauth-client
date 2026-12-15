@@ -28,11 +28,12 @@ provides routing, sessions and user management. OpenID Connect builds on this pa
 | RFC 9207 Issuer identification | Mix-up defence, also for error responses |
 | RFC 7009 Revocation | Tokens and token sets |
 | RFC 7662 Introspection | Typed result |
+| RFC 9126 Pushed authorization requests | Used automatically when the server offers PAR; can be required or disabled |
 | RFC 7523 JWT client authentication | `private_key_jwt`, `client_secret_jwt` with algorithm negotiation |
 | RFC 9700 Security BCP | Baseline security profile, active by default |
 | — | Negotiation of the strongest common options, security scorer for configuration UIs |
 
-PAR, JAR, DPoP, mTLS, RAR, device flow, token exchange, client credentials and FAPI 2.0 follow in upcoming releases
+JAR, DPoP, mTLS, RAR, device flow, token exchange, client credentials and FAPI 2.0 follow in upcoming releases
 as extensions and profiles.
 
 ## Installation
@@ -186,6 +187,8 @@ contradictions are reported. Settings can be tightened per client:
 | `require_pkce` | flag | PKCE for every request |
 | `require_https` | flag | TLS for endpoints and redirect URIs |
 | `require_issuer_parameter` | flag | Require `iss` in authorization responses even if not advertised |
+| `pushed_authorization_requests` | flag | Use PAR when the server supports it (default: on) |
+| `require_pushed_authorization_requests` | flag | PAR is mandatory; servers without PAR are incompatible |
 | `max_clock_skew` | integer | Tolerated clock difference in seconds |
 | `transaction_lifetime` | integer | Lifetime of pending authorizations in seconds |
 
@@ -217,7 +220,8 @@ a machine-readable description, e.g. to disable forbidden options in admin inter
 ## Negotiation and security assessment
 
 After discovery, Authwerk chooses the strongest options that configuration, profiles, credentials and server all
-support — client authentication method, client assertion algorithm, PKCE method and issuer identification:
+support — client authentication method, client assertion algorithm, PKCE method, issuer identification and pushed
+authorization requests:
 
 ```php
 use Authwerk\OAuth\ClientAuth\AutomaticClientAuthentication;

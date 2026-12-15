@@ -33,6 +33,12 @@ enum Setting: string
     /** Whether authorization responses must contain "iss" (RFC 9207), even if the server does not advertise it. */
     case RequireIssuerParameter = 'require_issuer_parameter';
 
+    /** Whether pushed authorization requests (RFC 9126) are used when the server supports them. */
+    case PushedAuthorizationRequests = 'pushed_authorization_requests';
+
+    /** Whether pushed authorization requests must be used; servers without PAR are incompatible. */
+    case RequirePushedAuthorizationRequests = 'require_pushed_authorization_requests';
+
     /** Tolerated clock difference in seconds when validating time-based claims. */
     case MaxClockSkew = 'max_clock_skew';
 
@@ -43,7 +49,7 @@ enum Setting: string
     {
         return match ($this) {
             self::TokenSigningAlgorithms, self::ClientAssertionSigningAlgorithms, self::ClientAuthenticationMethods, self::PkceMethods => SettingKind::List,
-            self::RequirePkce, self::RequireHttps, self::RequireIssuerParameter => SettingKind::Flag,
+            self::RequirePkce, self::RequireHttps, self::RequireIssuerParameter, self::PushedAuthorizationRequests, self::RequirePushedAuthorizationRequests => SettingKind::Flag,
             self::MaxClockSkew, self::TransactionLifetime => SettingKind::Integer,
         };
     }
@@ -83,7 +89,7 @@ enum Setting: string
     {
         return match ($this->kind()) {
             SettingKind::List => $this->universe(),
-            SettingKind::Flag => false,
+            SettingKind::Flag => $this === self::PushedAuthorizationRequests,
             SettingKind::Integer => match ($this) {
                 self::MaxClockSkew => 60,
                 default => 600,

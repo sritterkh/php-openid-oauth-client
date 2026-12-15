@@ -68,6 +68,8 @@ final class OptionRatings
             Setting::RequireHttps => $value === true ? 100 : 0,
             Setting::RequirePkce => $value === true ? 100 : 40,
             Setting::RequireIssuerParameter => $value === true ? 100 : 80,
+            Setting::PushedAuthorizationRequests => $value === true ? 100 : 75,
+            Setting::RequirePushedAuthorizationRequests => $value === true ? 100 : 85,
             Setting::MaxClockSkew => \is_int($value) ? match (true) {
                 $value <= 30 => 100,
                 $value <= 60 => 85,

@@ -9,6 +9,7 @@ use Authwerk\OAuth\Exception\ConfigurationException;
 use Authwerk\OAuth\Grant\AuthorizationCode\AuthorizationTransaction;
 use Authwerk\OAuth\Grant\AuthorizationCode\IssuerIdentification;
 use Authwerk\OAuth\Grant\AuthorizationCode\Pkce;
+use Authwerk\OAuth\Grant\AuthorizationCode\PushedAuthorizationRequestTransport;
 use Authwerk\OAuth\Http\FormRequest;
 use Authwerk\OAuth\Http\JsonResponse;
 
@@ -16,7 +17,7 @@ use Authwerk\OAuth\Http\JsonResponse;
  * The contributors of all built-in features and enabled extensions, sorted by stage.
  *
  * Built-in contributors (PKCE, RFC 9207 issuer identification) run first, followed by extensions in the order in
- * which they were enabled.
+ * which they were enabled. If pushed authorization requests were negotiated, the built-in PAR transport is used.
  */
 final class Pipeline
 {
@@ -77,6 +78,9 @@ final class Pipeline
             foreach ($extension->contributors($context) as $contributor) {
                 $contributors[] = $contributor;
             }
+        }
+        if ($context->negotiated()->pushedAuthorizationRequests) {
+            $contributors[] = new PushedAuthorizationRequestTransport();
         }
 
         return new self($contributors);

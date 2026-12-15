@@ -213,6 +213,10 @@ final class ClientConfigurationBuilder
             }
         }
 
+        if ($policy->requirePushedAuthorizationRequests() && !$policy->usePushedAuthorizationRequests()) {
+            $violations[] = new Violation('configuration', 'Pushed authorization requests are required, so they cannot be disabled.', Setting::PushedAuthorizationRequests->value);
+        }
+
         $methods = $configuration->authentication->methods();
         $allowed = array_filter($methods, $policy->allowsClientAuthenticationMethod(...));
         if ($allowed === []) {
