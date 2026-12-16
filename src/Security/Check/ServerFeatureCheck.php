@@ -25,6 +25,11 @@ final class ServerFeatureCheck implements SecurityCheck
         if ($configuration->hasExtension('dpop')) {
             yield new Finding('tokens.dpop', SecurityRating::Excellent, 'extensions.dpop', 'Access and refresh tokens are bound to a key of the client (DPoP): stolen tokens cannot be used.', null, 'RFC 9449');
         }
+        if ($configuration->hasExtension('mtls')) {
+            yield $metadata === null || $metadata->get('tls_client_certificate_bound_access_tokens') === true
+                ? new Finding('tokens.mtls', SecurityRating::Excellent, 'extensions.mtls', 'Access tokens are bound to the TLS client certificate: stolen tokens cannot be used.', null, 'RFC 8705, section 3')
+                : new Finding('tokens.mtls_unbound', SecurityRating::Acceptable, 'extensions.mtls', 'The client presents a certificate, but the server does not issue certificate-bound access tokens.', 'Enable certificate-bound access tokens at the server or use DPoP.', 'RFC 8705, section 3');
+        }
         if (!$configuration->hasExtension('dpop') && !$configuration->hasExtension('mtls')) {
             $supported = $metadata !== null && ($metadata->dpopSigningAlgValuesSupported() !== null || $metadata->get('tls_client_certificate_bound_access_tokens') === true);
             yield new Finding(

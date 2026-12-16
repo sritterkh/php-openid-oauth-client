@@ -18,6 +18,7 @@ use Sritterkh\OAuth\Metadata\AuthorizationServerMetadata;
 use Sritterkh\OAuth\Metadata\DiscoveryMetadataResolver;
 use Sritterkh\OAuth\Metadata\MetadataResolver;
 use Sritterkh\OAuth\Metadata\StaticMetadataResolver;
+use Sritterkh\OAuth\Mtls\Mtls;
 use Sritterkh\OAuth\Pipeline\Pipeline;
 use Sritterkh\OAuth\Profile\Setting;
 use Sritterkh\OAuth\Profile\Violation;
@@ -33,7 +34,9 @@ final class ClientContext
 {
     public readonly MetadataResolver $metadataResolver;
     public readonly Transport $transport;
+    private ?AuthorizationServerMetadata $resolvedMetadata = null;
     private ?AuthorizationServerMetadata $checkedMetadata = null;
+    private readonly ?Mtls $mtls;
     private ?NegotiatedSecurity $negotiated = null;
     private ?Pipeline $pipeline = null;
 
@@ -45,7 +48,10 @@ final class ClientContext
         $this->metadataResolver = $metadataResolver ?? ($configuration->staticMetadata !== null
             ? new StaticMetadataResolver($configuration->staticMetadata)
             : new DiscoveryMetadataResolver($configuration->issuer, $environment, $configuration->discoveryMode, $configuration->metadataCacheTtl));
-        $this->transport = new Transport($environment);
+        $mtls = array_values(array_filter($configuration->extensions, static fn(Extension $extension): bool => $extension instanceof Mtls))[0] ?? null;
+        $this->mtls = $mtls instanceof Mtls ? $mtls : null;
+        // With mutual TLS, every request to the server presents the client certificate (RFC 8705).
+        $this->transport = new Transport($this->mtls === null ? $environment : $environment->withHttpClient($this->mtls->httpClient));
     }
 
     /**
@@ -55,11 +61,17 @@ final class ClientContext
      */
     public function metadata(): AuthorizationServerMetadata
     {
-        $metadata = $this->metadataResolver->resolve();
+        $resolved = $this->metadataResolver->resolve();
+        if ($resolved === $this->resolvedMetadata && $this->checkedMetadata !== null) {
+            return $this->checkedMetadata;
+        }
+
+        $metadata = $this->mtls === null ? $resolved : $resolved->withMtlsEndpointAliases();
         if ($metadata !== $this->checkedMetadata) {
             $this->assertCompatible($metadata);
             $this->negotiated = new SecurityNegotiator($this->environment)->negotiate($this->configuration, $metadata);
             $this->checkedMetadata = $metadata;
+            $this->resolvedMetadata = $resolved;
         }
 
         return $metadata;

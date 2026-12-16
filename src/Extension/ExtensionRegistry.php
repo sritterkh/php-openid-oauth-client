@@ -18,7 +18,7 @@ final class ExtensionRegistry
     private array $factories = [];
 
     /**
-     * Built-in extensions are registered: "jar", "dpop".
+     * Built-in extensions are registered: "jar", "dpop". "mtls" needs an HTTP client and is enabled in code.
      */
     public function __construct()
     {

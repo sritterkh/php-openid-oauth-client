@@ -33,4 +33,12 @@ final class Environment
         public readonly KeyProvider $keys = new DefaultKeyProvider(),
         public readonly LoggerInterface $logger = new NullLogger(),
     ) {}
+
+    /**
+     * The same services with another HTTP client, e.g. one presenting a TLS client certificate.
+     */
+    public function withHttpClient(ClientInterface $httpClient): self
+    {
+        return new self($httpClient, $this->requestFactory, $this->streamFactory, $this->cache, $this->jose, $this->clock, $this->keys, $this->logger);
+    }
 }

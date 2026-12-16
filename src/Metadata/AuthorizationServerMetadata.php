@@ -252,6 +252,16 @@ final class AuthorizationServerMetadata
     }
 
     /**
+     * The metadata with the mutual-TLS endpoint aliases in place of the regular endpoints (RFC 8705, section 5).
+     */
+    public function withMtlsEndpointAliases(): self
+    {
+        $aliases = array_intersect_key($this->mtlsEndpointAliases(), array_flip(self::ENDPOINTS));
+
+        return $aliases === [] ? $this : new self($this->issuer, $aliases + $this->data);
+    }
+
+    /**
      * Raw access to any member, e.g. for extensions.
      */
     public function get(string $member): mixed

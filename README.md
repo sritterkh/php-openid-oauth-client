@@ -36,12 +36,13 @@ provides routing, sessions and user management. OpenID Connect builds on this pa
 | RFC 7662 Introspection | Typed result |
 | RFC 9126 Pushed authorization requests | Used automatically when the server offers PAR; can be required or disabled |
 | RFC 9449 DPoP | Extension `dpop`: keys per authorization, `dpop_jkt`, proofs for token and resource requests, server nonces, key in `TokenSet` |
+| RFC 8705 Mutual TLS | Extension `mtls`: certificate client authentication (`tls_client_auth`, `self_signed_tls_client_auth`), certificate-bound tokens, endpoint aliases |
 | RFC 9101 JWT-secured authorization requests | Extension `jar`: signed request objects by value, by reference or pushed (with PAR), algorithm negotiation |
 | RFC 7523 JWT client authentication | `private_key_jwt`, `client_secret_jwt` with algorithm negotiation |
 | RFC 9700 Security BCP | Baseline security profile, active by default |
 | — | Negotiation of the strongest common options, security scorer for configuration UIs |
 
-mTLS and FAPI 2.0 follow in upcoming releases as an extension and profiles.
+FAPI 2.0 follows in an upcoming release as security profile.
 
 ## Installation
 
@@ -345,6 +346,33 @@ $response = $oauth->resources()->send($requestFactory->createRequest('GET', 'htt
 ```
 
 It sends bearer tokens just as well, so applications can use it regardless of the token type.
+
+## Mutual TLS
+
+With the `mtls` extension, the client presents a TLS certificate to the authorization server and to resource servers
+(RFC 8705). The certificate can authenticate the client, and the server binds access tokens to it.
+
+PSR-18 has no notion of client certificates, so pass an HTTP client configured with the certificate:
+
+```php
+use Sritterkh\OAuth\ClientAuth\TlsClientAuthentication;
+use Sritterkh\OAuth\Mtls\Mtls;
+
+// Symfony HttpClient
+$client = new Psr18Client(HttpClient::create(['local_cert' => '/keys/client.crt', 'local_pk' => '/keys/client.key']));
+// or Guzzle
+$client = new \GuzzleHttp\Client(['cert' => '/keys/client.crt', 'ssl_key' => '/keys/client.key']);
+
+$builder->enable(Mtls::withClient($client))
+    ->clientAuthentication(new TlsClientAuthentication());           // PKI certificate ("tls_client_auth")
+    // ->clientAuthentication(TlsClientAuthentication::selfSigned()) // "self_signed_tls_client_auth"
+```
+
+- All requests to the authorization server and those of the resource client use this client; the server's
+  `mtls_endpoint_aliases` are applied automatically (section 5).
+- Certificate authentication is optional: `private_key_jwt` and mutual TLS for token binding combine well.
+- For dynamic registration, add `tls_client_auth_subject_dn` (or a SAN) respectively the certificate as JWK with `x5c` to
+  the client metadata.
 
 ## JWT-secured authorization requests (JAR)
 
