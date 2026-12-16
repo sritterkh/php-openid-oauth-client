@@ -8,6 +8,7 @@ use Sritterkh\Jose\Algorithm\SignatureAlgorithm;
 use Sritterkh\OAuth\Client\ClientConfiguration;
 use Sritterkh\OAuth\Client\ClientContext;
 use Sritterkh\OAuth\Credential\KeyReference;
+use Sritterkh\OAuth\Credential\SecretReference;
 use Sritterkh\OAuth\Extension\Extension;
 use Sritterkh\OAuth\Metadata\AuthorizationServerMetadata;
 
@@ -66,8 +67,8 @@ final class Jar implements Extension
     }
 
     /**
-     * Options of the array configuration: {"algorithm": "PS256", "key": "file:///path/key.pem"}. Passing by reference
-     * needs a publisher and therefore code.
+     * Options of the array configuration: {"algorithm": "PS256", "key": "file:///path/key.pem", "key_passphrase":
+     * "env://PASS"}. Passing by reference needs a publisher and therefore code.
      *
      * @param array<string, mixed> $options
      */
@@ -75,9 +76,14 @@ final class Jar implements Extension
     {
         $algorithm = $options['algorithm'] ?? null;
         $key = $options['key'] ?? null;
+        $passphrase = $options['key_passphrase'] ?? null;
+        $reference = \is_string($key) ? KeyReference::fromString($key) : null;
+        if ($reference !== null && \is_string($passphrase)) {
+            $reference = $reference->withPassphrase(SecretReference::fromString($passphrase));
+        }
 
         return self::byValue(
-            \is_string($key) ? KeyReference::fromString($key) : null,
+            $reference,
             \is_string($algorithm) ? SignatureAlgorithm::from($algorithm) : null,
         );
     }

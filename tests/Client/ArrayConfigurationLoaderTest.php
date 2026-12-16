@@ -15,7 +15,9 @@ use Sritterkh\OAuth\ClientAuth\ClientAuthenticationMethod;
 use Sritterkh\OAuth\Exception\ConfigurationException;
 use Sritterkh\OAuth\Extension\ExtensionRegistry;
 use Sritterkh\OAuth\Metadata\DiscoveryMode;
+use Sritterkh\OAuth\Mtls\Mtls;
 use Sritterkh\OAuth\Profile\ProfileRegistry;
+use Sritterkh\OAuth\Tests\Fixtures\MockHttpClient;
 use Sritterkh\OAuth\Tests\Fixtures\TestClients;
 use Sritterkh\OAuth\Tests\Fixtures\TestExtension;
 use Sritterkh\OAuth\Tests\Fixtures\TestProfile;
@@ -104,6 +106,17 @@ final class ArrayConfigurationLoaderTest extends TestCase
         self::assertSame($method, $configuration->authentication->methods()[0]);
     }
 
+    #[Test]
+    public function certificateAuthenticationIsConfiguredWithTheMtlsExtension(): void
+    {
+        $registry = new ExtensionRegistry();
+        $registry->register('mtls', static fn(): Mtls => Mtls::withClient(new MockHttpClient()));
+        $config = static fn(string $method): array => ['issuer' => 'https://op.example', 'client' => ['id' => 'c', 'authentication' => ['method' => $method]], 'extensions' => ['mtls' => true]];
+
+        self::assertSame(ClientAuthenticationMethod::TlsClientAuth, ClientConfiguration::fromArray('c', $config('tls_client_auth'), extensions: $registry)->authentication->methods()[0]);
+        self::assertSame(ClientAuthenticationMethod::SelfSignedTlsClientAuth, ClientConfiguration::fromArray('c', $config('self_signed_tls_client_auth'), extensions: $registry)->authentication->methods()[0]);
+    }
+
     /**
      * @return iterable<string, array{array<string, mixed>, string}>
      */
@@ -127,7 +140,7 @@ final class ArrayConfigurationLoaderTest extends TestCase
         yield 'invalid setting value' => [$base + ['settings' => ['max_clock_skew' => '5']], 'must be a boolean, an integer or a list of strings'];
         yield 'unknown extension' => [$base + ['extensions' => ['par' => true]], 'extension "par" is unknown'];
         yield 'invalid extension options' => [$base + ['extensions' => ['par' => 'yes']], 'options of the extension "par" must be an object or true'];
-        yield 'unknown authentication method' => [['client' => ['id' => 'c', 'authentication' => ['method' => 'tls_client_auth']]] + $base, '"tls_client_auth" is not supported'];
+        yield 'unknown authentication method' => [['client' => ['id' => 'c', 'authentication' => ['method' => 'client_attestation']]] + $base, '"client_attestation" is not supported'];
         yield 'missing secret' => [['client' => ['id' => 'c', 'authentication' => ['method' => 'client_secret_post']]] + $base, 'requires "secret"'];
         yield 'secret without scheme' => [['client' => ['id' => 'c', 'authentication' => ['method' => 'client_secret_post', 'secret' => 'abc']]] + $base, 'must start with'];
         yield 'missing key' => [['client' => ['id' => 'c', 'authentication' => ['method' => 'private_key_jwt']]] + $base, 'requires "key"'];

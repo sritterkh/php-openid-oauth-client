@@ -12,6 +12,7 @@ use Sritterkh\OAuth\ClientAuth\ClientSecretJwt;
 use Sritterkh\OAuth\ClientAuth\ClientSecretPost;
 use Sritterkh\OAuth\ClientAuth\NoClientAuthentication;
 use Sritterkh\OAuth\ClientAuth\PrivateKeyJwt;
+use Sritterkh\OAuth\ClientAuth\TlsClientAuthentication;
 use Sritterkh\OAuth\Credential\KeyReference;
 use Sritterkh\OAuth\Credential\SecretReference;
 use Sritterkh\OAuth\Exception\ConfigurationException;
@@ -136,6 +137,8 @@ final class ArrayConfigurationLoader
             'client_secret_post' => new ClientSecretPost($secret()),
             'client_secret_jwt' => new ClientSecretJwt($secret(), $algorithm),
             'private_key_jwt' => new PrivateKeyJwt(self::keyReference($config, $name), $algorithm),
+            'tls_client_auth' => new TlsClientAuthentication(),
+            'self_signed_tls_client_auth' => TlsClientAuthentication::selfSigned(),
             default => throw ConfigurationException::invalid(\sprintf('The client authentication method "%s" is not supported.', $method)),
         };
     }

@@ -295,6 +295,7 @@ final class JarTest extends TestCase
         self::assertSame(SignatureAlgorithm::PS256, $jar->algorithm);
         self::assertNotNull($jar->key);
         self::assertNull(Jar::fromArray([])->algorithm);
+        self::assertNotNull(Jar::fromArray(['key' => 'file:///k.pem', 'key_passphrase' => 'env://P'])->key?->passphrase);
     }
 
     #[Test]

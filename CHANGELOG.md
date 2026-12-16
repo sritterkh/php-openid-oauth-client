@@ -14,7 +14,8 @@ All notable changes to `sritterkh/oauth-client` are documented in this file. The
 - Mutual TLS (RFC 8705) as extension `mtls` with an HTTP client presenting the certificate: `TlsClientAuthentication`
   for `tls_client_auth` and `self_signed_tls_client_auth`, `mtls_endpoint_aliases` applied automatically
   (`AuthorizationServerMetadata::withMtlsEndpointAliases()`), certificate-bound tokens in the security scorer,
-  `Environment::withHttpClient()`.
+  `Environment::withHttpClient()`; `tls_client_auth` and `self_signed_tls_client_auth` in array configurations;
+  `key_passphrase` for the signing key of `jar`.
 - DPoP (RFC 9449) as extension `dpop`: key pair per authorization or a configured key, `dpop_jkt` binding of the
   authorization code, proofs for all token requests, server nonces with one repetition, token type check, proof key in
   `TokenSet` (serialised with it), new setting `dpop_signing_algorithms`. `ResourceClient` (`OAuthClient::resources()`)
