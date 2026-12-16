@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Sritterkh\OAuth\Security\Check;
 
+use Sritterkh\OAuth\Jar\Jar;
 use Sritterkh\OAuth\Security\AssessmentSubject;
 use Sritterkh\OAuth\Security\Finding;
 use Sritterkh\OAuth\Security\SecurityCheck;
@@ -31,6 +32,14 @@ final class ServerFeatureCheck implements SecurityCheck
                 $supported ? 'The server supports sender-constrained tokens: enable DPoP or mTLS.' : 'Use sender-constrained tokens (DPoP or mTLS) when the server supports them.',
                 'RFC 9700, section 2.2',
             );
+        }
+
+        foreach ($configuration->extensions as $extension) {
+            if ($extension instanceof Jar) {
+                yield $extension->unsigned
+                    ? new Finding('authorization_request.jar_unsigned', SecurityRating::Weak, 'extensions.jar', 'Request objects are unsigned ("alg": "none") and protect nothing.', 'Sign request objects with the client key.', 'RFC 9101, section 10.2')
+                    : new Finding('authorization_request.jar', SecurityRating::Excellent, 'extensions.jar', 'Authorization requests are signed request objects: their integrity and origin are verified by the server.', null, 'RFC 9101');
+            }
         }
 
         $usesPar = $subject->negotiated?->pushedAuthorizationRequests;

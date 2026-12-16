@@ -28,11 +28,13 @@ final class AuthorizationServerMetadata
         'revocation_endpoint_auth_methods_supported', 'introspection_endpoint_auth_methods_supported',
         'code_challenge_methods_supported', 'dpop_signing_alg_values_supported',
         'authorization_details_types_supported', 'prompt_values_supported', 'acr_values_supported',
+        'request_object_signing_alg_values_supported',
     ];
 
     private const BOOLEANS = [
         'authorization_response_iss_parameter_supported', 'require_pushed_authorization_requests',
         'tls_client_certificate_bound_access_tokens', 'require_signed_request_object',
+        'request_parameter_supported', 'request_uri_parameter_supported',
     ];
 
     /**
@@ -192,6 +194,42 @@ final class AuthorizationServerMetadata
     public function requirePushedAuthorizationRequests(): bool
     {
         return ($this->data['require_pushed_authorization_requests'] ?? false) === true;
+    }
+
+    /**
+     * @return list<string>|null
+     */
+    public function requestObjectSigningAlgValuesSupported(): ?array
+    {
+        return $this->stringList('request_object_signing_alg_values_supported');
+    }
+
+    /**
+     * RFC 9101, section 10.5: the server rejects authorization requests without a signed request object.
+     */
+    public function requireSignedRequestObject(): bool
+    {
+        return ($this->data['require_signed_request_object'] ?? false) === true;
+    }
+
+    /**
+     * Whether the "request" parameter is supported; null if not advertised (OpenID Connect Discovery 1.0, section 3).
+     */
+    public function requestParameterSupported(): ?bool
+    {
+        $value = $this->data['request_parameter_supported'] ?? null;
+
+        return \is_bool($value) ? $value : null;
+    }
+
+    /**
+     * Whether the "request_uri" parameter is supported; null if not advertised.
+     */
+    public function requestUriParameterSupported(): ?bool
+    {
+        $value = $this->data['request_uri_parameter_supported'] ?? null;
+
+        return \is_bool($value) ? $value : null;
     }
 
     /**

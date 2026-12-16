@@ -81,7 +81,9 @@ final class Pipeline
                 $contributors[] = $contributor;
             }
         }
-        if ($context->negotiated()->pushedAuthorizationRequests) {
+        // An extension's transport (e.g. JAR) handles PAR itself.
+        $extensionTransport = array_filter($contributors, static fn(object $contributor): bool => $contributor instanceof AuthorizationRequestTransport) !== [];
+        if ($context->negotiated()->pushedAuthorizationRequests && !$extensionTransport) {
             $contributors[] = new PushedAuthorizationRequestTransport();
         }
 

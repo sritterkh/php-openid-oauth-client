@@ -35,11 +35,12 @@ provides routing, sessions and user management. OpenID Connect builds on this pa
 | RFC 7009 Revocation | Tokens and token sets |
 | RFC 7662 Introspection | Typed result |
 | RFC 9126 Pushed authorization requests | Used automatically when the server offers PAR; can be required or disabled |
+| RFC 9101 JWT-secured authorization requests | Extension `jar`: signed request objects by value, by reference or pushed (with PAR), algorithm negotiation |
 | RFC 7523 JWT client authentication | `private_key_jwt`, `client_secret_jwt` with algorithm negotiation |
 | RFC 9700 Security BCP | Baseline security profile, active by default |
 | — | Negotiation of the strongest common options, security scorer for configuration UIs |
 
-JAR, DPoP, mTLS and FAPI 2.0 follow in upcoming releases as extensions and profiles.
+DPoP, mTLS and FAPI 2.0 follow in upcoming releases as extensions and profiles.
 
 ## Installation
 
@@ -226,6 +227,7 @@ contradictions are reported. Settings can be tightened per client:
 |---|---|---|
 | `token_signing_algorithms` | list | Accepted algorithms for server-issued JWTs |
 | `client_assertion_signing_algorithms` | list | Algorithms for client assertions |
+| `request_object_signing_algorithms` | list | Algorithms for request objects (JAR) |
 | `client_authentication_methods` | list | Allowed client authentication methods |
 | `pkce_methods` | list | Allowed PKCE methods |
 | `require_pkce` | flag | PKCE for every request |
@@ -312,6 +314,43 @@ Main types: `ConfigurationException`, `ProfileViolationException`, `ProviderInco
 `ProtocolErrorException` (with `AccessDeniedException`, `InteractionRequiredException`, `InvalidGrantException`,
 `InvalidClientException`), `IssuerMismatchException`, `InvalidResponseException`, `TransactionException` and
 `TransportException`.
+
+## JWT-secured authorization requests (JAR)
+
+With the `jar` extension, the authorization request parameters travel in a request object signed by the client
+(RFC 9101): nobody can read or change them in the browser unnoticed, and the server knows they come from the client.
+
+```php
+use Sritterkh\OAuth\Jar\Jar;
+
+$builder->enable(Jar::byValue());                                   // "request" parameter
+$builder->enable(Jar::byReference($publisher));                     // "request_uri" (the server fetches it)
+$builder->enable(Jar::byValue(KeyReference::file('/keys/jar.pem'), SignatureAlgorithm::PS256)); // own key, fixed algorithm
+```
+
+- If the server offers PAR, the request object is pushed (RFC 9126, section 3) and only a reference passes the browser.
+- The request object is signed with the client's key (the one used for `private_key_jwt`) or, without key, with the
+  client secret (HMAC, at least 256 bits). The algorithm is the strongest one allowed by the profiles
+  (`request_object_signing_algorithms`), offered by the server (`request_object_signing_alg_values_supported`) and fitting
+  the key.
+- `response_type` and `scope` are repeated outside the request object for OpenID Connect providers; the server uses
+  the values inside.
+- Servers advertising `require_signed_request_object` are reported as incompatible until `jar` is enabled.
+- `Jar::unsigned()` sends `"alg": "none"` request objects for servers that demand them. They protect nothing; the security
+  scorer rates them as weak.
+
+For passing by reference, `CacheRequestObjectPublisher` keeps request objects in a PSR-16 cache under random
+identifiers; serve them in a route of your application:
+
+```php
+$publisher = new CacheRequestObjectPublisher($cache, 'https://www.example.com/request-objects/', $clock);
+
+// GET /request-objects/{id}
+$requestObject = $publisher->find($id) ?? throw new NotFoundException();
+return $response->withHeader('Content-Type', CacheRequestObjectPublisher::CONTENT_TYPE)->withBody($streamFactory->createStream($requestObject));
+```
+
+In array configurations: `"extensions": {"jar": {"algorithm": "PS256", "key": "file:///keys/jar.pem"}}` (by value).
 
 ## Extensions
 

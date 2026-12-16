@@ -6,6 +6,13 @@ All notable changes to `sritterkh/oauth-client` are documented in this file. The
 
 ## [Unreleased]
 
+### Added
+
+- JWT-secured authorization requests (RFC 9101) as extension `jar`: signed request objects by value, by reference
+  (`RequestObjectPublisher`, `CacheRequestObjectPublisher`) or pushed together with PAR; algorithm negotiation with the
+  new setting `request_object_signing_algorithms`; servers requiring signed request objects are detected; unsigned
+  request objects only on explicit request. Metadata accessors for the request object members.
+
 ### Fixed
 
 - A JWK Set refresh right after the regular load is no longer suppressed: a provider that rotates its signing keys

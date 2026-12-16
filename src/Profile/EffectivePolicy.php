@@ -90,6 +90,14 @@ final class EffectivePolicy
         return self::signatureAlgorithms($this->list(Setting::ClientAssertionSigningAlgorithms));
     }
 
+    /**
+     * @return list<SignatureAlgorithm>
+     */
+    public function requestObjectSigningAlgorithms(): array
+    {
+        return self::signatureAlgorithms($this->list(Setting::RequestObjectSigningAlgorithms));
+    }
+
     public function allowsClientAuthenticationMethod(ClientAuthenticationMethod $method): bool
     {
         return \in_array($method->value, $this->list(Setting::ClientAuthenticationMethods), true);

@@ -6,6 +6,7 @@ namespace Sritterkh\OAuth\Extension;
 
 use Closure;
 use Sritterkh\OAuth\Exception\ConfigurationException;
+use Sritterkh\OAuth\Jar\Jar;
 
 /**
  * Creates extensions from array configurations. Register a factory per extension key.
@@ -14,6 +15,14 @@ final class ExtensionRegistry
 {
     /** @var array<string, Closure(array<string, mixed>): Extension> */
     private array $factories = [];
+
+    /**
+     * Built-in extensions are registered: "jar".
+     */
+    public function __construct()
+    {
+        $this->register(Jar::KEY, Jar::fromArray(...));
+    }
 
     /**
      * @param Closure(array<string, mixed>): Extension $factory receives the extension's options

@@ -8,10 +8,12 @@ use Sritterkh\OAuth\ClientAuth\ClientAuthenticationContext;
 use Sritterkh\OAuth\Exception\MetadataException;
 use Sritterkh\OAuth\Exception\ProviderIncompatibleException;
 use Sritterkh\OAuth\Exception\TransportException;
+use Sritterkh\OAuth\Extension\Extension;
 use Sritterkh\OAuth\Http\Environment;
 use Sritterkh\OAuth\Http\FormRequest;
 use Sritterkh\OAuth\Http\Transport;
 use Sritterkh\OAuth\Http\UrlPolicy;
+use Sritterkh\OAuth\Jar\Jar;
 use Sritterkh\OAuth\Metadata\AuthorizationServerMetadata;
 use Sritterkh\OAuth\Metadata\DiscoveryMetadataResolver;
 use Sritterkh\OAuth\Metadata\MetadataResolver;
@@ -125,6 +127,10 @@ final class ClientContext
 
         if ($policy->requireIssuerParameter() && !$metadata->authorizationResponseIssParameterSupported()) {
             $violations[] = new Violation('profiles', 'The server must include "iss" in authorization responses (RFC 9207).', Setting::RequireIssuerParameter->value);
+        }
+
+        if ($metadata->requireSignedRequestObject() && !\in_array(Jar::KEY, array_map(static fn(Extension $extension): string => $extension->key(), $configuration->extensions), true)) {
+            $violations[] = new Violation('configuration', 'The server requires signed request objects (RFC 9101, section 10.5): enable the "jar" extension.');
         }
 
         foreach ($configuration->extensions as $extension) {

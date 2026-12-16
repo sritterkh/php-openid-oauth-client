@@ -18,6 +18,9 @@ enum Setting: string
     /** Algorithms the client may use for client assertions (client_secret_jwt, private_key_jwt). */
     case ClientAssertionSigningAlgorithms = 'client_assertion_signing_algorithms';
 
+    /** Algorithms the client may use to sign request objects (JAR, RFC 9101). */
+    case RequestObjectSigningAlgorithms = 'request_object_signing_algorithms';
+
     /** Token endpoint authentication methods the client may use. */
     case ClientAuthenticationMethods = 'client_authentication_methods';
 
@@ -48,7 +51,7 @@ enum Setting: string
     public function kind(): SettingKind
     {
         return match ($this) {
-            self::TokenSigningAlgorithms, self::ClientAssertionSigningAlgorithms, self::ClientAuthenticationMethods, self::PkceMethods => SettingKind::List,
+            self::TokenSigningAlgorithms, self::ClientAssertionSigningAlgorithms, self::RequestObjectSigningAlgorithms, self::ClientAuthenticationMethods, self::PkceMethods => SettingKind::List,
             self::RequirePkce, self::RequireHttps, self::RequireIssuerParameter, self::PushedAuthorizationRequests, self::RequirePushedAuthorizationRequests => SettingKind::Flag,
             self::MaxClockSkew, self::TransactionLifetime => SettingKind::Integer,
         };
@@ -62,7 +65,7 @@ enum Setting: string
     public function universe(): array
     {
         return match ($this) {
-            self::TokenSigningAlgorithms, self::ClientAssertionSigningAlgorithms => array_map(
+            self::TokenSigningAlgorithms, self::ClientAssertionSigningAlgorithms, self::RequestObjectSigningAlgorithms => array_map(
                 static fn(SignatureAlgorithm $algorithm): string => $algorithm->value,
                 [
                     SignatureAlgorithm::PS256, SignatureAlgorithm::ES256, SignatureAlgorithm::EdDSA, SignatureAlgorithm::Ed25519,

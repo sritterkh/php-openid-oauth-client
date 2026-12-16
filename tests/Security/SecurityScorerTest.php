@@ -17,6 +17,7 @@ use Sritterkh\OAuth\ClientAuth\NoClientAuthentication;
 use Sritterkh\OAuth\ClientAuth\PrivateKeyJwt;
 use Sritterkh\OAuth\Credential\KeyReference;
 use Sritterkh\OAuth\Credential\SecretReference;
+use Sritterkh\OAuth\Jar\Jar;
 use Sritterkh\OAuth\Metadata\AuthorizationServerMetadata;
 use Sritterkh\OAuth\Profile\Profiles;
 use Sritterkh\OAuth\Profile\Setting;
@@ -148,6 +149,17 @@ final class SecurityScorerTest extends TestCase
         self::assertSame('authorization_request.par_disabled', new SecurityScorer()->assessConfiguration($disabled)->findingsFor('settings.pushed_authorization_requests')[0]->id ?? null);
         self::assertSame('authorization_request.par_when_supported', new SecurityScorer()->assessConfiguration(TestClients::configuration())->findingsFor('settings.pushed_authorization_requests')[0]->id ?? null);
         self::assertSame('authorization_request.par_unsupported', new SecurityScorer()->assessClient(TestClients::context($this->test))->findingsFor('server.pushed_authorization_request_endpoint')[0]->id ?? null);
+    }
+
+    #[Test]
+    public function requestObjectsAreRated(): void
+    {
+        $signed = TestClients::configuration(customize: static fn(ClientConfigurationBuilder $b) => $b->enable(Jar::byValue()));
+        $unsigned = TestClients::configuration(customize: static fn(ClientConfigurationBuilder $b) => $b->enable(Jar::unsigned()));
+
+        self::assertSame('authorization_request.jar', new SecurityScorer()->assessConfiguration($signed)->findingsFor('extensions.jar')[0]->id ?? null);
+        $finding = new SecurityScorer()->assessConfiguration($unsigned)->findingsFor('extensions.jar')[0] ?? null;
+        self::assertSame(['authorization_request.jar_unsigned', SecurityRating::Weak], [$finding?->id, $finding?->rating]);
     }
 
     #[Test]
