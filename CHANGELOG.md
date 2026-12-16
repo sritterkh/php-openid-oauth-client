@@ -8,6 +8,11 @@ All notable changes to `sritterkh/oauth-client` are documented in this file. The
 
 ### Added
 
+- DPoP (RFC 9449) as extension `dpop`: key pair per authorization or a configured key, `dpop_jkt` binding of the
+  authorization code, proofs for all token requests, server nonces with one repetition, token type check, proof key in
+  `TokenSet` (serialised with it), new setting `dpop_signing_algorithms`. `ResourceClient` (`OAuthClient::resources()`)
+  for protected resources with bearer or DPoP-bound tokens, including resource server nonces. `ProofOfPossession`
+  pipeline interface; protocol errors expose their HTTP response; `BearerError` also reads `DPoP` challenges.
 - JWT-secured authorization requests (RFC 9101) as extension `jar`: signed request objects by value, by reference
   (`RequestObjectPublisher`, `CacheRequestObjectPublisher`) or pushed together with PAR; algorithm negotiation with the
   new setting `request_object_signing_algorithms`; servers requiring signed request objects are detected; unsigned

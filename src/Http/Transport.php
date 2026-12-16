@@ -93,7 +93,7 @@ final class Transport
         }
 
         if (\in_array($status, [400, 401], true) && $data !== null && \is_string($data['error'] ?? null)) {
-            throw ProtocolErrorException::fromErrorResponse($data, $endpoint);
+            throw ProtocolErrorException::fromErrorResponse($data, $endpoint)->withResponse($response);
         }
 
         throw TransportException::unexpectedResponse($endpoint, $status, $response->getReasonPhrase());
@@ -114,7 +114,7 @@ final class Transport
 
         $data = $this->decode($response, $endpoint);
         if (\in_array($status, [400, 401], true) && $data !== null && \is_string($data['error'] ?? null)) {
-            throw ProtocolErrorException::fromErrorResponse($data, $endpoint);
+            throw ProtocolErrorException::fromErrorResponse($data, $endpoint)->withResponse($response);
         }
 
         throw TransportException::unexpectedResponse($endpoint, $status, $response->getReasonPhrase());

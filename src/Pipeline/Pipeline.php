@@ -37,6 +37,8 @@ final class Pipeline
 
     private AuthorizationRequestTransport $authorizationRequestTransport;
 
+    private ?ProofOfPossession $proofOfPossession = null;
+
     /**
      * @param iterable<object> $contributors
      *
@@ -57,6 +59,12 @@ final class Pipeline
             }
             if ($contributor instanceof TokenResponseValidator) {
                 $this->tokenResponseValidators[] = $contributor;
+            }
+            if ($contributor instanceof ProofOfPossession) {
+                if ($this->proofOfPossession !== null) {
+                    throw ConfigurationException::invalid(\sprintf('Only one proof-of-possession mechanism can be active (%s and %s).', $this->proofOfPossession::class, $contributor::class));
+                }
+                $this->proofOfPossession = $contributor;
             }
             if ($contributor instanceof AuthorizationRequestTransport) {
                 if ($transport !== null) {
@@ -95,6 +103,11 @@ final class Pipeline
         foreach ($this->authorizationRequestContributors as $contributor) {
             $contributor->contributeToAuthorizationRequest($request);
         }
+    }
+
+    public function proofOfPossession(): ?ProofOfPossession
+    {
+        return $this->proofOfPossession;
     }
 
     public function authorizationRequestTransport(): AuthorizationRequestTransport

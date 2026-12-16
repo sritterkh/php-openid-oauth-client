@@ -21,6 +21,9 @@ enum Setting: string
     /** Algorithms the client may use to sign request objects (JAR, RFC 9101). */
     case RequestObjectSigningAlgorithms = 'request_object_signing_algorithms';
 
+    /** Algorithms the client may use for DPoP proofs (RFC 9449). */
+    case DpopSigningAlgorithms = 'dpop_signing_algorithms';
+
     /** Token endpoint authentication methods the client may use. */
     case ClientAuthenticationMethods = 'client_authentication_methods';
 
@@ -51,7 +54,7 @@ enum Setting: string
     public function kind(): SettingKind
     {
         return match ($this) {
-            self::TokenSigningAlgorithms, self::ClientAssertionSigningAlgorithms, self::RequestObjectSigningAlgorithms, self::ClientAuthenticationMethods, self::PkceMethods => SettingKind::List,
+            self::TokenSigningAlgorithms, self::ClientAssertionSigningAlgorithms, self::RequestObjectSigningAlgorithms, self::DpopSigningAlgorithms, self::ClientAuthenticationMethods, self::PkceMethods => SettingKind::List,
             self::RequirePkce, self::RequireHttps, self::RequireIssuerParameter, self::PushedAuthorizationRequests, self::RequirePushedAuthorizationRequests => SettingKind::Flag,
             self::MaxClockSkew, self::TransactionLifetime => SettingKind::Integer,
         };
@@ -72,6 +75,15 @@ enum Setting: string
                     SignatureAlgorithm::RS256, SignatureAlgorithm::PS384, SignatureAlgorithm::PS512, SignatureAlgorithm::ES384,
                     SignatureAlgorithm::ES512, SignatureAlgorithm::RS384, SignatureAlgorithm::RS512, SignatureAlgorithm::HS256,
                     SignatureAlgorithm::HS384, SignatureAlgorithm::HS512,
+                ],
+            ),
+            // Asymmetric only (RFC 9449, section 4.2); compact and fast algorithms first.
+            self::DpopSigningAlgorithms => array_map(
+                static fn(SignatureAlgorithm $algorithm): string => $algorithm->value,
+                [
+                    SignatureAlgorithm::ES256, SignatureAlgorithm::EdDSA, SignatureAlgorithm::Ed25519, SignatureAlgorithm::ES384,
+                    SignatureAlgorithm::ES512, SignatureAlgorithm::PS256, SignatureAlgorithm::PS384, SignatureAlgorithm::PS512,
+                    SignatureAlgorithm::RS256, SignatureAlgorithm::RS384, SignatureAlgorithm::RS512,
                 ],
             ),
             self::ClientAuthenticationMethods => array_map(

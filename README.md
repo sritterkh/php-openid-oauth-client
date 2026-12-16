@@ -35,12 +35,13 @@ provides routing, sessions and user management. OpenID Connect builds on this pa
 | RFC 7009 Revocation | Tokens and token sets |
 | RFC 7662 Introspection | Typed result |
 | RFC 9126 Pushed authorization requests | Used automatically when the server offers PAR; can be required or disabled |
+| RFC 9449 DPoP | Extension `dpop`: keys per authorization, `dpop_jkt`, proofs for token and resource requests, server nonces, key in `TokenSet` |
 | RFC 9101 JWT-secured authorization requests | Extension `jar`: signed request objects by value, by reference or pushed (with PAR), algorithm negotiation |
 | RFC 7523 JWT client authentication | `private_key_jwt`, `client_secret_jwt` with algorithm negotiation |
 | RFC 9700 Security BCP | Baseline security profile, active by default |
 | — | Negotiation of the strongest common options, security scorer for configuration UIs |
 
-DPoP, mTLS and FAPI 2.0 follow in upcoming releases as extensions and profiles.
+mTLS and FAPI 2.0 follow in upcoming releases as an extension and profiles.
 
 ## Installation
 
@@ -228,6 +229,7 @@ contradictions are reported. Settings can be tightened per client:
 | `token_signing_algorithms` | list | Accepted algorithms for server-issued JWTs |
 | `client_assertion_signing_algorithms` | list | Algorithms for client assertions |
 | `request_object_signing_algorithms` | list | Algorithms for request objects (JAR) |
+| `dpop_signing_algorithms` | list | Algorithms for DPoP proofs, in order of preference |
 | `client_authentication_methods` | list | Allowed client authentication methods |
 | `pkce_methods` | list | Allowed PKCE methods |
 | `require_pkce` | flag | PKCE for every request |
@@ -314,6 +316,35 @@ Main types: `ConfigurationException`, `ProfileViolationException`, `ProviderInco
 `ProtocolErrorException` (with `AccessDeniedException`, `InteractionRequiredException`, `InvalidGrantException`,
 `InvalidClientException`), `IssuerMismatchException`, `InvalidResponseException`, `TransactionException` and
 `TransportException`.
+
+## Sender-constrained tokens with DPoP
+
+Bearer tokens can be used by whoever obtains them. With the `dpop` extension, access and refresh tokens are bound to a
+key of the client (RFC 9449); without the private key, a stolen token is useless.
+
+```php
+use Sritterkh\OAuth\Dpop\Dpop;
+
+$builder->enable(Dpop::create());                                  // new key pair per authorization
+$builder->enable(Dpop::withKey(KeyReference::file('/keys/dpop.json'))); // one key for all tokens
+$builder->enable(Dpop::optional());                                // bearer tokens where the server lacks DPoP
+```
+
+- Every authorization gets a new key pair (ES256 by default, negotiated with `dpop_signing_alg_values_supported`). The
+  authorization code is bound to it with `dpop_jkt`, so only the client that started the authorization can redeem it.
+- Token requests (all grants) carry a proof. Nonces of the server are handled transparently (one repetition).
+- The private key travels with the `TokenSet` (`proofKey`, included in `toArray()`): store token sets as confidentially as
+  the tokens themselves. Refreshes reuse the key.
+- Responses that are not DPoP-bound are rejected unless the extension is optional.
+
+Protected resources are called through the resource client, which adds `Authorization: DPoP …` and the proof (with the
+`ath` hash of the token), and repeats a request once when a resource server asks for a nonce:
+
+```php
+$response = $oauth->resources()->send($requestFactory->createRequest('GET', 'https://api.example.com/orders'), $tokens);
+```
+
+It sends bearer tokens just as well, so applications can use it regardless of the token type.
 
 ## JWT-secured authorization requests (JAR)
 

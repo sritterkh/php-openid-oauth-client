@@ -29,7 +29,7 @@ final class RefreshTokenGrant
     {
         $refreshToken = $tokens->refreshToken ?? throw new InvalidArgumentException('The token set has no refresh token.');
 
-        return $tokens->withRefreshed($this->refreshToken($refreshToken, $scopes));
+        return $tokens->withRefreshed($this->request($refreshToken, $scopes, $tokens));
     }
 
     /**
@@ -41,11 +41,21 @@ final class RefreshTokenGrant
      */
     public function refreshToken(string $refreshToken, ?array $scopes = null): TokenSet
     {
+        return $this->request($refreshToken, $scopes, null);
+    }
+
+    /**
+     * @param list<string>|null $scopes
+     *
+     * @throws OAuthException
+     */
+    private function request(string $refreshToken, ?array $scopes, ?TokenSet $previous): TokenSet
+    {
         $parameters = ['grant_type' => 'refresh_token', 'refresh_token' => $refreshToken];
         if ($scopes !== null && $scopes !== []) {
             $parameters['scope'] = implode(' ', $scopes);
         }
 
-        return new TokenEndpoint($this->context)->request($parameters, null, $scopes);
+        return new TokenEndpoint($this->context)->request($parameters, null, $scopes, [], $previous);
     }
 }

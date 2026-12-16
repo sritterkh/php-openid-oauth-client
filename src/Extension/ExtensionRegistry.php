@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Sritterkh\OAuth\Extension;
 
 use Closure;
+use Sritterkh\OAuth\Dpop\Dpop;
 use Sritterkh\OAuth\Exception\ConfigurationException;
 use Sritterkh\OAuth\Jar\Jar;
 
@@ -17,11 +18,12 @@ final class ExtensionRegistry
     private array $factories = [];
 
     /**
-     * Built-in extensions are registered: "jar".
+     * Built-in extensions are registered: "jar", "dpop".
      */
     public function __construct()
     {
         $this->register(Jar::KEY, Jar::fromArray(...));
+        $this->register(Dpop::KEY, Dpop::fromArray(...));
     }
 
     /**

@@ -6,6 +6,9 @@ namespace Sritterkh\OAuth\Token;
 
 use DateTimeImmutable;
 use InvalidArgumentException;
+use SensitiveParameter;
+use Sritterkh\Jose\Exception\InvalidKeyException;
+use Sritterkh\Jose\Jwk\Jwk;
 use Sritterkh\OAuth\AuthorizationDetails\AuthorizationDetails;
 use Sritterkh\OAuth\Exception\InvalidResponseException;
 
@@ -19,6 +22,8 @@ final class TokenSet
     /**
      * @param list<string>|null    $scopes     granted scopes; null if unknown
      * @param array<string, mixed> $parameters the complete token response, e.g. for "id_token"
+     * @param Jwk|null             $proofKey   the private key the tokens are bound to (DPoP, RFC 9449); store the
+     *                                         token set as confidentially as the tokens themselves
      */
     public function __construct(
         public readonly string $accessToken,
@@ -27,6 +32,8 @@ final class TokenSet
         public readonly ?string $refreshToken = null,
         public readonly ?array $scopes = null,
         public readonly array $parameters = [],
+        #[SensitiveParameter]
+        public readonly ?Jwk $proofKey = null,
     ) {}
 
     /**
@@ -81,6 +88,19 @@ final class TokenSet
     }
 
     /**
+     * Whether the access token is bound to {@see $proofKey} with DPoP (RFC 9449, section 5).
+     */
+    public function isDpop(): bool
+    {
+        return strcasecmp($this->tokenType, 'DPoP') === 0;
+    }
+
+    public function withProofKey(#[SensitiveParameter] Jwk $key): self
+    {
+        return new self($this->accessToken, $this->tokenType, $this->expiresAt, $this->refreshToken, $this->scopes, $this->parameters, $key);
+    }
+
+    /**
      * Whether the access token has expired or will within $leeway seconds. Unknown lifetimes never expire.
      */
     public function isExpired(DateTimeImmutable $now, int $leeway = 0): bool
@@ -123,15 +143,16 @@ final class TokenSet
             $refreshed->refreshToken ?? $this->refreshToken,
             $refreshed->scopes ?? $this->scopes,
             $refreshed->parameters,
+            $refreshed->proofKey ?? $this->proofKey,
         );
     }
 
     /**
-     * @return array{access_token: string, token_type: string, expires_at: int|null, refresh_token: string|null, scopes: list<string>|null, parameters: array<string, mixed>}
+     * @return array{access_token: string, token_type: string, expires_at: int|null, refresh_token: string|null, scopes: list<string>|null, parameters: array<string, mixed>, proof_key?: array<string, mixed>}
      */
     public function toArray(): array
     {
-        return [
+        $data = [
             'access_token' => $this->accessToken,
             'token_type' => $this->tokenType,
             'expires_at' => $this->expiresAt?->getTimestamp(),
@@ -139,6 +160,11 @@ final class TokenSet
             'scopes' => $this->scopes,
             'parameters' => $this->parameters,
         ];
+        if ($this->proofKey !== null) {
+            $data['proof_key'] = $this->proofKey->toArray();
+        }
+
+        return $data;
     }
 
     /**
@@ -154,6 +180,7 @@ final class TokenSet
         $refreshToken = $data['refresh_token'] ?? null;
         $scopes = $data['scopes'] ?? null;
         $parameters = $data['parameters'] ?? [];
+        $proofKey = $data['proof_key'] ?? null;
 
         if (
             !\is_string($accessToken) || !\is_string($tokenType)
@@ -161,6 +188,7 @@ final class TokenSet
             || ($refreshToken !== null && !\is_string($refreshToken))
             || ($scopes !== null && (!\is_array($scopes) || !array_is_list($scopes) || array_filter($scopes, is_string(...)) !== $scopes))
             || !\is_array($parameters)
+            || ($proofKey !== null && !\is_array($proofKey))
         ) {
             throw new InvalidArgumentException('The data is not a serialised token set.');
         }
@@ -173,7 +201,21 @@ final class TokenSet
             $refreshToken,
             $scopes,
             $parameters,
+            $proofKey === null ? null : self::proofKey($proofKey),
         );
+    }
+
+    /**
+     * @param array<array-key, mixed> $data
+     */
+    private static function proofKey(array $data): Jwk
+    {
+        try {
+            /** @var array<string, mixed> $data */
+            return Jwk::fromArray($data);
+        } catch (InvalidKeyException $e) {
+            throw new InvalidArgumentException('The data is not a serialised token set: the proof key is invalid.', 0, $e);
+        }
     }
 
     /**
@@ -189,6 +231,7 @@ final class TokenSet
             'expiresAt' => $this->expiresAt?->format(DATE_ATOM),
             'refreshToken' => $this->refreshToken === null ? null : '***',
             'scopes' => $this->scopes,
+            'proofKey' => $this->proofKey === null ? null : '***',
         ];
     }
 }

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Sritterkh\OAuth\Exception;
 
+use Psr\Http\Message\ResponseInterface;
+
 /**
  * The authorization server answered with an OAuth error response (RFC 6749, sections 4.1.2.1 and 5.2).
  *
@@ -11,6 +13,8 @@ namespace Sritterkh\OAuth\Exception;
  */
 abstract class ProtocolErrorException extends AbstractOAuthException
 {
+    private ?ResponseInterface $response = null;
+
     final public function __construct(
         public readonly string $error,
         public readonly ?string $errorDescription,
@@ -45,6 +49,24 @@ abstract class ProtocolErrorException extends AbstractOAuthException
             'invalid_client', 'unauthorized_client' => new InvalidClientException($error, $description, $uri, ErrorCode::InvalidClient, $endpoint),
             default => new OAuthErrorException($error, $description, $uri, ErrorCode::ProtocolError, $endpoint),
         };
+    }
+
+    /**
+     * The HTTP response with the error, if it came from a direct request (e.g. for its DPoP-Nonce header).
+     */
+    public function response(): ?ResponseInterface
+    {
+        return $this->response;
+    }
+
+    /**
+     * @internal set by the transport before the exception is thrown
+     */
+    public function withResponse(ResponseInterface $response): static
+    {
+        $this->response = $response;
+
+        return $this;
     }
 
     /**

@@ -82,7 +82,7 @@ final class OptionRatings
                 default => 45,
             } : 0,
             Setting::PkceMethods => \is_array($value) ? self::weakest($value, SecurityRanking::pkceMethod(...)) : 0,
-            Setting::TokenSigningAlgorithms, Setting::ClientAssertionSigningAlgorithms, Setting::RequestObjectSigningAlgorithms => \is_array($value)
+            Setting::TokenSigningAlgorithms, Setting::ClientAssertionSigningAlgorithms, Setting::RequestObjectSigningAlgorithms, Setting::DpopSigningAlgorithms => \is_array($value)
                 ? self::weakest($value, static fn(string $name): int => ($algorithm = SignatureAlgorithm::tryFrom($name)) === null ? 0 : SecurityRanking::signatureAlgorithm($algorithm))
                 : 0,
             Setting::ClientAuthenticationMethods => \is_array($value)

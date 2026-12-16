@@ -26,7 +26,8 @@ final class BearerError
     public static function fromResponse(ResponseInterface $response): ?self
     {
         foreach (WwwAuthenticate::fromResponse($response) as $challenge) {
-            if ($challenge->is('Bearer')) {
+            // RFC 9449, section 7.1: resource servers answer requests with DPoP-bound tokens with the "DPoP" scheme.
+            if ($challenge->is('Bearer') || $challenge->is('DPoP')) {
                 return new self($challenge->parameter('error'), $challenge->parameters);
             }
         }

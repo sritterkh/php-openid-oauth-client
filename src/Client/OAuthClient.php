@@ -15,6 +15,7 @@ use Sritterkh\OAuth\Http\Environment;
 use Sritterkh\OAuth\Introspection\TokenIntrospector;
 use Sritterkh\OAuth\Metadata\AuthorizationServerMetadata;
 use Sritterkh\OAuth\Metadata\MetadataResolver;
+use Sritterkh\OAuth\Resource\ResourceClient;
 use Sritterkh\OAuth\Revocation\TokenRevoker;
 
 /**
@@ -83,6 +84,14 @@ final class OAuthClient
     public function introspection(): TokenIntrospector
     {
         return new TokenIntrospector($this->context);
+    }
+
+    /**
+     * Requests to protected resources with bearer or DPoP-bound access tokens.
+     */
+    public function resources(): ResourceClient
+    {
+        return new ResourceClient($this->context);
     }
 
     public function bearer(): BearerTokenUsage

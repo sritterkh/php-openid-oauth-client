@@ -98,6 +98,14 @@ final class EffectivePolicy
         return self::signatureAlgorithms($this->list(Setting::RequestObjectSigningAlgorithms));
     }
 
+    /**
+     * @return list<SignatureAlgorithm> in order of preference
+     */
+    public function dpopSigningAlgorithms(): array
+    {
+        return self::signatureAlgorithms($this->list(Setting::DpopSigningAlgorithms));
+    }
+
     public function allowsClientAuthenticationMethod(ClientAuthenticationMethod $method): bool
     {
         return \in_array($method->value, $this->list(Setting::ClientAuthenticationMethods), true);
