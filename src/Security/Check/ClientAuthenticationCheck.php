@@ -19,6 +19,9 @@ use Sritterkh\OAuth\Security\SecurityCheck;
 use Sritterkh\OAuth\Security\SecurityRanking;
 use Sritterkh\OAuth\Security\SecurityRating;
 
+/**
+ * @internal not covered by the backward compatibility promise; used by the sritterkh packages
+ */
 final class ClientAuthenticationCheck implements SecurityCheck
 {
     public function assess(AssessmentSubject $subject): iterable

@@ -10,6 +10,9 @@ use Sritterkh\OAuth\Security\Finding;
 use Sritterkh\OAuth\Security\SecurityCheck;
 use Sritterkh\OAuth\Security\SecurityRating;
 
+/**
+ * @internal not covered by the backward compatibility promise; used by the sritterkh packages
+ */
 final class TransportCheck implements SecurityCheck
 {
     public function assess(AssessmentSubject $subject): iterable

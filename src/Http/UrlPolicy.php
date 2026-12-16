@@ -6,6 +6,8 @@ namespace Sritterkh\OAuth\Http;
 
 /**
  * Checks URLs against transport security requirements (RFC 9700, section 2.6 and RFC 8252, section 7.3).
+ *
+ * @internal not covered by the backward compatibility promise; used by the sritterkh packages
  */
 final class UrlPolicy
 {

@@ -8,6 +8,8 @@ use Psr\Http\Message\ResponseInterface;
 
 /**
  * A successful response whose body is a JSON object.
+ *
+ * @internal not covered by the backward compatibility promise; used by the sritterkh packages
  */
 final class JsonResponse
 {

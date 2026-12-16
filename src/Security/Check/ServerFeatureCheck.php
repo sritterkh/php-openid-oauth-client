@@ -11,6 +11,8 @@ use Sritterkh\OAuth\Security\SecurityRating;
 
 /**
  * Points out stronger mechanisms the server offers but the client does not use yet.
+ *
+ * @internal not covered by the backward compatibility promise; used by the sritterkh packages
  */
 final class ServerFeatureCheck implements SecurityCheck
 {

@@ -12,6 +12,8 @@ use Sritterkh\Jose\Jws\VerifiedJws;
 
 /**
  * Verifies a JWS with the keys of a provider and refreshes them once if the signing key is unknown (key rotation).
+ *
+ * @internal not covered by the backward compatibility promise; used by the sritterkh packages
  */
 final class KeySetVerifier
 {

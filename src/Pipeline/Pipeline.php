@@ -18,6 +18,8 @@ use Sritterkh\OAuth\Http\JsonResponse;
  *
  * Built-in contributors (PKCE, RFC 9207 issuer identification) run first, followed by extensions in the order in
  * which they were enabled. If pushed authorization requests were negotiated, the built-in PAR transport is used.
+ *
+ * @internal not covered by the backward compatibility promise; used by the sritterkh packages
  */
 final class Pipeline
 {

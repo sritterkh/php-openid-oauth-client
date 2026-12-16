@@ -15,6 +15,8 @@ use Sritterkh\OAuth\Security\SecurityRating;
 
 /**
  * PKCE, issuer identification, accepted algorithms and timing settings.
+ *
+ * @internal not covered by the backward compatibility promise; used by the sritterkh packages
  */
 final class ProtocolCheck implements SecurityCheck
 {

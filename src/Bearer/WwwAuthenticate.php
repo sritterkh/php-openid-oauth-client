@@ -9,6 +9,8 @@ use Psr\Http\Message\ResponseInterface;
 /**
  * Parser for WWW-Authenticate headers (RFC 9110, section 11.6.1), which may contain several challenges, each with
  * either a token68 or a comma-separated list of auth-params with token or quoted-string values.
+ *
+ * @internal not covered by the backward compatibility promise; used by the sritterkh packages
  */
 final class WwwAuthenticate
 {

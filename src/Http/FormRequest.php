@@ -8,6 +8,8 @@ namespace Sritterkh\OAuth\Http;
  * An immutable form-encoded POST request to an authorization server endpoint (token, revocation, introspection, ...).
  *
  * Client authentication methods and extensions add parameters and headers before it is sent.
+ *
+ * @internal not covered by the backward compatibility promise; used by the sritterkh packages
  */
 final class FormRequest
 {

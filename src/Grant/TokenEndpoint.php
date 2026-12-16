@@ -15,6 +15,8 @@ use Sritterkh\OAuth\Token\TokenSet;
 /**
  * Sends token requests: applies pipeline contributors and client authentication, validates the response.
  * Used by all grants; extensions implementing further grants can use it as well.
+ *
+ * @internal not covered by the backward compatibility promise; used by the sritterkh packages
  */
 final class TokenEndpoint
 {
