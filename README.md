@@ -40,9 +40,9 @@ provides routing, sessions and user management. OpenID Connect builds on this pa
 | RFC 9101 JWT-secured authorization requests | Extension `jar`: signed request objects by value, by reference or pushed (with PAR), algorithm negotiation |
 | RFC 7523 JWT client authentication | `private_key_jwt`, `client_secret_jwt` with algorithm negotiation |
 | RFC 9700 Security BCP | Baseline security profile, active by default |
+| FAPI 2.0 Security Profile | Profile `fapi2-security`: PAR, PKCE, RFC 9207, `private_key_jwt` or mTLS, DPoP or mTLS, PS256/ES256/EdDSA; tested with the OpenID Foundation suite |
 | — | Negotiation of the strongest common options, security scorer for configuration UIs |
 
-FAPI 2.0 follows in an upcoming release as security profile.
 
 ## Installation
 
@@ -215,12 +215,23 @@ stores securely itself, `plain:value` (keys: `inline:{json}`). Implement `KeyPro
 Profiles restrict what a client may be configured to do and what it accepts at runtime. They are checked when the
 configuration is built, when the server metadata is loaded, and when responses arrive.
 
-| Rule | `baseline` (default) | `oauth21` | `legacy` (explicit) |
-|---|---|---|---|
-| PKCE | required, S256 only | required, S256 only, server must advertise it | optional, `plain` allowed on request |
-| TLS for endpoints and redirect URIs | required (loopback excepted) | required | optional |
-| Algorithms for server-issued tokens | asymmetric only | asymmetric only | incl. HMAC |
-| Max. clock skew | 120 s | 120 s | 600 s |
+| Rule | `baseline` (default) | `oauth21` | `fapi2-security` | `legacy` (explicit) |
+|---|---|---|---|---|
+| PKCE | required, S256 only | required, S256 only, server must advertise it | as `oauth21` | optional, `plain` allowed on request |
+| TLS for endpoints and redirect URIs | required (loopback excepted) | required | required | optional |
+| Algorithms (tokens, assertions, request objects, DPoP) | asymmetric only | asymmetric only | PS256, ES256, EdDSA | incl. HMAC |
+| Client authentication | any | any | `private_key_jwt`, `tls_client_auth`, `self_signed_tls_client_auth` | any |
+| PAR / `iss` in authorization responses | when offered / when advertised | when offered / when advertised | required / required | when offered / when advertised |
+| Sender-constrained tokens | optional | optional | DPoP (not optional) or mTLS with certificate-bound tokens | optional |
+| Max. clock skew | 120 s | 120 s | 120 s | 600 s |
+
+The FAPI 2.0 client is tested against the FAPI 2.0 Security Profile RP plan of the OpenID Foundation conformance suite:
+
+```php
+$builder->profile(Profiles::fapi2Security())
+    ->clientAuthentication(new PrivateKeyJwt(KeyReference::file('/keys/client.json')))
+    ->enable(Dpop::create());
+```
 
 `baseline` (RFC 9700) is always active unless `legacy` is chosen. When profiles are combined, the strictest rule wins;
 contradictions are reported. Settings can be tightened per client:

@@ -16,7 +16,7 @@ final class ProfileRegistry
 
     public function __construct(SecurityProfile ...$additionalProfiles)
     {
-        foreach ([new BaselineProfile(), new OAuth21Profile(), new LegacyProfile(), ...$additionalProfiles] as $profile) {
+        foreach ([new BaselineProfile(), new OAuth21Profile(), new Fapi2SecurityProfile(), new LegacyProfile(), ...$additionalProfiles] as $profile) {
             $this->profiles[$profile->name()] = $profile;
         }
     }

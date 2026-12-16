@@ -8,6 +8,9 @@ All notable changes to `sritterkh/oauth-client` are documented in this file. The
 
 ### Added
 
+- FAPI 2.0 Security Profile `fapi2-security` (`Profiles::fapi2Security()`): PAR, RFC 9207, PKCE, asymmetric client
+  authentication, sender-constrained tokens (`TokensMustBeSenderConstrained`), PS256/ES256/EdDSA only. Passes the
+  FAPI 2.0 Security Profile RP plan of the OpenID Foundation conformance suite.
 - Mutual TLS (RFC 8705) as extension `mtls` with an HTTP client presenting the certificate: `TlsClientAuthentication`
   for `tls_client_auth` and `self_signed_tls_client_auth`, `mtls_endpoint_aliases` applied automatically
   (`AuthorizationServerMetadata::withMtlsEndpointAliases()`), certificate-bound tokens in the security scorer,

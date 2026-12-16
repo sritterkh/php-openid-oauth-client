@@ -50,7 +50,8 @@ final class OptionRatings
      */
     public static function profiles(): array
     {
-        return self::rate(['oauth21', 'baseline', 'legacy'], static fn(string $profile): array => [$profile, match ($profile) {
+        return self::rate(['fapi2-security', 'oauth21', 'baseline', 'legacy'], static fn(string $profile): array => [$profile, match ($profile) {
+            'fapi2-security' => 100,
             'oauth21' => 95,
             'baseline' => 90,
             default => 35,

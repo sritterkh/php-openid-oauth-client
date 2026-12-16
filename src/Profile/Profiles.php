@@ -21,6 +21,11 @@ final class Profiles
         return new OAuth21Profile();
     }
 
+    public static function fapi2Security(): SecurityProfile
+    {
+        return new Fapi2SecurityProfile();
+    }
+
     public static function legacy(): SecurityProfile
     {
         return new LegacyProfile();

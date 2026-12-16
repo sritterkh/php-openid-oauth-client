@@ -29,7 +29,7 @@ final class OptionRatingsTest extends TestCase
         self::assertSame(SecurityRating::Weak, $algorithms['HS256']['rating']);
 
         self::assertSame(SecurityRating::Weak, OptionRatings::pkceMethods()['plain']['rating']);
-        self::assertSame(['oauth21', 'baseline', 'legacy'], array_keys(OptionRatings::profiles()));
+        self::assertSame(['fapi2-security', 'oauth21', 'baseline', 'legacy'], array_keys(OptionRatings::profiles()));
         self::assertSame(SecurityRating::Weak, OptionRatings::profiles()['legacy']['rating']);
     }
 

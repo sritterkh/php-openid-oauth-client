@@ -74,7 +74,7 @@ final class RuleAndRegistryTest extends TestCase
     {
         $registry = new ProfileRegistry();
 
-        self::assertSame(['baseline', 'oauth21', 'legacy'], $registry->names());
+        self::assertSame(['baseline', 'oauth21', 'fapi2-security', 'legacy'], $registry->names());
         self::assertSame('oauth21', $registry->get('oauth21')->name());
     }
 
@@ -92,7 +92,7 @@ final class RuleAndRegistryTest extends TestCase
     public function unknownProfilesAreConfigurationErrors(): void
     {
         $this->expectException(ConfigurationException::class);
-        $this->expectExceptionMessage('Known profiles: baseline, oauth21, legacy');
+        $this->expectExceptionMessage('Known profiles: baseline, oauth21, fapi2-security, legacy');
 
         new ProfileRegistry()->get('fapi1');
     }
