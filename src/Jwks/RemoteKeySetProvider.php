@@ -14,7 +14,9 @@ use Sritterkh\OAuth\Http\Transport;
  * Fetches a JWK Set from a URL and caches it (PSR-16).
  *
  * Refreshes are rate-limited: tokens with made-up key IDs must not make the client hammer the server, so a refresh
- * within {@see $minimumRefreshInterval} seconds of the previous fetch returns the cached keys.
+ * within {@see $minimumRefreshInterval} seconds of the previous refresh returns the cached keys. A regular load does
+ * not start that interval: a provider that rotates its keys right after the client loaded them (OpenID Connect Core
+ * 1.0, section 10.1.1) is followed at once, and made-up key IDs still cause at most one request per interval.
  */
 final class RemoteKeySetProvider implements KeySetProvider
 {
@@ -52,14 +54,15 @@ final class RemoteKeySetProvider implements KeySetProvider
     {
         $cached = $this->environment->cache->get($this->cacheKey());
         $fetchedAt = \is_array($cached) && \is_int($cached['fetched_at'] ?? null) ? $cached['fetched_at'] : null;
-        if ($fetchedAt !== null && $this->environment->clock->now()->getTimestamp() - $fetchedAt < $this->minimumRefreshInterval) {
+        $wasRefresh = \is_array($cached) && ($cached['refresh'] ?? false) === true;
+        if ($wasRefresh && $fetchedAt !== null && $this->environment->clock->now()->getTimestamp() - $fetchedAt < $this->minimumRefreshInterval) {
             return $this->keys();
         }
 
-        return $this->fetch();
+        return $this->fetch(refresh: true);
     }
 
-    private function fetch(): JwkSet
+    private function fetch(bool $refresh = false): JwkSet
     {
         $response = new Transport($this->environment)->getJson($this->uri, 'JWKS endpoint');
 
@@ -72,6 +75,7 @@ final class RemoteKeySetProvider implements KeySetProvider
         $this->environment->cache->set($this->cacheKey(), [
             'set' => $response->data,
             'fetched_at' => $this->environment->clock->now()->getTimestamp(),
+            'refresh' => $refresh,
         ], $this->cacheTtl);
 
         return $this->keys = $keys;

@@ -51,16 +51,35 @@ final class RemoteKeySetProviderTest extends TestCase
     #[Test]
     public function refreshesAreRateLimited(): void
     {
-        $this->test->http->queueResponse(200, ['keys' => []])->queueResponse(200, ['keys' => []]);
+        $this->test->http->queueResponse(200, ['keys' => []])->queueResponse(200, ['keys' => []])->queueResponse(200, ['keys' => []]);
         $provider = new RemoteKeySetProvider(self::URI, $this->test->environment, minimumRefreshInterval: 60);
         $provider->keys();
 
         $provider->refresh();
-        self::assertCount(1, $this->test->http->requests, 'a refresh right after a fetch is suppressed');
+        self::assertCount(2, $this->test->http->requests, 'the first refresh after a load fetches: the keys may just have been rotated');
+
+        $provider->refresh();
+        $provider->refresh();
+        self::assertCount(2, $this->test->http->requests, 'further refreshes within the interval are suppressed');
 
         $this->test->clock->advance('+61 seconds');
         $provider->refresh();
-        self::assertCount(2, $this->test->http->requests);
+        self::assertCount(3, $this->test->http->requests);
+    }
+
+    #[Test]
+    public function aRotationRightAfterTheLoadIsFollowedWithTheDefaultInterval(): void
+    {
+        $old = new WebTokenKeyGenerator()->generateSigningKey(SignatureAlgorithm::ES256, 'old');
+        $new = new WebTokenKeyGenerator()->generateSigningKey(SignatureAlgorithm::ES256, 'new');
+        $this->test->http->queueResponse(200, new JwkSet($old)->toPublic()->toArray())->queueResponse(200, new JwkSet($new)->toPublic()->toArray());
+        $verifier = new KeySetVerifier(new WebTokenJwsVerifier(), new RemoteKeySetProvider(self::URI, $this->test->environment));
+        $verifier->verify(new WebTokenJwsSigner()->sign('{}', $old, SignatureAlgorithm::ES256), [SignatureAlgorithm::ES256]);
+
+        $verified = new KeySetVerifier(new WebTokenJwsVerifier(), new RemoteKeySetProvider(self::URI, $this->test->environment))
+            ->verify(new WebTokenJwsSigner()->sign('{}', $new, SignatureAlgorithm::ES256), [SignatureAlgorithm::ES256]);
+
+        self::assertSame('new', $verified->key->keyId());
     }
 
     #[Test]

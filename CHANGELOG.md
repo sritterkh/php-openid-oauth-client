@@ -6,6 +6,12 @@ All notable changes to `sritterkh/oauth-client` are documented in this file. The
 
 ## [Unreleased]
 
+### Fixed
+
+- A JWK Set refresh right after the regular load is no longer suppressed: a provider that rotates its signing keys
+  just after the client loaded them is followed at once. Only refreshes start the rate-limit interval, so made-up key
+  IDs still cause at most one request per interval. Found with the OpenID Foundation conformance suite.
+
 ### Added
 
 - Dynamic client registration (RFC 7591) with initial access tokens; authorization response parameters in
