@@ -39,6 +39,7 @@ final class ServerFeatureCheck implements SecurityCheck
                 'Access tokens are bearer tokens: whoever obtains them can use them.',
                 $supported ? 'The server supports sender-constrained tokens: enable DPoP or mTLS.' : 'Use sender-constrained tokens (DPoP or mTLS) when the server supports them.',
                 'RFC 9700, section 2.2',
+                recommendationKey: $supported ? 'tokens.bearer.supported' : 'tokens.bearer.unsupported',
             );
         }
 

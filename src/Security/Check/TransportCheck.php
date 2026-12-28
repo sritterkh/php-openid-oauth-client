@@ -32,7 +32,7 @@ final class TransportCheck implements SecurityCheck
             foreach ($list as $url) {
                 if (!UrlPolicy::isSecure($url, true)) {
                     $insecure = true;
-                    yield new Finding('transport.plain_http', SecurityRating::Insecure, $where, \sprintf('"%s" does not use TLS.', $url), 'Use https for all endpoints and redirect URIs.', 'RFC 9700, section 2.6');
+                    yield new Finding('transport.plain_http', SecurityRating::Insecure, $where, \sprintf('"%s" does not use TLS.', $url), 'Use https for all endpoints and redirect URIs.', 'RFC 9700, section 2.6', [$url]);
                 } elseif (str_starts_with(strtolower($url), 'http:')) {
                     $loopback = true;
                 }

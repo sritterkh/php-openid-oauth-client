@@ -202,7 +202,7 @@ final class SecurityScorerTest extends TestCase
             'score' => 85,
             'rating' => 'good',
             'grade' => 'B',
-            'findings' => [['id' => 'custom.check', 'rating' => 'weak', 'subject' => 'custom', 'message' => 'Custom finding.', 'recommendation' => 'Fix it.', 'reference' => 'Internal policy 7']],
+            'findings' => [['id' => 'custom.check', 'rating' => 'weak', 'subject' => 'custom', 'message' => 'Custom finding.', 'recommendation' => 'Fix it.', 'reference' => 'Internal policy 7', 'parameters' => [], 'message_key' => 'custom.check', 'recommendation_key' => 'custom.check']],
         ], $onlyCustom->assessConfiguration(TestClients::configuration())->toArray());
     }
 

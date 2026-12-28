@@ -74,7 +74,7 @@ final class SecurityScorer
             $report = $this->assess(new AssessmentSubject($context->configuration, null, null, $context->environment->keys));
 
             return new SecurityReport([
-                new Finding('server.unusable', SecurityRating::Insecure, 'server', 'The authorization server cannot be used: ' . $e->getMessage(), 'Check the issuer and the server configuration.'),
+                new Finding('server.unusable', SecurityRating::Insecure, 'server', 'The authorization server cannot be used: ' . $e->getMessage(), 'Check the issuer and the server configuration.', parameters: [$e->getMessage()]),
                 ...$report->findings,
             ]);
         }

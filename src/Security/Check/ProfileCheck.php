@@ -27,7 +27,7 @@ final class ProfileCheck implements SecurityCheck
         }
 
         yield \in_array(OAuth21Profile::NAME, $profiles, true) || \count($profiles) > 1
-            ? new Finding('profile.strict', SecurityRating::Excellent, 'profiles', \sprintf('Strict security profiles are active (%s).', implode(', ', $profiles)))
+            ? new Finding('profile.strict', SecurityRating::Excellent, 'profiles', \sprintf('Strict security profiles are active (%s).', implode(', ', $profiles)), parameters: [implode(', ', $profiles)])
             : new Finding('profile.baseline', SecurityRating::Good, 'profiles', 'The baseline profile (OAuth 2.0 Security Best Current Practice) is active.', 'Consider the OAuth 2.1 profile or a stricter one such as FAPI 2.0 for sensitive applications.', 'RFC 9700');
     }
 }

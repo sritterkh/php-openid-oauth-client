@@ -43,6 +43,9 @@ final class ClientAuthenticationCheck implements SecurityCheck
                 default => 'Use private_key_jwt: no shared secret has to be stored or transmitted.',
             },
             'RFC 9700, section 2.5',
+            [$method->value],
+            'client_authentication',
+            $method === ClientAuthenticationMethod::None ? 'client_authentication.none' : 'client_authentication.shared_secret',
         );
 
         // For client_secret_jwt, HMAC is inherent to the method and already reflected in its rating.
@@ -53,6 +56,8 @@ final class ClientAuthenticationCheck implements SecurityCheck
                 SecurityRating::fromScore(SecurityRanking::signatureAlgorithm($algorithm)),
                 'client.authentication.algorithm',
                 \sprintf('Client assertions are signed with %s.', $algorithm->value),
+                parameters: [$algorithm->value],
+                messageKey: 'client_assertion_algorithm',
             );
         }
 
@@ -77,7 +82,7 @@ final class ClientAuthenticationCheck implements SecurityCheck
             if ($secret instanceof SecretReference && \in_array($method, [ClientAuthenticationMethod::ClientSecretBasic, ClientAuthenticationMethod::ClientSecretPost, ClientAuthenticationMethod::ClientSecretJwt], true)) {
                 $length = \strlen($subject->keys->secret($secret));
                 if ($length < 32) {
-                    yield new Finding('client_secret.short', SecurityRating::Weak, 'client.authentication.secret', \sprintf('The client secret has only %d bytes.', $length), 'Use a randomly generated secret of at least 32 bytes.', 'RFC 7518, section 3.2');
+                    yield new Finding('client_secret.short', SecurityRating::Weak, 'client.authentication.secret', \sprintf('The client secret has only %d bytes.', $length), 'Use a randomly generated secret of at least 32 bytes.', 'RFC 7518, section 3.2', [(string) $length]);
                 }
             }
 
@@ -88,12 +93,12 @@ final class ClientAuthenticationCheck implements SecurityCheck
             if ($key instanceof KeyReference && $method === ClientAuthenticationMethod::PrivateKeyJwt) {
                 foreach ($subject->keys->keys($key) as $jwk) {
                     if ($jwk->isPrivate() && $jwk->type->value === 'RSA' && $jwk->size() < 3072) {
-                        yield new Finding('client_key.rsa_2048', SecurityRating::Good, 'client.authentication.key', \sprintf('The client key is an RSA key with %d bits.', $jwk->size()), 'RSA keys of at least 3072 bits or elliptic curve keys are recommended beyond 2030.', 'NIST SP 800-57 Part 1');
+                        yield new Finding('client_key.rsa_2048', SecurityRating::Good, 'client.authentication.key', \sprintf('The client key is an RSA key with %d bits.', $jwk->size()), 'RSA keys of at least 3072 bits or elliptic curve keys are recommended beyond 2030.', 'NIST SP 800-57 Part 1', [(string) $jwk->size()]);
                     }
                 }
             }
         } catch (ConfigurationException $e) {
-            yield new Finding('client_credentials.unresolvable', SecurityRating::Insecure, 'client.authentication', 'The client credentials cannot be resolved: ' . $e->getMessage(), 'Check the key and secret references.');
+            yield new Finding('client_credentials.unresolvable', SecurityRating::Insecure, 'client.authentication', 'The client credentials cannot be resolved: ' . $e->getMessage(), 'Check the key and secret references.', parameters: [$e->getMessage()]);
         }
     }
 }

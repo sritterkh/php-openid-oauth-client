@@ -27,7 +27,7 @@ final class ProtocolCheck implements SecurityCheck
         $pkce = $subject->negotiated !== null ? $subject->negotiated->pkceMethod : ($policy->pkceMethods()[0] ?? null);
         yield $pkce === null
             ? new Finding('pkce.disabled', SecurityRating::Insecure, 'settings.pkce_methods', 'PKCE is not used: authorization codes can be injected or stolen.', 'Use an authorization server supporting PKCE with S256.', 'RFC 9700, section 2.1.1')
-            : new Finding('pkce.' . $pkce, SecurityRating::fromScore(SecurityRanking::pkceMethod($pkce)), 'settings.pkce_methods', \sprintf('PKCE is used with %s.', $pkce), $pkce === 'S256' ? null : 'Use S256; "plain" does not protect against interception.', 'RFC 7636');
+            : new Finding('pkce.' . $pkce, SecurityRating::fromScore(SecurityRanking::pkceMethod($pkce)), 'settings.pkce_methods', \sprintf('PKCE is used with %s.', $pkce), $pkce === 'S256' ? null : 'Use S256; "plain" does not protect against interception.', 'RFC 7636', [$pkce], 'pkce.used');
 
         $issuerRequired = $subject->negotiated !== null ? $subject->negotiated->issuerParameterRequired : $policy->requireIssuerParameter();
         yield $issuerRequired
@@ -49,6 +49,8 @@ final class ProtocolCheck implements SecurityCheck
                 \sprintf('Tokens signed with %s are accepted.', $weakest->value),
                 $rating === SecurityRating::Excellent ? null : 'Restrict the accepted algorithms to PS256, ES256 or EdDSA if the server supports them.',
                 'RFC 8725, section 3.1',
+                [$weakest->value],
+                'token_signing_algorithms.weakest',
             );
         }
 
@@ -56,7 +58,7 @@ final class ProtocolCheck implements SecurityCheck
             $value = $policy->integer($setting);
             $rating = OptionRatings::setting($setting, $value);
             if ($rating !== SecurityRating::Excellent && $rating !== SecurityRating::Good) {
-                yield new Finding('setting.' . $setting->value, $rating, 'settings.' . $setting->value, \sprintf('The setting "%s" is %d seconds.', $setting->value, $value), 'Reduce the value to limit the window for replay and stale transactions.');
+                yield new Finding('setting.' . $setting->value, $rating, 'settings.' . $setting->value, \sprintf('The setting "%s" is %d seconds.', $setting->value, $value), 'Reduce the value to limit the window for replay and stale transactions.', null, [$setting->value, (string) $value], 'setting');
             }
         }
     }

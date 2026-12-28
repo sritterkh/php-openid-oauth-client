@@ -8,6 +8,8 @@ All notable changes to `sritterkh/oauth-client` are documented in this file. The
 
 ### Added
 
+- `Finding::messageKey()`, `Finding::recommendationKey()` and `Finding::$parameters`: stable translation keys of the
+  assessment texts and the values inserted into them, so user interfaces can show findings in their language.
 - FAPI 2.0 Security Profile `fapi2-security` (`Profiles::fapi2Security()`): PAR, RFC 9207, PKCE, asymmetric client
   authentication, sender-constrained tokens (`TokensMustBeSenderConstrained`), PS256/ES256/EdDSA only. Passes the
   FAPI 2.0 Security Profile RP plan of the OpenID Foundation conformance suite.
