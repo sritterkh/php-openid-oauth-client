@@ -2,20 +2,20 @@
 
 **A standards-compliant, secure-by-default OAuth 2.x client for PHP — framework-agnostic and profile-driven.**
 
-[![CI](https://github.com/sritterkh/php-oauth-oidc/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sritterkh/php-oauth-oidc/actions/workflows/ci.yml)
-[![Coverage](https://codecov.io/gh/sritterkh/php-oauth-oidc/graph/badge.svg?flag=oauth-client)](https://codecov.io/gh/sritterkh/php-oauth-oidc?flags[0]=oauth-client)
-[![PHPStan](https://img.shields.io/badge/PHPStan-level%20max-brightgreen.svg)](https://github.com/sritterkh/php-oauth-oidc/blob/main/phpstan.neon.dist)
+[![CI](https://github.com/sritterkh/php-openid/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sritterkh/php-openid/actions/workflows/ci.yml)
+[![Coverage](https://codecov.io/gh/sritterkh/php-openid/graph/badge.svg?flag=oauth-client)](https://codecov.io/gh/sritterkh/php-openid?flags[0]=oauth-client)
+[![PHPStan](https://img.shields.io/badge/PHPStan-level%20max-brightgreen.svg)](https://github.com/sritterkh/php-openid/blob/main/phpstan.neon.dist)
 [![Packagist Version](https://img.shields.io/packagist/v/sritterkh/oauth-client.svg)](https://packagist.org/packages/sritterkh/oauth-client)
 [![Downloads](https://img.shields.io/packagist/dt/sritterkh/oauth-client.svg)](https://packagist.org/packages/sritterkh/oauth-client)
 [![PHP](https://img.shields.io/packagist/dependency-v/sritterkh/oauth-client/php.svg)](https://packagist.org/packages/sritterkh/oauth-client)
 [![License](https://img.shields.io/packagist/l/sritterkh/oauth-client.svg)](LICENSE)
 
-Part of [php-oauth-oidc](https://github.com/sritterkh/php-oauth-oidc). The library implements the protocol; your framework
+Part of [php-openid](https://github.com/sritterkh/php-openid). The library implements the protocol; your framework
 provides routing, sessions and user management. OpenID Connect builds on this package in `sritterkh/openid-connect`.
 
 > [!NOTE]
-> This is a read-only split of the php-oauth-oidc monorepository. Please open issues and pull requests
-> [there](https://github.com/sritterkh/php-oauth-oidc).
+> This is a read-only split of the php-openid monorepository. Please open issues and pull requests
+> [there](https://github.com/sritterkh/php-openid).
 
 ## Features
 
