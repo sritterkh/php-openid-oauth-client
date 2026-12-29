@@ -1,6 +1,6 @@
 # sritterkh/oauth-client
 
-**A standards-compliant, secure-by-default OAuth 2.x client for PHP — framework-agnostic and profile-driven.**
+OAuth 2.x client for PHP with security profiles and server negotiation.
 
 [![CI](https://github.com/sritterkh/php-openid/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sritterkh/php-openid/actions/workflows/ci.yml)
 [![Coverage](https://codecov.io/gh/sritterkh/php-openid/graph/badge.svg?flag=oauth-client)](https://codecov.io/gh/sritterkh/php-openid?flags[0]=oauth-client)
@@ -10,8 +10,9 @@
 [![PHP](https://img.shields.io/packagist/dependency-v/sritterkh/oauth-client/php.svg)](https://packagist.org/packages/sritterkh/oauth-client)
 [![License](https://img.shields.io/packagist/l/sritterkh/oauth-client.svg)](LICENSE)
 
-Part of [php-openid](https://github.com/sritterkh/php-openid). The library implements the protocol; your framework
-provides routing, sessions and user management. OpenID Connect builds on this package in `sritterkh/openid-connect`.
+Part of [php-openid](https://github.com/sritterkh/php-openid). This library handles the protocol, while routing,
+sessions and user management stay in your framework. The OpenID Connect relying party in `sritterkh/openid-connect` is
+built on top of it.
 
 > [!NOTE]
 > This is a read-only split of the php-openid monorepository. Please open issues and pull requests
@@ -41,7 +42,7 @@ provides routing, sessions and user management. OpenID Connect builds on this pa
 | RFC 7523 JWT client authentication | `private_key_jwt`, `client_secret_jwt` with algorithm negotiation |
 | RFC 9700 Security BCP | Baseline security profile, active by default |
 | FAPI 2.0 Security Profile | Profile `fapi2-security`: PAR, PKCE, RFC 9207, `private_key_jwt` or mTLS, DPoP or mTLS, PS256/ES256/EdDSA; tested with the OpenID Foundation suite |
-| — | Negotiation of the strongest common options, security scorer for configuration UIs |
+| – | Negotiation of the strongest common options, security scorer for configuration UIs |
 
 
 ## Installation
@@ -50,7 +51,7 @@ provides routing, sessions and user management. OpenID Connect builds on this pa
 composer require sritterkh/oauth-client sritterkh/jose-web-token
 ```
 
-You also need a PSR-18 HTTP client, PSR-17 factories and a PSR-16 cache — use what your framework provides, e.g.
+You also need a PSR-18 HTTP client, PSR-17 factories and a PSR-16 cache. Use whatever your framework already has, e.g.
 `symfony/http-client` and `nyholm/psr7`.
 
 ## Quick start
@@ -168,9 +169,9 @@ if ($challenge?->isInsufficientUserAuthentication()) {
 
 ## Transactions
 
-Between redirect and callback, the `AuthorizationTransaction` (state, PKCE verifier, issuer, …) must be kept
-**bound to the user agent** — never in a store shared by all users, as that would defeat the CSRF protection of
-`state`. Options:
+Between redirect and callback, the `AuthorizationTransaction` (state, PKCE verifier, issuer, …) has to stay bound to
+the user agent. Don't put it in a store shared by all users; that would defeat the CSRF protection of `state`. Ways to
+keep it:
 
 - `ArrayTransactionStore` working on a session array: `new ArrayTransactionStore($_SESSION)`
 - your own `TransactionStore` implementation on top of the framework session
@@ -207,8 +208,8 @@ $configuration = ClientConfiguration::fromArray('frontend', [
 
 Instead of `issuer`, a `metadata` object with the complete server metadata can be given for servers without discovery.
 
-**Secrets and keys** are references, never values: `env://VARIABLE`, `file:///path` and, for secrets the framework
-stores securely itself, `plain:value` (keys: `inline:{json}`). Implement `KeyProvider` to connect a vault.
+Secrets and keys are given as references, not as values: `env://VARIABLE`, `file:///path` and, for secrets the
+framework already stores securely, `plain:value` (keys: `inline:{json}`). To connect a vault, implement `KeyProvider`.
 
 ## Security profiles
 
@@ -279,9 +280,9 @@ a machine-readable description, e.g. to disable forbidden options in admin inter
 
 ## Negotiation and security assessment
 
-After discovery, the client chooses the strongest options that configuration, profiles, credentials and server all
-support — client authentication method, client assertion algorithm, PKCE method, issuer identification and pushed
-authorization requests:
+After discovery, the client picks the strongest options supported by the configuration, the profiles, the credentials
+and the server. This covers the client authentication method, the client assertion algorithm, the PKCE method, issuer
+identification and pushed authorization requests:
 
 ```php
 use Sritterkh\OAuth\ClientAuth\AutomaticClientAuthentication;
@@ -295,8 +296,8 @@ $builder->clientAuthentication(new AutomaticClientAuthentication(
 $client->context->negotiated()->describe(); // what was chosen
 ```
 
-The `SecurityScorer` rates a configuration — before saving, or including server and negotiation — and guides
-administrators with findings and recommendations:
+The `SecurityScorer` rates a configuration, either before it is saved or together with the server metadata and the
+negotiated options. Its findings come with recommendations for administrators:
 
 ```php
 use Sritterkh\OAuth\Security\{OptionRatings, SecurityScorer};
@@ -319,7 +320,7 @@ Every exception implements `Sritterkh\OAuth\Exception\OAuthException`:
 
 | Method | Purpose |
 |---|---|
-| `errorCode()` | Stable `ErrorCode` enum, e.g. `protocol.access_denied` — use it as translation key |
+| `errorCode()` | Stable `ErrorCode` enum, e.g. `protocol.access_denied`; use it as translation key |
 | `isUserFacing()` | Whether the user can act on it (denied consent, expired login session) |
 | `publicMessage()` | A message that is safe to display |
 | `context()` | Details for logging; never contains tokens, codes or secrets |
@@ -331,8 +332,8 @@ Main types: `ConfigurationException`, `ProfileViolationException`, `ProviderInco
 
 ## Sender-constrained tokens with DPoP
 
-Bearer tokens can be used by whoever obtains them. With the `dpop` extension, access and refresh tokens are bound to a
-key of the client (RFC 9449); without the private key, a stolen token is useless.
+Anyone who gets hold of a bearer token can use it. The `dpop` extension binds access and refresh tokens to a key of the
+client (RFC 9449), so a stolen token doesn't work without the private key.
 
 ```php
 use Sritterkh\OAuth\Dpop\Dpop;
@@ -356,7 +357,7 @@ Protected resources are called through the resource client, which adds `Authoriz
 $response = $oauth->resources()->send($requestFactory->createRequest('GET', 'https://api.example.com/orders'), $tokens);
 ```
 
-It sends bearer tokens just as well, so applications can use it regardless of the token type.
+Bearer tokens go through the same client, so applications don't need to care about the token type.
 
 ## Mutual TLS
 
@@ -388,7 +389,7 @@ $builder->enable(Mtls::withClient($client))
 ## JWT-secured authorization requests (JAR)
 
 With the `jar` extension, the authorization request parameters travel in a request object signed by the client
-(RFC 9101): nobody can read or change them in the browser unnoticed, and the server knows they come from the client.
+(RFC 9101). Nobody can read or change them in the browser unnoticed, and the server knows they come from the client.
 
 ```php
 use Sritterkh\OAuth\Jar\Jar;
