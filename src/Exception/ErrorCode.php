@@ -27,6 +27,7 @@ enum ErrorCode: string
     case InvalidIdToken = 'security.invalid_id_token';
     case InvalidUserInfo = 'security.invalid_userinfo';
     case InvalidLogoutToken = 'security.invalid_logout_token';
+    case InvalidAccessToken = 'security.invalid_access_token';
     case AuthenticationRequirementNotMet = 'security.authentication_requirement_not_met';
 
     case TransactionNotFound = 'transaction.not_found';
