@@ -1,6 +1,7 @@
 # sritterkh/oauth-client
 
-OAuth 2.x client for PHP with security profiles and server negotiation.
+The OAuth 2.x client for PHP: every grant, PAR, JAR, DPoP, mutual TLS and rich authorization requests, with security
+profiles (OAuth 2.1, FAPI 2.0) and negotiation of the strongest options a server supports.
 
 [![CI](https://github.com/sritterkh/php-openid/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sritterkh/php-openid/actions/workflows/ci.yml)
 [![Coverage](https://codecov.io/gh/sritterkh/php-openid/graph/badge.svg?flag=oauth-client)](https://codecov.io/gh/sritterkh/php-openid?flags[0]=oauth-client)
@@ -52,7 +53,9 @@ composer require sritterkh/oauth-client sritterkh/jose-web-token
 ```
 
 You also need a PSR-18 HTTP client, PSR-17 factories and a PSR-16 cache. Use whatever your framework already has, e.g.
-`symfony/http-client` and `nyholm/psr7`.
+`symfony/http-client`, `nyholm/psr7` and `symfony/cache`. The
+[installation guide](https://sritterkh.github.io/php-openid/installation/) explains what each service is used for and
+shows complete setups for Symfony HttpClient, Guzzle and the common frameworks.
 
 ## Quick start
 
