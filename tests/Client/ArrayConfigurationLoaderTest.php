@@ -83,6 +83,9 @@ final class ArrayConfigurationLoaderTest extends TestCase
     {
         yield 'default' => [[], ClientAuthenticationMethod::None];
         yield 'none' => [['method' => 'none'], ClientAuthenticationMethod::None];
+        yield 'no method and no credentials' => [[], ClientAuthenticationMethod::None];
+        yield 'no method with secret' => [['secret' => 'env://S'], ClientAuthenticationMethod::ClientSecretJwt];
+        yield 'no method with key' => [['key' => 'env://K'], ClientAuthenticationMethod::PrivateKeyJwt];
         yield 'auto without credentials' => [['method' => 'auto'], ClientAuthenticationMethod::None];
         yield 'auto with key and secret' => [['method' => 'auto', 'secret' => 'env://S', 'key' => 'env://K'], ClientAuthenticationMethod::PrivateKeyJwt];
         yield 'auto with secret' => [['method' => 'auto', 'secret' => 'env://S'], ClientAuthenticationMethod::ClientSecretJwt];

@@ -119,7 +119,8 @@ final class ArrayConfigurationLoader
     private static function authentication(array $config, string $name): ClientAuthentication
     {
         self::assertKnownKeys($config, self::AUTHENTICATION_KEYS, $name, 'client.authentication');
-        $method = self::string($config, 'method', $name) ?? 'none';
+        // without a method, given credentials are used: the strongest method they allow is negotiated
+        $method = self::string($config, 'method', $name) ?? (isset($config['secret']) || isset($config['key']) ? 'auto' : 'none');
         $algorithmName = self::string($config, 'algorithm', $name);
         $algorithm = $algorithmName === null ? null : (SignatureAlgorithm::tryFrom($algorithmName)
             ?? throw ConfigurationException::invalid(\sprintf('The algorithm "%s" is not supported.', $algorithmName)));
