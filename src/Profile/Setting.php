@@ -68,7 +68,7 @@ enum Setting: string
     public function universe(): array
     {
         return match ($this) {
-            self::TokenSigningAlgorithms, self::ClientAssertionSigningAlgorithms, self::RequestObjectSigningAlgorithms => array_map(
+            self::TokenSigningAlgorithms, self::ClientAssertionSigningAlgorithms, self::RequestObjectSigningAlgorithms => \array_map(
                 static fn(SignatureAlgorithm $algorithm): string => $algorithm->value,
                 [
                     SignatureAlgorithm::PS256, SignatureAlgorithm::ES256, SignatureAlgorithm::EdDSA, SignatureAlgorithm::Ed25519,
@@ -78,7 +78,7 @@ enum Setting: string
                 ],
             ),
             // Asymmetric only (RFC 9449, section 4.2); compact and fast algorithms first.
-            self::DpopSigningAlgorithms => array_map(
+            self::DpopSigningAlgorithms => \array_map(
                 static fn(SignatureAlgorithm $algorithm): string => $algorithm->value,
                 [
                     SignatureAlgorithm::ES256, SignatureAlgorithm::EdDSA, SignatureAlgorithm::Ed25519, SignatureAlgorithm::ES384,
@@ -86,7 +86,7 @@ enum Setting: string
                     SignatureAlgorithm::RS256, SignatureAlgorithm::RS384, SignatureAlgorithm::RS512,
                 ],
             ),
-            self::ClientAuthenticationMethods => array_map(
+            self::ClientAuthenticationMethods => \array_map(
                 static fn(ClientAuthenticationMethod $method): string => $method->value,
                 ClientAuthenticationMethod::cases(),
             ),

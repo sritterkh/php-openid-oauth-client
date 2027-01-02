@@ -118,8 +118,8 @@ final class MtlsTest extends TestCase
     public function certificateBoundTokensAreRated(): void
     {
         $bound = new SecurityScorer()->assessClient($this->context(new TlsClientAuthentication()));
-        self::assertSame(['tokens.mtls'], array_map(static fn(Finding $f): string => $f->id, $bound->findingsFor('extensions.mtls')));
-        self::assertNotContains('tokens.bearer', array_map(static fn(Finding $f): string => $f->id, $bound->findings), 'no bearer token warning');
+        self::assertSame(['tokens.mtls'], \array_map(static fn(Finding $f): string => $f->id, $bound->findingsFor('extensions.mtls')));
+        self::assertNotContains('tokens.bearer', \array_map(static fn(Finding $f): string => $f->id, $bound->findings), 'no bearer token warning');
 
         $unbound = new SecurityScorer()->assessClient($this->context(new TlsClientAuthentication(), metadata: ['tls_client_certificate_bound_access_tokens' => false]));
         self::assertSame('tokens.mtls_unbound', $unbound->findingsFor('extensions.mtls')[0]->id ?? null);

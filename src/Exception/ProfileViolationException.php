@@ -18,7 +18,7 @@ final class ProfileViolationException extends AbstractOAuthException
     public function __construct(public readonly array $violations)
     {
         parent::__construct(
-            "The configuration violates the active security profiles:\n- " . implode("\n- ", array_map(
+            "The configuration violates the active security profiles:\n- " . implode("\n- ", \array_map(
                 static fn(Violation $violation): string => $violation->describe(),
                 $violations,
             )),

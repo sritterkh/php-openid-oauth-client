@@ -89,7 +89,7 @@ final class AuthorizationTransaction
             ($data['v'] ?? null) !== self::VERSION
             || !\is_int($data['created_at'] ?? null)
             || !\is_int($data['expires_at'] ?? null)
-            || !\is_array($scopes) || !array_is_list($scopes) || array_filter($scopes, is_string(...)) !== $scopes
+            || !\is_array($scopes) || !array_is_list($scopes) || array_filter($scopes, \is_string(...)) !== $scopes
             || !\is_array($extra) || ($extra !== [] && array_is_list($extra))
         ) {
             throw TransactionException::notFound();

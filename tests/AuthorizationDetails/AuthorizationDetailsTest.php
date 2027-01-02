@@ -46,7 +46,7 @@ final class AuthorizationDetailsTest extends TestCase
     {
         $this->expectException(InvalidArgumentException::class);
 
-        AuthorizationDetails::of(...array_map(static fn(array $detail): array => $detail, $details));
+        AuthorizationDetails::of(...\array_map(static fn(array $detail): array => $detail, $details));
     }
 
     #[Test]

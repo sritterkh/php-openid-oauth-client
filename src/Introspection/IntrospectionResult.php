@@ -84,7 +84,7 @@ final class IntrospectionResult
             return [$aud];
         }
 
-        return \is_array($aud) ? array_values(array_filter($aud, is_string(...))) : [];
+        return \is_array($aud) ? array_values(array_filter($aud, \is_string(...))) : [];
     }
 
     public function claim(string $name): mixed

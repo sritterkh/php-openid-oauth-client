@@ -71,7 +71,7 @@ final class SecurityScorerTest extends TestCase
         self::assertSame(SecurityRating::Excellent, $report->rating);
         self::assertSame('A', $report->grade());
         self::assertSame(95, $report->score);
-        self::assertSame(['tokens.bearer'], array_map(static fn(Finding $f): string => $f->id, $report->issues()));
+        self::assertSame(['tokens.bearer'], \array_map(static fn(Finding $f): string => $f->id, $report->issues()));
         self::assertSame('client_authentication.private_key_jwt', $report->findingsFor('client.authentication')[0]->id ?? null);
         self::assertSame('client_assertion_algorithm.ES256', $report->findingsFor('client.authentication.algorithm')[0]->id ?? null);
         self::assertSame('token_signing_algorithms.weakest_ES256', $report->findingsFor('settings.token_signing_algorithms')[0]->id ?? null, 'only algorithms the server supports count');
@@ -95,7 +95,7 @@ final class SecurityScorerTest extends TestCase
         self::assertSame(SecurityRating::Insecure, $report->rating);
         self::assertSame('F', $report->grade());
         self::assertSame(0, $report->score);
-        $ids = array_map(static fn(Finding $f): string => $f->id, $report->issues());
+        $ids = \array_map(static fn(Finding $f): string => $f->id, $report->issues());
         self::assertSame('transport.plain_http', $ids[0], 'the worst issues come first');
         foreach (['profile.legacy', 'client_authentication.client_secret_post', 'client_secret.short', 'setting.max_clock_skew', 'setting.transaction_lifetime'] as $expected) {
             self::assertContains($expected, $ids);
@@ -136,7 +136,7 @@ final class SecurityScorerTest extends TestCase
 
         $report = new SecurityScorer()->assessClient(TestClients::context($this->test, $configuration));
 
-        self::assertSame(['tokens.bearer'], array_map(static fn(Finding $f): string => $f->id, $report->findingsFor('extensions')));
+        self::assertSame(['tokens.bearer'], \array_map(static fn(Finding $f): string => $f->id, $report->findingsFor('extensions')));
         self::assertStringContainsString('enable DPoP', (string) $report->findingsFor('extensions')[0]?->recommendation);
         self::assertSame('authorization_request.par', $report->findingsFor('settings.pushed_authorization_requests')[0]->id ?? null, 'PAR is negotiated automatically');
     }
@@ -235,7 +235,7 @@ final class SecurityScorerTest extends TestCase
 
         $report = new SecurityScorer()->assessClient(TestClients::context($this->test, $configuration));
 
-        self::assertSame(['client_authentication.client_secret_jwt'], array_map(static fn(Finding $f): string => $f->id, $report->findingsFor('client.authentication')));
+        self::assertSame(['client_authentication.client_secret_jwt'], \array_map(static fn(Finding $f): string => $f->id, $report->findingsFor('client.authentication')));
     }
 
     #[Test]

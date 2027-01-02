@@ -68,6 +68,6 @@ final class ArrayTransactionStore implements TransactionStore
         }
 
         /** @var array<string, array<array-key, mixed>> */
-        return array_filter($transactions, is_array(...));
+        return array_filter($transactions, \is_array(...));
     }
 }

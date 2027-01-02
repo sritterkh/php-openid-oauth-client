@@ -269,7 +269,7 @@ final class ClientConfigurationBuilderTest extends TestCase
         try {
             $builder->build();
         } catch (ProfileViolationException $e) {
-            return array_map(static fn(Violation $violation): string => $violation->message, $e->violations);
+            return \array_map(static fn(Violation $violation): string => $violation->message, $e->violations);
         }
 
         self::fail('Expected a profile violation.');

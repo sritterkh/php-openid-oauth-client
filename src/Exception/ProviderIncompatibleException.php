@@ -18,7 +18,7 @@ final class ProviderIncompatibleException extends AbstractOAuthException
     public function __construct(public readonly string $issuer, public readonly array $violations)
     {
         parent::__construct(
-            \sprintf("The authorization server \"%s\" is incompatible with the configuration:\n- ", $issuer) . implode("\n- ", array_map(
+            \sprintf("The authorization server \"%s\" is incompatible with the configuration:\n- ", $issuer) . implode("\n- ", \array_map(
                 static fn(Violation $violation): string => $violation->describe(),
                 $violations,
             )),

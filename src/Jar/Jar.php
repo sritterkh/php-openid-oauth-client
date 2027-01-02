@@ -126,7 +126,7 @@ final class Jar implements Extension
             if ($supported !== null && !\in_array('none', $supported, true)) {
                 $violations[] = 'The server does not accept unsigned request objects.';
             }
-        } elseif ($supported !== null && array_intersect($supported, array_map(static fn(SignatureAlgorithm $algorithm): string => $algorithm->value, RequestObjectSigner::candidates($this, $configuration))) === []) {
+        } elseif ($supported !== null && array_intersect($supported, \array_map(static fn(SignatureAlgorithm $algorithm): string => $algorithm->value, RequestObjectSigner::candidates($this, $configuration))) === []) {
             $violations[] = \sprintf('The server supports none of the request object algorithms the client can use (server: %s).', implode(', ', $supported));
         }
 

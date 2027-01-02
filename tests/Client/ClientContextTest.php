@@ -94,7 +94,7 @@ final class ClientContextTest extends TestCase
             self::fail('Expected an exception.');
         } catch (ProviderIncompatibleException $e) {
             self::assertSame(TestClients::ISSUER, $e->issuer);
-            self::assertStringContainsString($message, implode("\n", array_map(static fn(Violation $v): string => $v->message, $e->violations)));
+            self::assertStringContainsString($message, implode("\n", \array_map(static fn(Violation $v): string => $v->message, $e->violations)));
         }
     }
 

@@ -74,7 +74,7 @@ final class PrivateKeyJwt implements ClientAuthentication
         throw ConfigurationException::invalid(\sprintf(
             'The key "%s" contains no private key for any usable algorithm (%s).',
             $this->key->describe(),
-            $candidates === [] ? 'none supported by both client and server' : implode(', ', array_map(static fn(SignatureAlgorithm $a): string => $a->value, $candidates)),
+            $candidates === [] ? 'none supported by both client and server' : implode(', ', \array_map(static fn(SignatureAlgorithm $a): string => $a->value, $candidates)),
         ));
     }
 }

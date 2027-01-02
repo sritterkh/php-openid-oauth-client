@@ -222,7 +222,7 @@ final class ClientConfigurationBuilder
         if ($allowed === []) {
             $violations[] = new Violation('profiles', \sprintf(
                 'The client authentication method "%s" is not allowed.',
-                implode('", "', array_map(static fn(ClientAuthenticationMethod $method): string => $method->value, $methods)),
+                implode('", "', \array_map(static fn(ClientAuthenticationMethod $method): string => $method->value, $methods)),
             ), Setting::ClientAuthenticationMethods->value);
         }
         foreach ($allowed as $method) {
@@ -234,7 +234,7 @@ final class ClientConfigurationBuilder
             $violations[] = new Violation('configuration', $message);
         }
 
-        $extensionKeys = array_map(static fn(Extension $extension): string => $extension->key(), $configuration->extensions);
+        $extensionKeys = \array_map(static fn(Extension $extension): string => $extension->key(), $configuration->extensions);
         $violations = [...$violations, ...$policy->checkExtensions($extensionKeys)];
 
         foreach ($configuration->extensions as $extension) {

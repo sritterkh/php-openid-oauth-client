@@ -141,7 +141,7 @@ final class ClientContext
             $violations[] = new Violation('profiles', 'The server must include "iss" in authorization responses (RFC 9207).', Setting::RequireIssuerParameter->value);
         }
 
-        if ($metadata->requireSignedRequestObject() && !\in_array(Jar::KEY, array_map(static fn(Extension $extension): string => $extension->key(), $configuration->extensions), true)) {
+        if ($metadata->requireSignedRequestObject() && !\in_array(Jar::KEY, \array_map(static fn(Extension $extension): string => $extension->key(), $configuration->extensions), true)) {
             $violations[] = new Violation('configuration', 'The server requires signed request objects (RFC 9101, section 10.5): enable the "jar" extension.');
         }
 

@@ -294,6 +294,6 @@ final class AuthorizationServerMetadata
 
     private static function isStringList(mixed $value): bool
     {
-        return \is_array($value) && array_is_list($value) && array_filter($value, is_string(...)) === $value;
+        return \is_array($value) && array_is_list($value) && array_filter($value, \is_string(...)) === $value;
     }
 }

@@ -37,7 +37,7 @@ final class WwwAuthenticateTest extends TestCase
     {
         $challenges = WwwAuthenticate::parse('Negotiate a87421000492aa874209af8bc028==, Basic realm="api", charset=UTF-8, DPoP algs="ES256 PS256" , Bearer error=insufficient_scope');
 
-        self::assertSame(['Negotiate', 'Basic', 'DPoP', 'Bearer'], array_map(static fn(Challenge $c): string => $c->scheme, $challenges));
+        self::assertSame(['Negotiate', 'Basic', 'DPoP', 'Bearer'], \array_map(static fn(Challenge $c): string => $c->scheme, $challenges));
         self::assertSame('a87421000492aa874209af8bc028==', $challenges[0]->token68);
         self::assertSame(['realm' => 'api', 'charset' => 'UTF-8'], $challenges[1]->parameters);
         self::assertSame('ES256 PS256', $challenges[2]->parameter('algs'));

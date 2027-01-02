@@ -73,10 +73,10 @@ final class PolicyBuilder
         }
 
         return new EffectivePolicy(
-            array_map(static fn(SecurityProfile $profile): string => $profile->name(), $resolved),
+            \array_map(static fn(SecurityProfile $profile): string => $profile->name(), $resolved),
             $values,
             $builder->allowed,
-            array_map(static fn(): bool => true, $builder->enforced),
+            \array_map(static fn(): bool => true, $builder->enforced),
             $builder->bounds,
             $builder->requiredExtensions,
             $builder->forbiddenExtensions,
@@ -312,7 +312,7 @@ final class PolicyBuilder
             return $value;
         }
 
-        return array_values(array_unique(array_map(
+        return array_values(array_unique(\array_map(
             static fn(string|BackedEnum $item): string => $item instanceof BackedEnum ? (string) $item->value : $item,
             $value,
         )));

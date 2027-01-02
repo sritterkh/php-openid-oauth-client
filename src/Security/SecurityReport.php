@@ -83,7 +83,7 @@ final class SecurityReport
             'score' => $this->score,
             'rating' => $this->rating->value,
             'grade' => $this->grade(),
-            'findings' => array_map(static fn(Finding $finding): array => $finding->toArray(), $this->findings),
+            'findings' => \array_map(static fn(Finding $finding): array => $finding->toArray(), $this->findings),
         ];
     }
 }

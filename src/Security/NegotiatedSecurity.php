@@ -37,7 +37,7 @@ final class NegotiatedSecurity
             'client_assertion_algorithm' => $this->clientAssertionAlgorithm?->value,
             'pkce_method' => $this->pkceMethod,
             'issuer_parameter_required' => $this->issuerParameterRequired,
-            'token_signing_algorithms' => array_map(static fn(SignatureAlgorithm $algorithm): string => $algorithm->value, $this->tokenSigningAlgorithms),
+            'token_signing_algorithms' => \array_map(static fn(SignatureAlgorithm $algorithm): string => $algorithm->value, $this->tokenSigningAlgorithms),
             'pushed_authorization_requests' => $this->pushedAuthorizationRequests,
             'extensions' => $this->extensions,
         ];

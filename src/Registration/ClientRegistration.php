@@ -75,7 +75,7 @@ final class ClientRegistration
         // Redirect URIs decide where codes are delivered: a server must not silently replace them.
         $requested = $clientMetadata['redirect_uris'] ?? null;
         $registered = $client->metadata('redirect_uris');
-        if (\is_array($requested) && \is_array($registered) && array_diff(array_filter($registered, is_string(...)), array_filter($requested, is_string(...))) !== []) {
+        if (\is_array($requested) && \is_array($registered) && array_diff(array_filter($registered, \is_string(...)), array_filter($requested, \is_string(...))) !== []) {
             throw InvalidResponseException::create('The server registered other redirect URIs than requested.');
         }
 

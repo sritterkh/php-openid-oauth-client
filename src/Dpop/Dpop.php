@@ -101,7 +101,7 @@ final class Dpop implements Extension
         if ($supported === null) {
             return [];
         }
-        $usable = array_map(static fn(SignatureAlgorithm $algorithm): string => $algorithm->value, $this->candidates($configuration));
+        $usable = \array_map(static fn(SignatureAlgorithm $algorithm): string => $algorithm->value, $this->candidates($configuration));
 
         return array_intersect($usable, $supported) === []
             ? [\sprintf('The server supports none of the allowed DPoP algorithms (server: %s).', implode(', ', $supported))]

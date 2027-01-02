@@ -220,7 +220,7 @@ final class EffectivePolicy
             'settings' => $settings,
             'required_extensions' => array_keys($this->requiredExtensions),
             'forbidden_extensions' => array_keys($this->forbiddenExtensions),
-            'require_one_of_extensions' => array_map(static fn(array $group): array => $group['extensions'], $this->requireOneOf),
+            'require_one_of_extensions' => \array_map(static fn(array $group): array => $group['extensions'], $this->requireOneOf),
         ];
     }
 
@@ -231,6 +231,6 @@ final class EffectivePolicy
      */
     private static function signatureAlgorithms(array $names): array
     {
-        return array_values(array_filter(array_map(SignatureAlgorithm::tryFrom(...), $names)));
+        return array_values(array_filter(\array_map(SignatureAlgorithm::tryFrom(...), $names)));
     }
 }

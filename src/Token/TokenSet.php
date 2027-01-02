@@ -186,7 +186,7 @@ final class TokenSet
             !\is_string($accessToken) || !\is_string($tokenType)
             || ($expiresAt !== null && !\is_int($expiresAt))
             || ($refreshToken !== null && !\is_string($refreshToken))
-            || ($scopes !== null && (!\is_array($scopes) || !array_is_list($scopes) || array_filter($scopes, is_string(...)) !== $scopes))
+            || ($scopes !== null && (!\is_array($scopes) || !array_is_list($scopes) || array_filter($scopes, \is_string(...)) !== $scopes))
             || !\is_array($parameters)
             || ($proofKey !== null && !\is_array($proofKey))
         ) {

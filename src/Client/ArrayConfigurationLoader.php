@@ -56,7 +56,7 @@ final class ArrayConfigurationLoader
 
         if (isset($config['issuer'])) {
             $discovery = DiscoveryMode::tryFrom(self::string($config, 'discovery', $name) ?? DiscoveryMode::Auto->value)
-                ?? throw ConfigurationException::invalid(\sprintf('"discovery" must be one of: %s.', implode(', ', array_map(static fn(DiscoveryMode $mode): string => $mode->value, DiscoveryMode::cases()))));
+                ?? throw ConfigurationException::invalid(\sprintf('"discovery" must be one of: %s.', implode(', ', \array_map(static fn(DiscoveryMode $mode): string => $mode->value, DiscoveryMode::cases()))));
             $builder->issuer((string) self::string($config, 'issuer', $name), $discovery);
         }
 
@@ -92,7 +92,7 @@ final class ArrayConfigurationLoader
 
         foreach (self::map($config, 'settings', $name, optional: true) as $key => $value) {
             $setting = Setting::tryFrom($key) ?? throw ConfigurationException::invalid(\sprintf('The setting "%s" is unknown.', $key));
-            if (!\is_bool($value) && !\is_int($value) && !(\is_array($value) && array_is_list($value) && array_filter($value, is_string(...)) === $value)) {
+            if (!\is_bool($value) && !\is_int($value) && !(\is_array($value) && array_is_list($value) && array_filter($value, \is_string(...)) === $value)) {
                 throw ConfigurationException::invalid(\sprintf('The setting "%s" must be a boolean, an integer or a list of strings.', $key));
             }
             /** @var list<string>|bool|int $value */
@@ -166,7 +166,7 @@ final class ArrayConfigurationLoader
             throw ConfigurationException::invalid(\sprintf(
                 'The configuration of the client "%s" contains unknown keys: %s.',
                 $name,
-                implode(', ', array_map(static fn(string $key): string => $path === '' ? $key : $path . '.' . $key, $unknown)),
+                implode(', ', \array_map(static fn(string $key): string => $path === '' ? $key : $path . '.' . $key, $unknown)),
             ));
         }
     }
@@ -221,7 +221,7 @@ final class ArrayConfigurationLoader
     private static function stringList(array $config, string $key, string $name): array
     {
         $value = $config[$key] ?? [];
-        if (!\is_array($value) || !array_is_list($value) || array_filter($value, is_string(...)) !== $value) {
+        if (!\is_array($value) || !array_is_list($value) || array_filter($value, \is_string(...)) !== $value) {
             throw ConfigurationException::invalid(\sprintf('"%s" of the client "%s" must be a list of strings.', $key, $name));
         }
 

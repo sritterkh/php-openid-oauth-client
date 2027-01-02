@@ -98,7 +98,7 @@ final class OptionRatings
      */
     private static function weakest(array $values, callable $rank): int
     {
-        return $values === [] ? 0 : min(array_map($rank, $values));
+        return $values === [] ? 0 : min(\array_map($rank, $values));
     }
 
     /**

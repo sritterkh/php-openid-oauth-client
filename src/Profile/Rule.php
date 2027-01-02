@@ -124,7 +124,7 @@ final class Rule
      */
     private static function normalize(array $values): array
     {
-        return array_values(array_unique(array_map(
+        return array_values(array_unique(\array_map(
             static fn(string|BackedEnum $value): string => $value instanceof BackedEnum ? (string) $value->value : $value,
             $values,
         )));

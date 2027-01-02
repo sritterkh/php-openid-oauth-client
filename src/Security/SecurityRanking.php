@@ -99,6 +99,6 @@ final class SecurityRanking
         }
         usort($indexed, static fn(array $a, array $b): int => [$b[0], $a[1]] <=> [$a[0], $b[1]]);
 
-        return array_map(static fn(array $entry): mixed => $entry[2], $indexed);
+        return \array_map(static fn(array $entry): mixed => $entry[2], $indexed);
     }
 }

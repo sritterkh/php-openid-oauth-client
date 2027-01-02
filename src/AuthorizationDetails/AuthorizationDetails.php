@@ -80,7 +80,7 @@ final class AuthorizationDetails
      */
     public function types(): array
     {
-        return array_values(array_unique(array_map(self::typeOf(...), $this->details)));
+        return array_values(array_unique(\array_map(self::typeOf(...), $this->details)));
     }
 
     /**
@@ -118,7 +118,7 @@ final class AuthorizationDetails
         if (!\is_array($supported)) {
             return;
         }
-        $unsupported = array_diff($this->types(), array_filter($supported, is_string(...)));
+        $unsupported = array_diff($this->types(), array_filter($supported, \is_string(...)));
         if ($unsupported !== []) {
             throw new ProviderIncompatibleException($metadata->issuer, [
                 new Violation('authorization_details', \sprintf('The server does not support the authorization details types: %s.', implode(', ', $unsupported))),

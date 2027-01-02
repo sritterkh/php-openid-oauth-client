@@ -213,7 +213,7 @@ final class EffectivePolicyTest extends TestCase
         ])]);
 
         self::assertSame([], $policy->checkExtensions(['par', 'dpop']));
-        $messages = array_map(static fn(Violation $violation): string => $violation->message, $policy->checkExtensions(['legacy-thing']));
+        $messages = \array_map(static fn(Violation $violation): string => $violation->message, $policy->checkExtensions(['legacy-thing']));
         self::assertSame([
             'The extension "par" is required.',
             'The extension "legacy-thing" is not allowed.',
